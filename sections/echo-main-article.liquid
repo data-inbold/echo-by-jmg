@@ -1,16 +1,101 @@
 {%- capture u_home -%}{%- render 'echo-url', key: 'home' -%}{%- endcapture -%}
 {%- capture u_story -%}{%- render 'echo-url', key: 'story' -%}{%- endcapture -%}
-{%- assign t_home = 'echo.common.home' | t -%}{%- assign t_about = 'echo.common.about_us' | t -%}{%- assign cl = t_home | append: '::' | append: u_home | append: '||' | append: t_about | append: '::' | append: u_story | append: '||' | append: blog.title | append: '::' | append: blog.url | append: '||' | append: article.title -%}
-{%- render 'echo-crumbs', list: cl -%}
-{%- assign guide_word = 'echo.article.guide' | t -%}{%- assign kind = article.tags.first | default: guide_word -%}
-<article class="section tight"><div class="wrap stack" style="gap:24px">
-  <span class="mono">{{ kind }}</span>
-  <h1 class="h1" style="max-width:20ch">{{ article.title }}</h1>
-  {%- if article.excerpt != blank -%}<p class="lead" style="margin:0">{{ article.excerpt | strip_html }}</p>{%- endif -%}
-  {%- render 'echo-pic', image: article.image, alt: article.title, label: 'Article image', ar: '21/9', eager: true -%}
-  <div class="article rte">{{ article.content }}</div>
-  <div class="row"><a class="btn ghost" href="{{ blog.url }}">{{ 'echo.main_article.all_articles' | t }}</a><a class="btn" href="{% render 'echo-url', key: 'shop-all' %}">{{ 'echo.common.shop_the_editions' | t }}</a></div>
+{%- assign t_home = 'echo.common.home' | t -%}{%- assign t_about = 'echo.common.about_us' | t -%}{%- assign t_stories = 'echo.header.stories' | t -%}
+{%- assign cl = t_home | append: '::' | append: u_home | append: '||' | append: t_about | append: '::' | append: u_story | append: '||' | append: t_stories | append: '::' | append: blog.url | append: '||' | append: article.title -%}
+{%- assign share_url = shop.url | append: article.url | url_encode -%}
+<style>
+  .ar{padding:0 0 40px}
+  .ar-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+  @media(min-width:960px){.ar-grid{grid-template-columns:minmax(0,842fr) minmax(0,262fr);gap:80px}}
+  .ar .crumbs{padding:40px 0 24px}
+  .ar-h{margin:0 0 16px;font:300 clamp(30px,3.3vw,48px)/1.3 var(--display);color:var(--wine)}
+  .ar-lead{margin:0;max-width:640px;font:400 14px/1.6 var(--body);color:#332C2A}
+  .ar-hr{border:0;border-top:1px solid #ABA499;margin:32px 0}
+  .ar-cover{aspect-ratio:842/420;overflow:hidden;background:#d8d0c6;margin-bottom:56px}
+  .ar-cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .ar-body{max-width:626px;margin:0 auto;font:400 12px/1.7 var(--body);color:#332C2A}
+  .ar-body p{margin:0 0 24px}
+  .ar-body h2,.ar-body h3{font:400 24px/1.3 var(--display);color:var(--wine);margin:32px 0 16px}
+  .ar-body img{display:block;width:calc(100% + 30%);max-width:none;margin:40px -15% 40px;height:auto}
+  @media(max-width:959px){.ar-body img{width:100%;margin-inline:0}}
+  .ar-side{background:#fff;padding:20px;font:400 12px/1.6 var(--body);color:#332C2A}
+  @media(min-width:960px){.ar-side{position:sticky;top:calc(var(--echo-header-h,88px) + 24px);margin-top:62px}}
+  .ar-side small{font:400 10px/1.6 var(--body);color:#777873}
+  .ar-by{display:flex;gap:6px;align-items:baseline;font:400 14px/1.6 var(--body);color:#332C2A}
+  .ar-date{margin:8px 0 0;color:#777873;font-size:10px}
+  .ar-side hr{border:0;border-top:1px solid #ABA499;margin:16px 0}
+  .ar-share{display:flex;gap:16px;margin-top:12px;align-items:center}
+  .ar-share a,.ar-share button{display:grid;place-items:center;width:24px;height:24px;border:0;background:none;padding:0;color:var(--wine);cursor:pointer}
+  .ar-share svg{width:20px;height:20px}
+  .ar-rel{padding:40px 0 20px}
+  .ar-rel-hd{display:flex;align-items:center;gap:24px;margin-bottom:40px}
+  .ar-rel-hd h2{margin:0;font:300 clamp(28px,2.8vw,40px)/1.3 var(--display);color:var(--wine)}
+  .ar-all{display:inline-flex;align-items:center;gap:8px;font:500 11px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#332C2A;border-bottom:1px solid #332C2A;padding-bottom:2px;text-decoration:none}
+  .bj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  @media(min-width:1000px){.bj-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:559px){.bj-grid{grid-template-columns:1fr}}
+  .bj-card{display:flex;flex-direction:column;gap:8px;color:#332C2A;text-decoration:none}
+  .bj-card .pic{aspect-ratio:388/240;overflow:hidden;background:#d8d0c6}
+  .bj-card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .bj-kind{margin-top:8px;font:400 10px/1.6 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#ABA499}
+  .bj-title{font:400 16px/1.5 var(--body);color:#332C2A}
+  .bj-dek{font:400 12px/1.6 var(--body);color:#777873}
+  .bj-more{align-self:flex-start;margin-top:8px;font:500 11px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#332C2A;border-bottom:1px solid #332C2A;padding-bottom:2px}
+</style>
+{%- capture article_out -%}
+<article class="ar"><div class="wrap">
+  {%- render 'echo-crumbs', list: cl, inline: true -%}
+  <div class="ar-grid">
+    <div class="ar-main">
+      <h1 class="ar-h">{{ article.title }}</h1>
+      {%- if article.excerpt != blank -%}<p class="ar-lead">{{ article.excerpt | strip_html }}</p>{%- endif -%}
+      <hr class="ar-hr">
+      {%- if article.image -%}<div class="ar-cover">{%- render 'echo-pic', image: article.image, alt: article.title, label: 'Article image', ar: '842/420', eager: true -%}</div>{%- endif -%}
+      <div class="ar-body rte">{{ article.content }}</div>
+    </div>
+    <aside class="ar-side">
+      <div class="ar-by"><small>{{ section.settings.written_by }}</small><span>{{ article.author }}</span></div>
+      <p class="ar-date">{%- render 'echo-date', d: article.published_at -%}</p>
+      <hr>
+      <div>{{ section.settings.share_label }}</div>
+      <div class="ar-share">
+        <button type="button" aria-label="{{ section.settings.share_label | escape }}" data-share><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176 160a39.9 39.9 0 0 0-28.6 12.1l-46.1-29.6a40.2 40.2 0 0 0 0-29l46.1-29.6A40 40 0 1 0 136 56a40.7 40.7 0 0 0 2.6 14.5L92.5 100.1a40 40 0 1 0 0 55.8l46.1 29.6A40 40 0 1 0 176 160Zm0-120a16 16 0 1 1-16 16 16 16 0 0 1 16-16ZM64 144a16 16 0 1 1 16-16 16 16 0 0 1-16 16Zm112 72a16 16 0 1 1 16-16 16 16 0 0 1-16 16Z"/></svg></button>
+        <a href="{{ section.settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 80a48 48 0 1 0 48 48 48.05 48.05 0 0 0-48-48Zm0 80a32 32 0 1 1 32-32 32 32 0 0 1-32 32Zm48-136H80a56.06 56.06 0 0 0-56 56v96a56.06 56.06 0 0 0 56 56h96a56.06 56.06 0 0 0 56-56V80a56.06 56.06 0 0 0-56-56Zm40 152a40 40 0 0 1-40 40H80a40 40 0 0 1-40-40V80a40 40 0 0 1 40-40h96a40 40 0 0 1 40 40ZM192 76a12 12 0 1 1-12-12 12 12 0 0 1 12 12Z"/></svg></a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm8 191.8V152h24a8 8 0 0 0 0-16h-24v-24a16 16 0 0 1 16-16h16a8 8 0 0 0 0-16h-16a32 32 0 0 0-32 32v24H96a8 8 0 0 0 0 16h24v63.8a88 88 0 1 1 16 0Z"/></svg></a>
+        <a href="https://pinterest.com/pin/create/button/?url={{ share_url }}{% if article.image %}&media={{ article.image | image_url: width: 1200 | prepend: 'https:' | url_encode }}{% endif %}&description={{ article.title | url_encode }}" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 24a104 104 0 0 0-38 200.8 8 8 0 0 0 11-5.1l9.4-35.2a52 52 0 0 0 22.6 5.2c33.6 0 56-24.6 56-57.6 0-30.6-24.9-52-58-52-37 0-60 24-60 52a8 8 0 0 0 16 0c0-16.8 14.7-36 44-36 24 0 42 14.6 42 36 0 22-13.6 41.6-40 41.6a28 28 0 0 1-17.3-6.4l8.6-34.8A8 8 0 0 0 112 134c-2 0-4.4 2.4-5.2 5.6l-8.4 32.4a88 88 0 1 1 29.6 6.4Z"/></svg></a>
+      </div>
+    </aside>
+  </div>
 </div></article>
+{%- assign shown = 0 -%}
+{%- capture rel -%}
+  {%- for a in blog.articles -%}{%- if a.id != article.id and shown < 4 -%}{%- assign shown = shown | plus: 1 -%}
+    {%- assign kind = a.tags.first | default: section.settings.default_kind -%}{%- assign dek = a.excerpt_or_content | strip_html | truncatewords: 18 -%}
+    {%- render 'echo-jcard', url: a.url, image: a.image, title: a.title, kind: kind, dek: dek, more: section.settings.more_label -%}
+  {%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<section class="ar-rel"><div class="wrap">
+  <div class="ar-rel-hd"><h2>{{ section.settings.related_heading }}</h2><a class="ar-all" href="{{ blog.url }}">{{ section.settings.see_all }}<svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M200 64v104a8 8 0 0 1-16 0V83.3L69.7 197.7a8 8 0 0 1-11.4-11.4L172.7 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8Z"/></svg></a></div>
+  <div class="bj-grid">{{ rel }}</div>
+</div></section>
+{%- endif -%}
+<script>
+  document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u)}})});
+</script>
+{%- endcapture -%}
+{%- render 'echo-links', html: article_out -%}
 {% schema %}
-{ "name": "Article", "settings": [] }
+{
+  "name": "Article",
+  "settings": [
+    { "type": "text", "id": "written_by", "label": "Text before the author", "default": "Written by" },
+    { "type": "text", "id": "share_label", "label": "Share text", "default": "Share this article?" },
+    { "type": "text", "id": "instagram", "label": "Instagram link", "default": "https://instagram.com/echobyjmg_official" },
+    { "type": "text", "id": "related_heading", "label": "Related stories heading", "default": "Related Stories" },
+    { "type": "text", "id": "see_all", "label": "See all link text", "default": "See all" },
+    { "type": "text", "id": "more_label", "label": "Card link text", "default": "Read more" },
+    { "type": "text", "id": "default_kind", "label": "Label when an article has no tag", "default": "Guide" }
+  ]
+}
 {% endschema %}

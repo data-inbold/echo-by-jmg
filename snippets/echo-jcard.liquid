@@ -1,0 +1,6 @@
+{%- comment -%} Journal card: photo, label, title, short text, Read more. {%- endcomment -%}
+<a class="bj-card" href="{{ url }}">
+  <div class="pic">{%- render 'echo-pic', image: image, alt: title, label: kind, ar: '388/240' -%}</div>
+  <span class="bj-kind">{{ kind }}</span><span class="bj-title">{{ title }}</span><span class="bj-dek">{{ dek }}</span>
+  <span class="bj-more">{{ more | default: 'Read more' }}</span>
+</a>
