@@ -74,12 +74,22 @@
               "willow-lace-knitted-throw-dark-cherry"
             ]
           }
+        },
+        "occasion_LCEjpN": {
+          "type": "occasion",
+          "settings": {
+            "title": "Gift Card",
+            "products": [
+              "egift-card"
+            ]
+          }
         }
       },
       "block_order": [
         "occasion_1",
         "occasion_3",
-        "occasion_4"
+        "occasion_4",
+        "occasion_LCEjpN"
       ],
       "settings": {
         "crumb_current": "Gifts",
