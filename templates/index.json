@@ -297,6 +297,7 @@
         "chips": "",
         "badges": "",
         "points_style": "cols3",
+        "rule": false,
         "btn1_label": "Read our story",
         "btn1_link": "echo:story",
         "btn1_ghost": true,
@@ -322,12 +323,13 @@
         "review_1": {
           "type": "review",
           "settings": {
-            "name": "Maja",
+            "name": "Anna",
             "country": "Denmark",
-            "quote": "So soft, you felt it immediately. It feels like it’s always belonged in the room.",
+            "quote": "I adore my cushion covers, the cat and dog designs are just too cute! Love the colours.",
+            "image": "shopify://shop_images/Cushion_Covers.png",
             "photo": "echo-v2-review-1.jpg",
             "alt": "A blue knitted blanket with a green border in a play tent",
-            "product": "carousel-stripes-knitted-throw-violet-blue",
+            "product": "bonjour-pup-cushion-cover",
             "product_name": "",
             "product_price": ""
           }
@@ -335,12 +337,12 @@
         "review_2": {
           "type": "review",
           "settings": {
-            "name": "Carsten Vigh",
+            "name": "Aija",
             "country": "Denmark",
-            "quote": "My daughter favorite blanket.",
+            "quote": "So soft, you felt it immediately. It feels like it's always belonged in the room.",
             "photo": "echo-v2-review-2.jpg",
             "alt": "A grey knitted blanket with a soft toy rabbit",
-            "product": "bonjour-pup-cushion-cover",
+            "product": "cotton-candy-cloud-throw-cloud",
             "product_name": "Cotton Candy Cloud Knitted Throw",
             "product_price": "DKK 1,379"
           }
@@ -380,6 +382,7 @@
         "chips": "",
         "badges": "",
         "points_style": "cols3",
+        "rule": false,
         "btn1_label": "Gift guide",
         "btn1_link": "echo:gifts",
         "btn1_ghost": true,
@@ -405,6 +408,7 @@
       "settings": {
         "photo": "echo-sofa-icon.png",
         "alt": "",
+        "bg": "none",
         "width": 126,
         "space_above": 20,
         "space_below": 20
