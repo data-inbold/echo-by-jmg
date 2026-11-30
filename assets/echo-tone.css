@@ -528,3 +528,8 @@ body.template-yarn-passport #app{background:#F2EEEA}
 
 /* Shop and About Us: hovering the word or the arrow underlines the word only (Figma) */
 .nav .main .nav-split:hover a,.nav .main .nav-split:focus-within a{border-bottom-color:#7C7E64}
+
+/* Shop and About Us: the underline under the word draws in from the left on hover, and stays while the page or dropdown is open */
+.nav .main .nav-split a{border-bottom:0!important;padding-bottom:1px;background:linear-gradient(#7C7E64,#7C7E64) left bottom/0 1px no-repeat;transition:background-size .3s ease}
+.nav .main .nav-split:hover a,.nav .main .nav-split:focus-within a,.nav .main .nav-split a[aria-current="page"],.nav .main .nav-split:has([aria-expanded="true"]) a{background-size:100% 1px}
+@media (prefers-reduced-motion:reduce){.nav .main .nav-split a{transition:none}}
