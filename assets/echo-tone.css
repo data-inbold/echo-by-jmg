@@ -513,3 +513,15 @@ body.template-yarn-passport #app{background:#F2EEEA}
 .nav .main .nav-split [aria-current="page"],.nav .main .nav-split [aria-expanded="true"]{color:var(--dark);border-bottom-color:transparent}
 .nav .main>.nav-split:has([aria-current="page"]),.nav .main>.nav-split:has([aria-expanded="true"]){border-bottom-color:var(--olive)}
 .nav .main .nav-split .caret{width:16px;height:16px;flex:none}
+
+/* Header type, from Figma: Literata Regular 16px everywhere, olive #7C7E64, hover darker; the underline sits under the word only */
+.nav .main>a,.nav .main>button,.nav .main .nav-split a,.nav .main .nav-split button,.nav .tools button,.nav .tools a,.nav .tools select,.nav .tools .hcart span,.nav .tools .hlbl{font:400 16px/normal var(--nav)!important;letter-spacing:0;text-transform:none;color:#7C7E64}
+.nav .main>a:hover,.nav .main>button:hover,.nav .main .nav-split a:hover,.nav .main .nav-split button:hover,.nav .tools button:hover,.nav .tools a:hover{color:#332C2A}
+.nav .main>.nav-split,.nav .main>.nav-split:has([aria-current="page"]),.nav .main>.nav-split:has([aria-expanded="true"]){border-bottom:0;padding:4px 0;gap:4px}
+.nav .main .nav-split a{border-bottom:1px solid transparent;padding-block:0}
+.nav .main .nav-split a[aria-current="page"],.nav .main .nav-split:has([aria-expanded="true"]) a{border-bottom-color:#7C7E64;color:#7C7E64}
+.nav .main{gap:24px}
+.lang-toggle .lt-opt{font:400 16px/normal var(--nav)!important;color:#D7D5CB!important}
+.lang-toggle .lt-opt[aria-current="true"]{color:#7C7E64!important}
+.lang-toggle .lt-opt:hover{color:#332C2A!important}
+.lang-toggle .lt-opt+.lt-opt::before{color:#7C7E64}
