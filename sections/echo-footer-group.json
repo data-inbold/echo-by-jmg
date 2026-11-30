@@ -13,7 +13,20 @@
   "sections": {
     "footer": {
       "type": "echo-footer",
-      "settings": {}
+      "settings": {
+        "col1_menu": "footer-shop",
+        "col1_heading": "",
+        "col2_menu": "",
+        "col2_heading": "",
+        "col3_menu": "",
+        "col3_heading": "",
+        "ships_text": "",
+        "legal_text": "",
+        "instagram": "https://instagram.com/echobyjmg_official",
+        "pinterest": "https://pinterest.com/echobyjmg",
+        "facebook": "https://facebook.com/echobyjmgofficial",
+        "youtube": "https://www.youtube.com/@EchoByJMG"
+      }
     }
   },
   "order": [
