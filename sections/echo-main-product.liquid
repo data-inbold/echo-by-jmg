@@ -190,24 +190,6 @@
       {%- endform -%}
     </div>
   </div>
-{%- else -%}{%- render 'echo-ph', label: 'eGift card visual', cls: 'main' -%}{%- endif -%}
-    </div>
-    {%- form 'product', product, class: 'stack', style: 'gap:16px', data-pdp-form: '' -%}
-      <h1 class="h2">{{ product.title }}</h1>
-      <div style="font-size:22px;font-weight:600" data-gc-price>{% render 'echo-money', price: variant.price %}</div>
-      <div class="muted rte" style="margin:0">{{ product.description | default: section.settings.gc_text }}</div>
-      <input type="hidden" name="id" value="{{ variant.id }}">
-      <input type="hidden" name="quantity" value="1">
-      <div><div style="font-size:14px;margin-bottom:10px">{{ 'echo.main_product.amount' | t }}</div><div class="row" style="gap:6px">
-        {%- for v in product.variants -%}
-          {%- capture lbl -%}{%- render 'echo-money', price: v.price -%}{%- endcapture -%}
-          <button type="button" class="chip" data-amount="{{ v.id }}" data-label="{{ lbl | strip }}" aria-pressed="{% if v.id == variant.id %}true{% else %}false{% endif %}"{% unless v.available %} disabled{% endunless %}>{{ lbl | strip }}</button>
-        {%- endfor -%}
-      </div></div>
-      <button class="btn" type="submit">{{ 'echo.main_product.add_to_bag' | t }}</button>
-      <ul class="ticks"><li>{{ 'echo.main_product.sent_instantly_by_email' | t }}</li><li>{{ 'echo.main_product.no_expiry' | t }}</li></ul>
-    {%- endform -%}
-  </div>
 {%- else -%}
   {%- assign t_home = 'echo.common.home' | t -%}{%- assign t_shop = 'echo.common.shop' | t -%}{%- assign cl = t_home | append: '::' | append: u_home | append: '||' | append: t_shop | append: '::' | append: u_all | append: '||' | append: catname | append: '::' | append: caturl | append: '||' | append: i[8] -%}
   {%- capture ic_minus -%}<svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8Z"/></svg>{%- endcapture -%}
