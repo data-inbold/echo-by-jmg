@@ -129,7 +129,6 @@
         {%- assign idx = 0 -%}
         {%- assign nsrc = occs.size | plus: 1 -%}
         {%- for p in list limit: 250 -%}
-          {%- if p.gift_card? -%}{%- continue -%}{%- endif -%}
           {%- assign hk = ',' | append: p.handle | append: ',' -%}
           {%- if seen contains hk -%}{%- continue -%}{%- endif -%}
           {%- assign group = hk -%}
@@ -137,6 +136,7 @@
           {%- assign seen = seen | append: p.handle | append: ',' -%}
           {%- assign group_list = group | split: ',' -%}
           {%- assign tabs = ',all,' -%}
+          {%- if p.gift_card? -%}{%- assign tabs = ',' -%}{%- endif -%}
           {%- for ph in group_list -%}
             {%- if ph == blank -%}{%- continue -%}{%- endif -%}
             {%- assign pk = ',' | append: ph | append: ',' -%}
