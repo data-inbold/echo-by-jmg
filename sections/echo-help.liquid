@@ -14,7 +14,8 @@
   @media(min-width:960px){.hp-main{grid-template-columns:216px 1fr;gap:34px}}
   .hp-tags{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
   @media(min-width:960px){.hp-tags{flex-direction:column;align-items:flex-start;position:sticky;top:120px;align-self:start}}
-  .hp-tags .chip{border-radius:999px}
+  .hp-tags .chip{border-radius:999px;background:transparent;border-color:#332C2A}
+  .hp-tags .chip:not([aria-pressed="true"]):hover{background:rgba(51,44,42,.06)}
   .hp-tags .chip[aria-pressed="true"]{background:#332C2A;color:#fff;border-color:#332C2A}
   .hp-res{max-width:950px}
   .hp-res [data-topic-group]{counter-reset:q;margin-bottom:40px}
