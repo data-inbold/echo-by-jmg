@@ -7,15 +7,16 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-/* Shop overview: Figma layout, re-sent after the sections synced, 23 Nov 2026 */
 {
   "layout": "echo",
   "sections": {
     "top": {
       "type": "echo-page-top",
       "settings": {
+        "crumb_current": "Shop",
         "heading": "Shop",
-        "crumb_current": "Shop"
+        "pad_top": 40,
+        "pad_bottom": 0
       }
     },
     "tiles": {
@@ -73,6 +74,7 @@
         "tile_4"
       ],
       "settings": {
+        "show_thread": true,
         "spacing": "tight",
         "bg": "paper",
         "heading": "",
@@ -91,43 +93,28 @@
     },
     "rescue": {
       "type": "echo-rescue-panel",
-      "settings": {
-        "stat_link": "/pages/rescued-yarn-tracker",
-        "btn1_link": "/pages/about-us",
-        "btn2_link": "/pages/yarn-passport",
-        "heading": "Fine Knits From What Remains",
-        "text": "When a luxury fashion production run ends, there's often some perfectly good yarn left unused. Rather than letting it go to waste, we turn it into knitted pieces for your home and beyond. Each batch of rescued yarn is limited, so once it's gone, the designs made from it won't be restocked.",
-        "stat_mid": "rescued in",
-        "stat_end": "batches so far.",
-        "stat_link_label": "See every batch",
-        "btn1_label": "What is rescued yarn?",
-        "btn2_label": "The Yarn Passport",
-        "photo_file": "echo-fg-rescue-cushions.jpg",
-        "alt": "Striped knitted cushion covers on a sofa",
-        "focus": "52% 50%"
-      },
       "blocks": {
         "p1": {
           "type": "point",
           "settings": {
-            "title": "Never worn",
             "icon_file": "echo-stat-yarn.png",
+            "title": "Never worn",
             "text": "Unused yarn, not recycled from clothing."
           }
         },
         "p2": {
           "type": "point",
           "settings": {
-            "title": "Same quality",
             "icon_file": "echo-stat-knit.png",
+            "title": "Same quality",
             "text": "The same premium yarn used by fashion houses."
           }
         },
         "p3": {
           "type": "point",
           "settings": {
-            "title": "Limited by yarn",
             "icon_file": "echo-stat-pillows.png",
+            "title": "Limited by yarn",
             "text": "Once a batch runs out, it won’t be restocked."
           }
         }
@@ -136,7 +123,22 @@
         "p1",
         "p2",
         "p3"
-      ]
+      ],
+      "settings": {
+        "heading": "Fine Knits From What Remains",
+        "text": "When a luxury fashion production run ends, there's often some perfectly good yarn left unused. Rather than letting it go to waste, we turn it into knitted pieces for your home and beyond. Each batch of rescued yarn is limited, so once it's gone, the designs made from it won't be restocked.",
+        "stat_mid": "rescued in",
+        "stat_end": "batches so far.",
+        "stat_link_label": "See every batch",
+        "stat_link": "/pages/rescued-yarn-tracker",
+        "btn1_label": "What is rescued yarn?",
+        "btn1_link": "/pages/about-us",
+        "btn2_label": "The Yarn Passport",
+        "btn2_link": "/pages/yarn-passport",
+        "photo_file": "echo-fg-rescue-cushions.jpg",
+        "alt": "Striped knitted cushion covers on a sofa",
+        "focus": "52% 50%"
+      }
     },
     "editions": {
       "type": "echo-product-grid",
@@ -148,7 +150,7 @@
         "carousel": true,
         "link_inline": true,
         "link_label": "See all",
-        "link": "",
+        "link": "https://www.echobyjmg.com/collections/all?sort_by=created-descending",
         "products": [
           "hills-valleys-throw",
           "twister-rope-blanket-doe",
@@ -169,6 +171,7 @@
       "settings": {
         "photo": "echo-sofa-icon.png",
         "alt": "",
+        "bg": "none",
         "width": 126,
         "space_above": 20,
         "space_below": 20
@@ -180,9 +183,9 @@
         "heading": "Join the Cozy Club",
         "text": "Get 10% off your first order, and be the first to hear about our new designs!",
         "button_label": "Join the club",
+        "image": "shopify://shop_images/Join_the_Cozy_Club.png",
         "photo": "echo-twister-outdoor.jpg",
-        "focus": "50% 50%",
-        "image": "shopify://shop_images/Join_the_Cozy_Club.png"
+        "focus": "50% 50%"
       }
     }
   },
@@ -196,4 +199,3 @@
     "club"
   ]
 }
-
