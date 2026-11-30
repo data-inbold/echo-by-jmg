@@ -26,13 +26,6 @@
     "list": {
       "type": "echo-gift-list",
       "blocks": {
-        "occasion_jr4VQE": {
-          "type": "occasion",
-          "settings": {
-            "title": "Gift card",
-            "products": []
-          }
-        },
         "occasion_1": {
           "type": "occasion",
           "settings": {
@@ -81,13 +74,22 @@
               "willow-lace-knitted-throw-dark-cherry"
             ]
           }
+        },
+        "occasion_jr4VQE": {
+          "type": "occasion",
+          "settings": {
+            "title": "Gift card",
+            "products": [
+              "egift-card"
+            ]
+          }
         }
       },
       "block_order": [
-        "occasion_jr4VQE",
         "occasion_1",
         "occasion_3",
-        "occasion_4"
+        "occasion_4",
+        "occasion_jr4VQE"
       ],
       "settings": {
         "crumb_current": "Gifts",
