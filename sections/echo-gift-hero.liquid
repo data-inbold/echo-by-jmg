@@ -1,0 +1,39 @@
+{%- comment -%} (Shopify section names are limited to 25 characters.) Gifts top: a full-width photo, then a pink band with a big heading and a short text. {%- endcomment -%}
+<style>
+  .gh-img{position:relative;height:{{ section.settings.img_h_mobile }}px;overflow:hidden;background:#d8d0c6}
+  @media(min-width:720px){.gh-img{height:{{ section.settings.img_h }}px}}
+  .gh-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ section.settings.focus }}}
+  .gh-band{background:#F0DFD8;padding:32px 16px 60px}
+  @media(min-width:720px){.gh-band{padding-inline:max(60px,calc((100vw - var(--wrap)) / 2 + 60px))}}
+  .gh-h{margin:0 0 10px;font:300 clamp(36px,3.9vw,56px)/1.36 var(--display);color:var(--wine)}
+  .gh-t{margin:0;max-width:935px;font:300 clamp(18px,1.7vw,24px)/normal var(--body);color:var(--wine)}
+</style>
+<section>
+  <div class="gh-img">
+    {%- if section.settings.photo != blank -%}
+      {{ section.settings.photo | image_url: width: 2880 | image_tag: alt: section.settings.alt, widths: '720, 1440, 2160, 2880', sizes: '100vw', loading: 'eager' }}
+    {%- elsif section.settings.photo_file != blank -%}
+      <img src="{{ section.settings.photo_file | asset_url }}" alt="{{ section.settings.alt | escape }}" width="1400" height="810" loading="eager">
+    {%- endif -%}
+  </div>
+  <div class="gh-band">
+    <h1 class="gh-h">{{ section.settings.heading }}</h1>
+    <p class="gh-t">{{ section.settings.text }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Gifts hero",
+  "settings": [
+    { "type": "image_picker", "id": "photo", "label": "Photo", "info": "About 2880 x 1080 px (shown full width, 540 px tall). Empty = the file named below." },
+    { "type": "text", "id": "photo_file", "label": "Photo file in assets", "info": "Stand-in until the real photo is uploaded.", "default": "echo-v2-gift.jpg" },
+    { "type": "text", "id": "alt", "label": "Photo description", "default": "A wrapped EchoByJMG gift with a handwritten card" },
+    { "type": "text", "id": "focus", "label": "Photo focus", "default": "50% 50%" },
+    { "type": "range", "id": "img_h", "label": "Photo height (desktop)", "min": 240, "max": 700, "step": 20, "default": 540, "unit": "px" },
+    { "type": "range", "id": "img_h_mobile", "label": "Photo height (phone)", "min": 160, "max": 420, "step": 20, "default": 260, "unit": "px" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gifts" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "From cozy blankets to everyday accessories, discover beautifully knitted gifts that bring comfort to the people who mean the most to you." }
+  ],
+  "presets": [{ "name": "Gifts hero" }]
+}
+{% endschema %}
