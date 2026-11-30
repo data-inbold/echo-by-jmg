@@ -121,7 +121,14 @@
         {%- if about_t != blank and l_t == about_t -%}{%- assign is_mega = true -%}{%- endif -%}
         {%- if help_t != blank and l_t == help_t -%}{%- assign is_mega = true -%}{%- endif -%}
         {%- if is_mega -%}
+          {%- if l_t != help_t -%}
+            {%- assign split_key = 'story' -%}
+            {%- if mega_t != blank and mega_set contains l_key -%}{%- assign split_key = 'shop-all' -%}{%- endif -%}
+            {%- capture split_url -%}{%- render 'echo-url', key: split_key -%}{%- endcapture -%}
+            <span class="nav-split"><a href="{{ split_url | strip }}"{% if is_act %} aria-current="page"{% endif %}>{{ l.title }}</a><button type="button" class="nav-caret" data-act="dd-{{ forloop.index }}" aria-expanded="false" aria-label="{{ l.title | escape }}"><svg class="caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></button></span>
+          {%- else -%}
           <button data-act="dd-{{ forloop.index }}"{% if l_t == 'help' %} data-nav-help{% endif %} aria-expanded="false"{% if is_act %} aria-current="page"{% endif %}>{{ l.title }}<svg class="caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></button>
+          {%- endif -%}
         {%- else -%}
           {%- assign l_url = l.url -%}
           {%- if l_t == 'gift' or l_t == 'gifts' -%}{%- capture l_url -%}{%- render 'echo-url', key: 'gifts' -%}{%- endcapture -%}{%- endif -%}

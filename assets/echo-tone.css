@@ -505,3 +505,11 @@ body.template-yarn-passport #app{background:#F2EEEA}
 .mm-card:hover .mm-card-go{opacity:1}
 @keyframes ul-draw{from{background-size:0 1px}to{background-size:100% 1px}}
 @media (prefers-reduced-motion:reduce){.pg-left a.link:hover,.hd-cap a:hover,.mm-card:hover .mm-card-go,.ar-all:hover{animation:none}}
+
+/* Shop and About Us: the word is a link, the arrow next to it opens the dropdown */
+.nav .main>.nav-split{display:inline-flex;align-items:center;gap:4px;padding:10px;border-bottom:1px solid transparent}
+.nav .main .nav-split a,.nav .main .nav-split button{background:none;border:0;padding:0;margin:0;font:inherit;color:#777873;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.nav .main .nav-split a:hover,.nav .main .nav-split button:hover,.nav .main .nav-split a:focus-visible,.nav .main .nav-split button:focus-visible{color:var(--dark)}
+.nav .main .nav-split [aria-current="page"],.nav .main .nav-split [aria-expanded="true"]{color:var(--dark);border-bottom-color:transparent}
+.nav .main>.nav-split:has([aria-current="page"]),.nav .main>.nav-split:has([aria-expanded="true"]){border-bottom-color:var(--olive)}
+.nav .main .nav-split .caret{width:16px;height:16px;flex:none}
