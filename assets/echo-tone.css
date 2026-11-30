@@ -525,3 +525,6 @@ body.template-yarn-passport #app{background:#F2EEEA}
 .lang-toggle .lt-opt[aria-current="true"]{color:#7C7E64!important}
 .lang-toggle .lt-opt:hover{color:#332C2A!important}
 .lang-toggle .lt-opt+.lt-opt::before{color:#7C7E64}
+
+/* Shop and About Us: hovering the word or the arrow underlines the word only (Figma) */
+.nav .main .nav-split:hover a,.nav .main .nav-split:focus-within a{border-bottom-color:#7C7E64}
