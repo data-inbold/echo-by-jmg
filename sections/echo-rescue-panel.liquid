@@ -30,7 +30,8 @@
   .rp-link svg{width:24px;height:24px}
   .rp-btns{display:flex;gap:24px;flex-wrap:wrap;padding-block:20px}
   .rp-btn{display:inline-flex;align-items:center;justify-content:center;min-width:193px;padding:12px 16px;border:1px solid #380F1C;font:500 12px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#380F1C}
-  .rp-btn.fill{background:#380F1C;color:#F0DFD8}
+  .rp-btn,.rp-btn.fill{background:transparent;color:#380F1C;transition:background-color .2s ease,color .2s ease}
+  .rp-btn:hover,.rp-btn:focus-visible,.rp-btn.fill:hover,.rp-btn.fill:focus-visible{background:#380F1C;color:#F0DFD8}
 </style>
 <section class="rp">
   <div class="rp-box">
