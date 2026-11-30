@@ -73,7 +73,7 @@
         "tile_1": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "blankets",
             "cat": "blankets",
             "title": "Blankets",
             "from": "from DKK 809",
@@ -84,7 +84,7 @@
         "tile_2": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "cushion-covers",
             "cat": "cushions",
             "title": "Cushion Covers",
             "from": "from DKK 809",
@@ -95,18 +95,18 @@
         "tile_3": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "knitted-bag",
             "cat": "bags",
-            "title": "Bags",
+            "title": "Knitted Bags",
             "from": "from DKK 809",
-            "image": "shopify://shop_images/Bags.png",
+            "image": "shopify://shop_images/2212502064.png",
             "photo": "echo-v2-tile-bags.jpg"
           }
         },
         "tile_4": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "accessories",
             "cat": "accessories",
             "title": "Accessories",
             "from": "from DKK 809",
@@ -147,6 +147,7 @@
           "settings": {
             "title": "Luxury yarn goes unused",
             "text": "From the floor of our family factory, we watch fashion houses leave behind beautiful, premium yarn at the end of every season.",
+            "photo": "",
             "link_word": "",
             "link": ""
           }
@@ -156,9 +157,9 @@
           "settings": {
             "title": "We rescue and reimagine",
             "text": "We reclaim the leftover yarn, designing and producing strictly around what is available.",
+            "photo": "echo-how-rescue.jpg",
             "link_word": "",
-            "link": "",
-            "photo": "echo-how-rescue.jpg"
+            "link": ""
           }
         },
         "step_3": {
@@ -166,9 +167,9 @@
           "settings": {
             "title": "Traceable and exclusively yours",
             "text": "Every limited-edition piece you purchase will include a custom woven label and a digital Yarn Passport that details your yarn's journey.",
+            "photo": "echo-how-passport.jpg",
             "link_word": "Yarn Passport",
-            "link": "echo:passport",
-            "photo": "echo-how-passport.jpg"
+            "link": "echo:passport"
           }
         }
       },

@@ -13,8 +13,8 @@
     "top": {
       "type": "echo-page-top",
       "settings": {
-        "crumb_current": "Shop",
         "show_thread": true,
+        "crumb_current": "Shop",
         "heading": "Shop",
         "pad_top": 40,
         "pad_bottom": 0
@@ -26,7 +26,7 @@
         "tile_1": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "blankets",
             "cat": "blankets",
             "title": "Blankets",
             "from": "from DKK 809",
@@ -37,7 +37,7 @@
         "tile_2": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "cushion-covers",
             "cat": "cushions",
             "title": "Cushion Covers",
             "from": "from DKK 809",
@@ -48,9 +48,9 @@
         "tile_3": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "knitted-bag",
             "cat": "bags",
-            "title": "Bags",
+            "title": "Knitted Bags",
             "from": "from DKK 809",
             "image": "shopify://shop_images/Bags.png",
             "photo": "echo-v2-tile-bags.jpg"
@@ -59,7 +59,7 @@
         "tile_4": {
           "type": "tile",
           "settings": {
-            "collection": "",
+            "collection": "accessories",
             "cat": "accessories",
             "title": "Accessories",
             "from": "from DKK 809",
