@@ -12,31 +12,23 @@
   "sections": {
     "main": {
       "type": "echo-main-product",
-      "settings": {}
-    },
-    "passport": {
-      "type": "echo-product-passport",
-      "settings": {},
-      "disabled": true
+      "settings": {
+        "show_mobilepay": true,
+        "ticks": "",
+        "origin": "",
+        "bsci_no": "",
+        "ocs_no": "Certificate [no.] · [confirm this product is in scope]",
+        "rcs_no": "Certificate [no.] · [confirm this product is in scope]",
+        "delivery": "",
+        "care_wool": "Hand wash cold. Do not bleach. Dry flat after washing. Iron at low temperature. Professional dry clean.",
+        "care_cotton": "Machine wash cold on a gentle cycle. Do not bleach. Dry flat after washing. Iron at medium temperature. Professional dry clean.",
+        "ph_labels": "In use: on a sofa, someone wrapped in it | Scale: on a double bed | 10 sec clip: this design on the knitting machine | Flat lay: full pattern | Woven label: “7 of [N]”",
+        "gc_text": "Give the gift of choice. Let your loved ones pick their favorites from our limited-edition collection of knits, all crafted from rescued premium yarns. Delivered instantly by email and ready to use at checkout, with no expiry date."
+      }
     },
     "qa": {
       "type": "echo-product-faq-reviews",
-      "settings": {},
       "blocks": {
-        "review_4": {
-          "type": "review",
-          "settings": {
-            "quote": "So soft, you felt it immediately. It feels like it’s always belonged in the room.",
-            "name": "Aija"
-          }
-        },
-        "review_5": {
-          "type": "review",
-          "settings": {
-            "quote": "Got the black and white pup cushion cover. It’s super cute, and thicker than I thought, which is good!",
-            "name": "Aneta"
-          }
-        },
         "q_f1": {
           "type": "q",
           "settings": {
@@ -64,6 +56,22 @@
             "q": "Do all products have a passport?",
             "a": "<p>Yes. Every EchoByJMG knitted product comes with a digital Yarn Passport, identifying its yarn origin, batch details and limited production quantity. Each piece's unique number is also woven directly into its label.</p>"
           }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "quote": "So soft, you felt it immediately. It feels like it’s always belonged in the room.",
+            "name": "Aija",
+            "country": ""
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "quote": "Got the black and white pup cushion cover. It’s super cute, and thicker than I thought, which is good!",
+            "name": "Aneta",
+            "country": ""
+          }
         }
       },
       "block_order": [
@@ -73,31 +81,50 @@
         "q_f4",
         "review_4",
         "review_5"
-      ]
-    },
-    "related": {
-      "type": "echo-product-related",
-      "settings": {},
-      "disabled": true
+      ],
+      "settings": {}
     },
     "factory": {
       "type": "echo-split",
       "settings": {
-        "hide_on_gift": true,
+        "spacing": "normal",
+        "bg": "paper",
         "media_first": true,
+        "rev": false,
+        "top": false,
         "gap": 12,
+        "hide_on_gift": true,
         "eyebrow": "",
         "heading": "Made From Luxury Materials By Luxury Knitwear Makers",
+        "heading_tag": false,
+        "heading_size": "h2",
+        "quote": "",
+        "lead": "",
         "caption": "Discover how our family-owned luxury knitwear factory turn fashion houses' yarn surplus into cozy pieces for your home.",
+        "small": "",
+        "outer_heading": "",
+        "panel": "blush",
+        "chips": "",
+        "badges": "",
+        "points_style": "cols3",
+        "rule": true,
         "btn1_label": "Read our story",
         "btn1_link": "echo:story",
-        "ar": "519/560",
-        "img_thread": "none",
+        "btn1_ghost": true,
+        "btn2_label": "",
+        "btn2_link": "",
+        "btn2_ghost": true,
         "photo": "echo-fg-pdp-factory.jpg",
-        "panel": "blush",
         "alt": "Hands on a grey knit at the factory",
         "icon": true,
-        "rule": true
+        "thread": false,
+        "img_thread": "none",
+        "focus": "50% 50%",
+        "label": "20 sec loop: Ming and the family on the factory floor, faces visible.",
+        "ar": "519/560",
+        "stat_text": "",
+        "stat_link_label": "",
+        "stat_link": ""
       }
     },
     "illustration": {
@@ -105,6 +132,7 @@
       "settings": {
         "photo": "echo-sofa-icon.png",
         "alt": "",
+        "bg": "none",
         "width": 126,
         "space_above": 20,
         "space_below": 20
@@ -116,9 +144,29 @@
         "heading": "Join the Cozy Club",
         "text": "Get 10% off your first order, and be the first to hear about our new designs!",
         "button_label": "Join the club",
+        "image": "shopify://shop_images/Join_the_Cozy_Club.png",
         "photo": "echo-twister-outdoor.jpg",
-        "focus": "50% 50%",
-        "image": "shopify://shop_images/Join_the_Cozy_Club.png"
+        "focus": "50% 50%"
+      }
+    },
+    "passport": {
+      "type": "echo-product-passport",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Yarn Passport",
+        "heading": "This yarn was headed for waste. Here is the batch it came from.",
+        "origin": "Left over from a fashion production run, knitted in our factory. Never worn, never recycled fibre.",
+        "bsci_no": "amfori ID 156-020420-000",
+        "ocs_no": "Certificate [no.] · [confirm this product is in scope]",
+        "rcs_no": "Certificate [no.] · [confirm this product is in scope]"
+      }
+    },
+    "related": {
+      "type": "echo-product-related",
+      "disabled": true,
+      "settings": {
+        "heading_set": "Complete the set",
+        "heading_like": "You may also like"
       }
     }
   },
