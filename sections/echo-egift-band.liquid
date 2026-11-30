@@ -1,0 +1,61 @@
+{%- capture echo_out -%}
+{%- comment -%} (Shopify section names are limited to 25 characters.) eGift card band: a dark photo band with the gift card picture, a heading, a short text and a link. {%- endcomment -%}
+<style>
+  .eg{position:relative;overflow:hidden;color:#fff;isolation:isolate;min-height:360px;display:flex;align-items:center;justify-content:center;padding:48px 16px}
+  .eg-bg{position:absolute;inset:0;z-index:-2}
+  .eg-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .eg::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.8)}
+  .eg-in{display:flex;flex-direction:column;align-items:center;gap:32px;max-width:100%}
+  @media(min-width:720px){.eg-in{flex-direction:row;align-items:center;gap:32px}}
+  .eg-card{flex:none;width:213px;height:224px;border-radius:26px;background:#fff;overflow:hidden}
+  .eg-card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:26px}
+  .eg-info{display:flex;flex-direction:column;gap:8px;width:254px;max-width:100%}
+  .eg-info h2{margin:0;font:300 40px/normal var(--display);color:#F0DFD8}
+  .eg-info p{margin:0;font:400 14px/1.6 var(--body);color:#fff}
+  .eg-info a{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid #fff;font:600 12px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:none}
+  .eg-info a svg{width:24px;height:24px}
+</style>
+<section class="eg">
+  {%- if section.settings.show_thread -%}{%- render 'echo-thread', shape: 'swirl', x: -90, y: -64, w: 427, cap: true, z: 3, mx: -60, my: -20, mw: 150 -%}{%- endif -%}
+  <div class="eg-bg" aria-hidden="true">
+    {%- if section.settings.bg_image != blank -%}
+      {{ section.settings.bg_image | image_url: width: 2880 | image_tag: alt: '', widths: '720, 1440, 2160, 2880', sizes: '100vw', loading: 'lazy' }}
+    {%- elsif section.settings.bg_file != blank -%}
+      <img src="{{ section.settings.bg_file | asset_url }}" alt="" width="1400" height="810" loading="lazy">
+    {%- endif -%}
+  </div>
+  <div class="eg-in">
+    <div class="eg-card">
+      {%- if section.settings.card_image != blank -%}
+        {{ section.settings.card_image | image_url: width: 640 | image_tag: alt: section.settings.card_alt, widths: '213, 426, 640', sizes: '213px', loading: 'lazy' }}
+      {%- elsif section.settings.card_file != blank -%}
+        <img src="{{ section.settings.card_file | asset_url }}" alt="{{ section.settings.card_alt | escape }}" width="426" height="448" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div class="eg-info">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+      <a href="{{ section.settings.link | default: 'echo:gift-card' }}">{{ section.settings.link_label }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</section>
+{%- endcapture -%}
+{%- render 'echo-links', html: echo_out -%}
+{% schema %}
+{
+  "name": "eGift card band",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Background photo", "info": "Shown with a dark layer on top. Empty = the file named below." },
+    { "type": "text", "id": "bg_file", "label": "Background file in assets", "default": "echo-v2-gift.jpg" },
+    { "type": "image_picker", "id": "card_image", "label": "Gift card picture", "info": "About 640 x 670 px, shown at 213 x 224 on white." },
+    { "type": "text", "id": "card_file", "label": "Gift card file in assets", "info": "Stand-in until the gift card picture is uploaded.", "default": "echo-puff-friends.jpg" },
+    { "type": "text", "id": "card_alt", "label": "Gift card description", "default": "The EchoByJMG eGift card" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "eGift Card" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Not sure what to get them? Let them pick out their favorites instead. Sent by email, with no expiry date. Available in DKK 100, 250, 500 or 1,000." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Buy a gift card" },
+    { "type": "text", "id": "link", "label": "Link", "info": "echo:gift-card or a full address.", "default": "echo:gift-card" },
+    { "type": "checkbox", "id": "show_thread", "label": "Blue thread at the left edge", "default": true }
+  ],
+  "presets": [{ "name": "eGift card band" }]
+}
+{% endschema %}
