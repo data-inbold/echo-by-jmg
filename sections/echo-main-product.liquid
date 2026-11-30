@@ -65,7 +65,7 @@
     .pdp-head .crumbs{padding:0 0 4px;margin:0}
     .pdp-fg{padding-top:40px}
     .pdp-title{font:300 40px/1.2 var(--head);color:var(--wine);margin:0}
-    .pdp-rating{display:flex;gap:4px;align-items:center;font-size:14px;color:#55524E;text-decoration:none}
+    .pdp-rating{display:flex;gap:4px;align-items:center;font-size:14px;margin-top:8px;color:#55524E;text-decoration:none}
     .pdp-rating .stars{display:flex;gap:4px;color:#E2CFA8}
     .pdp-rating b{font-weight:500;color:#332C2A}
     .pdp-rating span{font-weight:300}
@@ -275,10 +275,14 @@
         <div class="pdp-head">
           {%- render 'echo-crumbs', list: cl, inline: true -%}
           <h1 class="pdp-title">{{ i[8] }}</h1>
-          {%- assign rating = product.metafields.reviews.rating.value -%}
+          {%- assign rating_val = product.metafields.reviews.rating.value.rating -%}
           {%- assign rcount = product.metafields.reviews.rating_count | default: 0 -%}
-          {%- if rating != blank -%}
-            <a href="#reviews" class="pdp-rating"><span class="stars" aria-hidden="true">{{ ic_star }}{{ ic_star }}{{ ic_star }}{{ ic_star }}{{ ic_star }}</span><b>{{ rating.rating | round: 1 }}</b> <span>(<u>{{ 'echo.common.reviews_count' | t: count: rcount }}</u>)</span></a>
+          {%- if rating_val == blank and section.settings.rating_fallback != blank -%}
+            {%- assign rating_val = section.settings.rating_fallback | replace: ',', '.' | plus: 0 -%}
+            {%- assign rcount = section.settings.rating_count_fallback | default: 0 | plus: 0 -%}
+          {%- endif -%}
+          {%- if rating_val != blank -%}
+            <a href="#reviews" class="pdp-rating"><span class="stars" aria-hidden="true">{{ ic_star }}{{ ic_star }}{{ ic_star }}{{ ic_star }}{{ ic_star }}</span><b>{{ rating_val | round: 1 }}</b> <span>(<u>{{ 'echo.common.reviews_count' | t: count: rcount }}</u>)</span></a>
           {%- endif -%}
         </div>
         <div class="pdp-price">
@@ -419,6 +423,9 @@
     { "type": "textarea", "id": "care_wool", "label": "Care text for wool (when no care guide)", "default": "Hand wash cold. Do not bleach. Dry flat after washing. Iron at low temperature. Professional dry clean." },
     { "type": "textarea", "id": "care_cotton", "label": "Care text for cotton (when no care guide)", "default": "Machine wash cold on a gentle cycle. Do not bleach. Dry flat after washing. Iron at medium temperature. Professional dry clean." },
     { "type": "textarea", "id": "ph_labels", "label": "Gallery placeholder labels (separate with |)", "info": "Shown in empty gallery slots until more photos are added. [N] = edition size.", "default": "In use: on a sofa, someone wrapped in it | Scale: on a double bed | 10 sec clip: this design on the knitting machine | Flat lay: full pattern | Woven label: “7 of [N]”" },
+    { "type": "paragraph", "content": "Stars under the product name: a product's own rating (reviews.rating and reviews.rating_count metafields) is used when it exists, otherwise the two values below." },
+    { "type": "text", "id": "rating_fallback", "label": "Rating shown when a product has none", "info": "For example 4.9. Leave empty to hide the stars until a product has a rating." },
+    { "type": "text", "id": "rating_count_fallback", "label": "Number of reviews shown with it", "info": "For example 8." },
     { "type": "textarea", "id": "gc_text", "label": "Gift card text (when product has no description)", "default": "Give the gift of choice. An EchoByJMG eGift card lets your loved one explore our limited-edition collection and choose the piece that speaks to them: a cushion cover, a blanket, a bag or an accessory, all crafted from rescued premium yarns. Delivered instantly by email, redeemable at checkout. No expiry." }
   ]
 }
