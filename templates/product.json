@@ -23,7 +23,9 @@
         "care_wool": "Hand wash cold. Do not bleach. Dry flat after washing. Iron at low temperature. Professional dry clean.",
         "care_cotton": "Machine wash cold on a gentle cycle. Do not bleach. Dry flat after washing. Iron at medium temperature. Professional dry clean.",
         "ph_labels": "In use: on a sofa, someone wrapped in it | Scale: on a double bed | 10 sec clip: this design on the knitting machine | Flat lay: full pattern | Woven label: “7 of [N]”",
-        "gc_text": "Give the gift of choice. Let your loved ones pick their favorites from our limited-edition collection of knits, all crafted from rescued premium yarns. Delivered instantly by email and ready to use at checkout, with no expiry date."
+        "gc_text": "Give the gift of choice. Let your loved ones pick their favorites from our limited-edition collection of knits, all crafted from rescued premium yarns. Delivered instantly by email and ready to use at checkout, with no expiry date.",
+        "rating_fallback": "4.9",
+        "rating_count_fallback": "8"
       }
     },
     "qa": {
