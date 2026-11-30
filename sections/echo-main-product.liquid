@@ -366,6 +366,14 @@
       {%- liquid
         assign pcomp = comp | default: i[13]
         assign pcl = pcomp | downcase
+        assign ocs_k = 'ocs-blended'
+        if pcl contains '100% organic'
+          assign ocs_k = 'ocs'
+        endif
+        assign rcs_k = 'rcs-blended'
+        if pcl contains '100% recycl'
+          assign rcs_k = 'rcs'
+        endif
         assign origin_default = 'echo.main_product.origin_default' | t
         assign porigin = i[12] | default: section.settings.origin | default: origin_default
         assign set_items = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
@@ -400,8 +408,8 @@
         </div></details>
         <details class="acc" open><summary>{{ 'echo.main_product.certificates' | t }}<span class="ic-plus">{{ ic_plus }}</span><span class="ic-minus">{{ ic_minus }}</span></summary><div class="body pdp-certs">
           <div class="it">{% render 'echo-cert-logo', k: 'bsci', h: 88 %}<div class="tx"><div class="hd"><b>{{ 'echo.product_passport.bsci_compliance' | t }}</b><a class="ulink" href="{% render 'echo-url', key: 'factory' %}">{{ 'echo.main_product.our_certificates' | t }}</a></div><span class="sub">{{ bsci_line }}</span></div></div>
-          {%- if pcl contains 'organic' and section.settings.ocs_no != blank -%}<div class="it">{% render 'echo-cert-logo', k: 'ocs', h: 88 %}<div class="tx"><div class="hd"><b>{{ 'echo.product_passport.organic_content_standard' | t }}</b></div>{%- unless section.settings.ocs_no contains '[no.]' -%}<span class="sub">{{ section.settings.ocs_no }}</span>{%- endunless -%}</div></div>{%- endif -%}
-          {%- if pcl contains 'recycl' and section.settings.rcs_no != blank -%}<div class="it">{% render 'echo-cert-logo', k: 'rcs', h: 88 %}<div class="tx"><div class="hd"><b>{{ 'echo.product_passport.recycled_claim_standard' | t }}</b></div>{%- unless section.settings.rcs_no contains '[no.]' -%}<span class="sub">{{ section.settings.rcs_no }}</span>{%- endunless -%}</div></div>{%- endif -%}
+          {%- if pcl contains 'organic' and section.settings.ocs_no != blank -%}<div class="it">{% render 'echo-cert-logo', k: ocs_k, h: 88 %}<div class="tx"><div class="hd"><b>{{ 'echo.product_passport.organic_content_standard' | t }}</b></div>{%- unless section.settings.ocs_no contains '[no.]' -%}<span class="sub">{{ section.settings.ocs_no }}</span>{%- endunless -%}</div></div>{%- endif -%}
+          {%- if pcl contains 'recycl' and section.settings.rcs_no != blank -%}<div class="it">{% render 'echo-cert-logo', k: rcs_k, h: 88 %}<div class="tx"><div class="hd"><b>{{ 'echo.product_passport.recycled_claim_standard' | t }}</b></div>{%- unless section.settings.rcs_no contains '[no.]' -%}<span class="sub">{{ section.settings.rcs_no }}</span>{%- endunless -%}</div></div>{%- endif -%}
         </div></details>
         <details class="acc"><summary>{{ 'echo.main_product.delivery_and_return' | t }}<span class="ic-plus">{{ ic_plus }}</span><span class="ic-minus">{{ ic_minus }}</span></summary><div class="body">{{ delivery_text }} <a class="link" href="{{ routes.root_url }}pages/faq">{{ 'echo.main_product.more_about_delivery' | t }}</a></div></details>
       </div>
