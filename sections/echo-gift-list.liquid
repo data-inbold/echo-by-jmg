@@ -7,9 +7,6 @@
   capture u_home
     render 'echo-url', key: 'home'
   endcapture
-  capture u_gc
-    render 'echo-url', key: 'gift-card'
-  endcapture
   assign t_home = 'echo.common.home' | t
   assign crumb_list = t_home | append: '::' | append: u_home | append: '||' | append: section.settings.crumb_current
   assign col = section.settings.collection
@@ -102,7 +99,6 @@
       <button type="button" data-tab="all" aria-pressed="true">{{ 'echo.common.shop_all' | t }}</button>
       <button type="button" data-tab="pop" aria-pressed="false">{{ 'echo.gift.popular_gifts' | t }}</button>
       {%- for b in occs -%}<button type="button" data-tab="o{{ forloop.index }}" aria-pressed="false" {{ b.shopify_attributes }}>{{ b.settings.title }}</button>{%- endfor -%}
-      <a href="{{ u_gc }}">{{ 'echo.common.gift_card' | t }}</a>
     </nav>
   </div>
 </section>
