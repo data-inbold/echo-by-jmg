@@ -34,8 +34,14 @@
               endcapture
               assign t = t | replace: b.settings.link_word, a_html
             endif
+            assign step_img = ''
+            if b.settings.image != blank
+              assign step_img = b.settings.image | image_url: width: 1600
+            elsif b.settings.photo != blank
+              assign step_img = b.settings.photo | asset_url
+            endif
           -%}
-          <details class="how-i" name="how-steps"{% if forloop.first %} open{% endif %} {{ b.shopify_attributes }}><summary>{{ b.settings.title }}</summary><div class="b"><p>{{ t }}</p></div></details>
+          <details class="how-i" name="how-steps"{% if forloop.first %} open{% endif %}{% if step_img != blank %} data-img="{{ step_img }}"{% endif %} {{ b.shopify_attributes }}><summary>{{ b.settings.title }}</summary><div class="b"><p>{{ t }}</p></div></details>
         {%- endfor -%}
         {%- if section.settings.show_icon -%}<span class="how-icon wool-ico" aria-hidden="true" style="--ico:url('{{ 'echo-wool-icon.png' | asset_url }}')"></span>{%- endif -%}
       </div>
@@ -50,6 +56,21 @@
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var sec=document.currentScript.previousElementSibling;if(!sec)return;
+  var img=sec.querySelector('.how-media img');if(!img)return;
+  var orig={src:img.getAttribute('src'),srcset:img.getAttribute('srcset'),sizes:img.getAttribute('sizes')};
+  sec.querySelectorAll('details.how-i').forEach(function(d){
+    d.addEventListener('toggle',function(){
+      if(!d.open)return;
+      var u=d.getAttribute('data-img');
+      if(u){img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=u}
+      else{img.src=orig.src;if(orig.srcset)img.setAttribute('srcset',orig.srcset);if(orig.sizes)img.setAttribute('sizes',orig.sizes)}
+    });
+  });
+})();
+</script>
 {%- endcapture -%}
 {%- render 'echo-links', html: echo_out -%}
 {% schema %}
@@ -73,6 +94,8 @@
     { "type": "step", "name": "Step", "settings": [
       { "type": "text", "id": "title", "label": "Title", "default": "We rescue the yarn" },
       { "type": "textarea", "id": "text", "label": "Text", "default": "Unused yarn left after fashion production runs in our own factory. Never worn, never recycled fibre." },
+      { "type": "image_picker", "id": "image", "label": "Photo shown when this step is open", "info": "Empty = the section photo (or the bundled file below)." },
+      { "type": "text", "id": "photo", "label": "Bundled photo file", "info": "File name in assets. Used when no photo is picked." },
       { "type": "text", "id": "link_word", "label": "Word to link (optional)", "info": "A word in the text that becomes a link, for example Yarn Passport." },
       { "type": "text", "id": "link", "label": "Link", "info": "Page address or echo:passport" }
     ] }
