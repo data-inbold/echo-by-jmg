@@ -14,6 +14,7 @@
       "type": "echo-page-top",
       "settings": {
         "crumb_current": "Shop",
+        "show_thread": true,
         "heading": "Shop",
         "pad_top": 40,
         "pad_bottom": 0
@@ -74,7 +75,7 @@
         "tile_4"
       ],
       "settings": {
-        "show_thread": true,
+        "show_thread": false,
         "spacing": "tight",
         "bg": "paper",
         "heading": "",
