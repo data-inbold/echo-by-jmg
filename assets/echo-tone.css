@@ -497,3 +497,11 @@ body.template-yarn-passport #app{background:#F2EEEA}
 }
 
 .nav .main [data-nav-help],.nav .main [data-nav-help][aria-expanded="true"],.nav .main a[href$="/help"]{border-bottom-color:transparent}
+
+/* "View products" and "See all": the underline is redrawn from the left on hover, like the menu links */
+.pg-left a.link,.hd-cap a,.mm-card-go,.ar-all{border-bottom:0!important;background:linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat}
+.mm-card-go{background-image:linear-gradient(#fff,#fff)}
+.pg-left a.link:hover,.pg-left a.link:focus-visible,.hd-cap a:hover,.hd-cap a:focus-visible,.mm-card:hover .mm-card-go,.mm-card:focus-visible .mm-card-go,.ar-all:hover,.ar-all:focus-visible{animation:ul-draw .35s ease}
+.mm-card:hover .mm-card-go{opacity:1}
+@keyframes ul-draw{from{background-size:0 1px}to{background-size:100% 1px}}
+@media (prefers-reduced-motion:reduce){.pg-left a.link:hover,.hd-cap a:hover,.mm-card:hover .mm-card-go,.ar-all:hover{animation:none}}
