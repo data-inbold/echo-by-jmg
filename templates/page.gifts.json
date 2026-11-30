@@ -1,10 +1,12 @@
-/* Gifts: second Figma layout (product list), 30 Nov 2026 */
+/* Gifts: product-list layout with the uploaded banner photo, 30 Nov 2026 */
 {
   "layout": "echo",
   "sections": {
     "hero": {
       "type": "echo-gift-hero",
-      "settings": {}
+      "settings": {
+        "photo": "shopify://shop_images/gifts-banner.png"
+      }
     },
     "list": {
       "type": "echo-gift-list",
@@ -79,7 +81,9 @@
     },
     "egift": {
       "type": "echo-egift-band",
-      "settings": {}
+      "settings": {
+        "bg_image": "shopify://shop_images/gifts-banner.png"
+      }
     },
     "faq": {
       "type": "echo-faq",
