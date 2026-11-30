@@ -533,3 +533,10 @@ body.template-yarn-passport #app{background:#F2EEEA}
 .nav .main .nav-split a{border-bottom:0!important;padding-bottom:1px;background:linear-gradient(#7C7E64,#7C7E64) left bottom/0 1px no-repeat;transition:background-size .3s ease}
 .nav .main .nav-split:hover a,.nav .main .nav-split:focus-within a,.nav .main .nav-split a[aria-current="page"],.nav .main .nav-split:has([aria-expanded="true"]) a{background-size:100% 1px}
 @media (prefers-reduced-motion:reduce){.nav .main .nav-split a{transition:none}}
+
+/* Gifts and Help: same hover underline as Shop and About Us, under the word only */
+.nav .main>a,.nav .main>button[data-nav-help]{padding:0;margin-block:4px;gap:4px}
+.nav .main>a,.nav .main>button[data-nav-help] .nav-word{display:inline-block;border-bottom:0!important;padding-bottom:1px;background:linear-gradient(#7C7E64,#7C7E64) left bottom/0 1px no-repeat;transition:background-size .3s ease}
+.nav .main>a:hover,.nav .main>a:focus-visible,.nav .main>a[aria-current="page"],.nav .main>button[data-nav-help]:hover .nav-word,.nav .main>button[data-nav-help]:focus-visible .nav-word{background-size:100% 1px}
+.nav .main>button[data-nav-help]{border-bottom:0!important}
+@media (prefers-reduced-motion:reduce){.nav .main>a,.nav .main>button[data-nav-help] .nav-word{transition:none}}
