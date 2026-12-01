@@ -19,14 +19,14 @@
         "photo_mobile": "",
         "alt": "Festive knitted throws and cushion covers by a Christmas tree",
         "focus": "50% 50%",
-        "bg": "#3D0B1C",
+        "bg": "#3d0b1c",
         "fg": "#fbf6f1",
         "sub": "#f1e7e0",
         "photo_bg": "",
         "heading": "The X'mas Collection",
         "lead": "Festive throws, cushion covers and cosy accessories, knitted from rescued premium yarn in numbered editions. Wrap someone you love in something that lasts.",
-        "btn_label": "Shop the collection",
-        "btn_link": "#products"
+        "btn_label": "",
+        "btn_link": ""
       }
     },
     "main": {
