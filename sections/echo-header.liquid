@@ -327,10 +327,10 @@
               <a href="{% render 'echo-url', key: 'happy-habitat' %}">{{ 'echo.header.happy_habitat' | t }}</a>
               {%- comment -%}Last pieces hidden for now{%- endcomment -%}
               <a href="{% render 'echo-url', key: 'gift-card' %}">{{ 'echo.common.gift_card' | t }}</a>
-              <a href="{% render 'echo-url', key: 'blankets' %}">{{ settings.echo_col_blankets.title | default: 'echo.common.blankets' | t }}</a>
-              <a href="{% render 'echo-url', key: 'cushions' %}">{{ settings.echo_col_cushions.title | default: 'echo.common.cushion_covers' | t }}</a>
-              <a href="{% render 'echo-url', key: 'bags' %}">{{ settings.echo_col_bags.title | default: 'echo.common.bags' | t }}</a>
-              <a href="{% render 'echo-url', key: 'accessories' %}">{{ settings.echo_col_accessories.title | default: 'echo.common.accessories' | t }}</a>
+              <a href="{% render 'echo-url', key: 'blankets' %}">{% if settings.echo_col_blankets != blank %}{{ settings.echo_col_blankets.title }}{% else %}{{ 'echo.common.blankets' | t }}{% endif %}</a>
+              <a href="{% render 'echo-url', key: 'cushions' %}">{% if settings.echo_col_cushions != blank %}{{ settings.echo_col_cushions.title }}{% else %}{{ 'echo.common.cushion_covers' | t }}{% endif %}</a>
+              <a href="{% render 'echo-url', key: 'bags' %}">{% if settings.echo_col_bags != blank %}{{ settings.echo_col_bags.title }}{% else %}{{ 'echo.common.bags' | t }}{% endif %}</a>
+              <a href="{% render 'echo-url', key: 'accessories' %}">{% if settings.echo_col_accessories != blank %}{{ settings.echo_col_accessories.title }}{% else %}{{ 'echo.common.accessories' | t }}{% endif %}</a>
             {%- elsif m_kind == 'about' -%}
               <a href="{% render 'echo-url', key: 'passport' %}">{{ 'echo.header.yarn_passport' | t }}</a>
               <a href="{% render 'echo-url', key: 'factory' %}">{{ 'echo.header.factory_certificates' | t }}</a>
