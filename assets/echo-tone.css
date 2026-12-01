@@ -545,3 +545,10 @@ body.template-yarn-passport #app{background:#F2EEEA}
 @media(max-width:719px){
   .nav .tools .hcart [data-bag-count]{position:static;min-width:0;height:auto;line-height:inherit;border-radius:0;background:none;color:inherit;font:inherit!important;padding:0;text-align:inherit}
 }
+
+/* phones and tablets: the photo in a text-and-photo panel fills the panel width instead of sitting at half width */
+@media(max-width:879px){
+  .split.panel>.ph,.split.panel>.ethr-host{width:100%;max-width:100%}
+  .split.panel>.ethr-host>.ph{width:100%}
+  .split.panel .ph.pic img{width:100%;height:100%;object-fit:cover}
+}
