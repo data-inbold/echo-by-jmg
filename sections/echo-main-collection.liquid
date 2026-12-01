@@ -191,7 +191,7 @@
           {%- assign sort_opts = 'manual|price-ascending|price-descending|created-ascending|created-descending|title-ascending|title-descending' | split: '|' -%}
           {%- assign sort_names = 'echo.main_collection.featured|echo.main_collection.price_low_to_high|echo.main_collection.price_high_to_low|echo.main_collection.date_old_to_new|echo.main_collection.date_new_to_old|echo.main_collection.alpha_az|echo.main_collection.alpha_za' | split: '|' -%}
           {%- for o in sort_opts -%}
-            <label class="fl-radio"><input type="radio" name="pl-sort" data-sort-radio value="{{ o }}"{% if sort == o %} checked{% endif %}>{{ sort_names[forloop.index0] | t }}</label>
+            <label class="fl-radio"><input type="radio" name="pl-sort" data-sort-radio value="{{ o }}"{% if collection.sort_by == o %} checked{% endif %}>{{ sort_names[forloop.index0] | t }}</label>
           {%- endfor -%}
         </div>
       </details>
