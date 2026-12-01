@@ -177,11 +177,18 @@
         "photo": "echo-twister-outdoor.jpg",
         "focus": "50% 50%"
       }
+    },
+    "egift": {
+      "type": "echo-egift-band",
+      "settings": {
+        "bg_image": "shopify://shop_images/gifts-banner.png"
+      }
     }
   },
   "order": [
     "hero",
     "list",
+    "egift",
     "faq",
     "illustration",
     "club"
