@@ -347,7 +347,7 @@
               <button class="btn" type="submit"{% unless variant.available %} disabled{% endunless %}>{{ 'echo.main_product.add_to_cart' | t }}</button>
             </div>
             {%- if section.settings.show_mobilepay -%}
-              <button class="btn ghost mp-out" type="submit" name="return_to" value="/checkout" data-buynow>{{ 'echo.main_product.pay_with' | t }} <img src="{{ 'echo-pay-mobilepay.png' | asset_url }}" alt="MobilePay" width="81" height="16"></button>
+              <button class="btn ghost mp-out" type="submit" name="return_to" value="/checkout" data-buynow>{{ 'echo.main_product.pay_with_mobilepay' | t }}</button>
             {%- endif -%}
           {%- endform -%}
           <ul class="pdp-ticks">
