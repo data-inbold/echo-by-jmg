@@ -224,7 +224,7 @@
           "type": "stat",
           "settings": {
             "n": "{batches}",
-            "text": "Numbered pieces",
+            "text": "Number of Batches",
             "icon_file": "echo-stat-pillows.png"
           }
         },
@@ -285,6 +285,7 @@
         "media_first": true,
         "rev": false,
         "top": false,
+        "mobile_full": true,
         "gap": 16,
         "hide_on_gift": false,
         "eyebrow": "",
@@ -296,7 +297,6 @@
         "caption": "Ming, founder of EchoByJMG",
         "small": "",
         "outer_heading": "Our Story",
-        "mobile_full": true,
         "panel": "white",
         "chips": "",
         "badges": "",
@@ -371,6 +371,7 @@
         "media_first": false,
         "rev": false,
         "top": false,
+        "mobile_full": false,
         "gap": 16,
         "hide_on_gift": false,
         "eyebrow": "",
