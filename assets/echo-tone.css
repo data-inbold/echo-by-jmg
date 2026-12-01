@@ -540,3 +540,8 @@ body.template-yarn-passport #app{background:#F2EEEA}
 .nav .main>a:hover,.nav .main>a:focus-visible,.nav .main>a[aria-current="page"],.nav .main>button[data-nav-help]:hover .nav-word,.nav .main>button[data-nav-help]:focus-visible .nav-word{background-size:100% 1px}
 .nav .main>button[data-nav-help]{border-bottom:0!important}
 @media (prefers-reduced-motion:reduce){.nav .main>a,.nav .main>button[data-nav-help] .nav-word{transition:none}}
+
+/* phones: no round badge on the cart count, it reads "Cart (0)" like on desktop */
+@media(max-width:719px){
+  .nav .tools .hcart [data-bag-count]{position:static;min-width:0;height:auto;line-height:inherit;border-radius:0;background:none;color:inherit;font:inherit!important;padding:0;text-align:inherit}
+}
