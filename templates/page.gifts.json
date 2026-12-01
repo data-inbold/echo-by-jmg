@@ -108,6 +108,21 @@
         "pad_bottom": 80
       }
     },
+    "egift": {
+      "type": "echo-egift-band",
+      "settings": {
+        "bg_image": "shopify://shop_images/gifts-banner.png",
+        "bg_file": "echo-v2-gift.jpg",
+        "card_image": "shopify://shop_images/egiftcard.png",
+        "card_file": "echo-puff-friends.jpg",
+        "card_alt": "The EchoByJMG eGift card",
+        "heading": "eGift Card",
+        "text": "Not sure what to get them? Let them pick out their favorites instead. Sent by email, with no expiry date. Available in DKK 100, 250, 500 or 1,000.",
+        "link_label": "Buy a gift card",
+        "link": "echo:gift-card",
+        "show_thread": true
+      }
+    },
     "faq": {
       "type": "echo-faq",
       "blocks": {
@@ -176,12 +191,6 @@
         "image": "shopify://shop_images/Join_the_Cozy_Club.png",
         "photo": "echo-twister-outdoor.jpg",
         "focus": "50% 50%"
-      }
-    },
-    "egift": {
-      "type": "echo-egift-band",
-      "settings": {
-        "bg_image": "shopify://shop_images/gifts-banner.png"
       }
     }
   },
