@@ -73,6 +73,7 @@
   .echo-statline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);padding:10px 12px;font-size:13px}
   .echo-stat-n{font:600 17px/1 var(--display)}
   .echo-points.years{grid-template-columns:1fr 1fr;gap:20px 16px}.echo-points.years b{font:800 24px/1.1 var(--display);margin-bottom:6px}
+  @media (max-width:879px){.split--bleed>.ph,.split--bleed>.ethr-host{margin-inline:calc(50% - 50vw);width:auto;max-width:none}.split--bleed>.ph,.split--bleed>.ethr-host>.ph{border-radius:0;border:0;aspect-ratio:4/3!important;height:auto;min-height:0}}
   @media (max-width:749px){.echo-points{grid-template-columns:1fr}.echo-points.years{grid-template-columns:1fr 1fr}}
 </style>
 {%- unless section.settings.hide_on_gift and product.gift_card? -%}
@@ -80,7 +81,7 @@
   {%- if section.settings.outer_heading != blank -%}<div class="wrap" style="margin-bottom:28px"><h2 class="h2">{{ section.settings.outer_heading }}</h2></div>{%- endif -%}
   {%- if section.settings.thread -%}{%- render 'echo-thread', shape: 'long', side: 'r', x: -14, y: -182, w: 366, cap: true, z: 3, mx: -24, my: -90, mw: 150 -%}{%- endif -%}
   {%- if section.settings.icon -%}<img class="split-ico" src="{{ 'echo-yarnknitting-ourstory.png' | asset_url }}" alt="" width="109" height="120" loading="lazy">{%- endif -%}
-  <div class="wrap split{% if section.settings.rev %} rev{% endif %}{% if section.settings.panel != 'none' %} panel panel-{{ section.settings.panel }}{% if section.settings.media_first %} mf{% endif %}{% endif %}"{% if section.settings.top %} style="align-items:start"{% endif %}>
+  <div class="wrap split{% if section.settings.mobile_full %} split--bleed{% endif %}{% if section.settings.rev %} rev{% endif %}{% if section.settings.panel != 'none' %} panel panel-{{ section.settings.panel }}{% if section.settings.media_first %} mf{% endif %}{% endif %}"{% if section.settings.top %} style="align-items:start"{% endif %}>
     {%- if section.settings.media_first -%}{{ media }}{{ text }}{%- else -%}{{ text }}{{ media }}{%- endif -%}
   </div>
 </section>
@@ -96,6 +97,7 @@
     { "type": "checkbox", "id": "media_first", "label": "Media first (left on desktop)", "default": true },
     { "type": "checkbox", "id": "rev", "label": "Swap columns on desktop", "default": false },
     { "type": "checkbox", "id": "top", "label": "Align to top", "default": false },
+    { "type": "checkbox", "id": "mobile_full", "label": "Photo or video full width on phones", "info": "The media runs edge to edge on phones and tablets, and scales with the screen.", "default": false },
     { "type": "range", "id": "gap", "label": "Text spacing", "min": 10, "max": 20, "step": 2, "default": 16, "unit": "px" },
     { "type": "checkbox", "id": "hide_on_gift", "label": "Hide on gift card product", "default": false },
     { "type": "header", "content": "Text" },
