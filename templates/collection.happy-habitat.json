@@ -19,13 +19,13 @@
         "photo_mobile": "",
         "alt": "Playful knitted throws and cushion covers for kids' rooms",
         "focus": "50% 50%",
-        "bg": "#C3D8F1",
-        "fg": "#ffffff",
-        "sub": "#C3D8F1",
-        "photo_bg": "#C3D8F1",
+        "bg": "#c3d8f1",
+        "fg": "#380F1C",
+        "sub": "#c3d8f1",
+        "photo_bg": "#c3d8f1",
         "heading": "Happy Habitat",
         "lead": "Rainbows, clouds, cats and pups. Playful knitted pieces for nurseries and kids' rooms.",
-        "btn_label": "Shop Happy Habitat",
+        "btn_label": "",
         "btn_link": "#products"
       }
     },
