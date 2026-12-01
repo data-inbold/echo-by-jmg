@@ -102,7 +102,7 @@
 {%- endcapture -%}
 <header class="site" id="hdr">
   <div class="wrap nav">
-    <button class="burger x" aria-label="{{ 'echo.header.menu' | t | escape }}" aria-expanded="false" data-act="menu">☰</button>
+    <button class="burger x" aria-label="{{ 'echo.header.menu' | t | escape }}" aria-expanded="false" data-act="menu"><svg class="bi-list" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8ZM40 72h176a8 8 0 0 0 0-16H40a8 8 0 0 0 0 16Zm176 112H40a8 8 0 0 0 0 16h176a8 8 0 0 0 0-16Z"/></svg><svg class="bi-x" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button>
     <a class="logo" href="{{ u_home }}" style="--logo-h:{{ section.settings.logo_height_mobile }}px;--logo-h-d:{{ section.settings.logo_height }}px">{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 480 | image_tag: alt: shop.name, widths: '160, 240, 360, 480', sizes: '(min-width: 980px) 160px, 100px' }}{% else %}<img src="{{ 'echo-logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="142" height="32">{% endif %}</a>
     {%- if hm != blank -%}
     <nav class="main" aria-label="{{ 'echo.header.main' | t | escape }}">
@@ -312,11 +312,16 @@
         {%- for l in hm.links -%}
           {%- assign m_t = l.handle | replace: '-', ' ' -%}{%- assign m_url = l.url -%}
           {%- if m_t == 'gift' or m_t == 'gifts' -%}{%- capture m_url -%}{%- render 'echo-url', key: 'gifts' -%}{%- endcapture -%}{%- endif -%}
-          {%- if l.url == '#' or l.url == blank -%}<span class="mm-h">{{ l.title }}</span>{%- else -%}<a href="{{ m_url | strip }}">{{ l.title }}</a>{%- endif -%}
-          {%- assign l_t = l.handle | replace: '-', ' ' -%}
-{%- assign l_key = ',' | append: l_t | append: ',' -%}
-          {%- if mega_t != blank and mega_set contains l_key -%}
+          {%- if help_t != blank and m_t == help_t -%}{%- capture m_url -%}{%- render 'echo-url', key: 'help' -%}{%- endcapture -%}{%- endif -%}
+          {%- assign l_key = ',' | append: m_t | append: ',' -%}
+          {%- assign m_kind = '' -%}
+          {%- if mega_t != blank and mega_set contains l_key -%}{%- assign m_kind = 'shop' -%}{%- endif -%}
+          {%- if about_t != blank and m_t == about_t -%}{%- assign m_kind = 'about' -%}{%- endif -%}
+          {%- if m_kind == '' and l.links.size > 0 -%}{%- assign m_kind = 'menu' -%}{%- endif -%}
+          {%- if m_kind != '' -%}
+            <details class="mm-acc" name="mm-acc"><summary><span>{{ l.title }}</span><svg class="mm-caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
             <div class="sub">
+            {%- if m_kind == 'shop' -%}
               <a href="{% render 'echo-url', key: 'xmas' %}">{{ 'echo.header.xmas' | t }}</a>
               <a href="{% render 'echo-url', key: 'sets' %}">{{ 'echo.header.pillow_talk_sets' | t }}</a>
               <a href="{% render 'echo-url', key: 'happy-habitat' %}">{{ 'echo.header.happy_habitat' | t }}</a>
@@ -326,31 +331,19 @@
               <a href="{% render 'echo-url', key: 'cushions' %}">{{ settings.echo_col_cushions.title | default: 'echo.common.cushion_covers' | t }}</a>
               <a href="{% render 'echo-url', key: 'bags' %}">{{ settings.echo_col_bags.title | default: 'echo.common.bags' | t }}</a>
               <a href="{% render 'echo-url', key: 'accessories' %}">{{ settings.echo_col_accessories.title | default: 'echo.common.accessories' | t }}</a>
-            </div>
-          {%- endif -%}
-          {%- if about_t != blank and l_t == about_t -%}
-            <div class="sub">
-              <a href="{% render 'echo-url', key: 'story' %}">{{ 'echo.header.about_us' | t }}</a>
+            {%- elsif m_kind == 'about' -%}
               <a href="{% render 'echo-url', key: 'passport' %}">{{ 'echo.header.yarn_passport' | t }}</a>
               <a href="{% render 'echo-url', key: 'factory' %}">{{ 'echo.header.factory_certificates' | t }}</a>
               <a href="{% render 'echo-url', key: 'tracker' %}">{{ 'echo.header.yarn_tracker' | t }}</a>
               <a href="{% render 'echo-url', key: 'journal' %}">{{ 'echo.header.stories' | t }}</a>
-            </div>
+            {%- else -%}
+              {%- for c in l.links -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- for g in c.links -%}<a href="{{ g.url }}">{{ g.title }}</a>{%- endfor -%}{%- endfor -%}
+            {%- endif -%}
+            </div></details>
+          {%- elsif l.url == '#' or l.url == blank -%}<span class="mm-h">{{ l.title }}</span>
+          {%- else -%}<a class="mm-link" href="{{ m_url | strip }}">{{ l.title }}</a>
           {%- endif -%}
-          {%- if help_t != blank and l_t == help_t -%}
-            <div class="sub">
-              <a href="{% render 'echo-url', key: 'help' %}">{{ 'echo.footer.questions_and_answers' | t }}</a>
-              <a href="{% render 'echo-url', key: 'track' %}">{{ 'echo.common.track_your_order' | t }}</a>
-              <a href="{% render 'echo-url', key: 'returns' %}">{{ 'echo.common.returns' | t }}</a>
-              <a href="{% render 'echo-url', key: 'care' %}">{{ 'echo.footer.size_and_care_guide' | t }}</a>
-              <a href="{% render 'echo-url', key: 'gc-balance' %}">{{ 'echo.footer.gift_card_balance' | t }}</a>
-              <a href="{% render 'echo-url', key: 'corporate' %}">{{ 'echo.common.corporate_gifts' | t }}</a>
-              <a href="{% render 'echo-url', key: 'contact' %}">{{ 'echo.common.contact' | t }}</a>
-            </div>
-          {%- endif -%}
-          {%- if l.links.size > 0 -%}<div class="sub">{%- for c in l.links -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- for g in c.links -%}<a href="{{ g.url }}">{{ g.title }}</a>{%- endfor -%}{%- endfor -%}</div>{%- endif -%}
         {%- endfor -%}
-        <a href="{{ routes.account_url }}">{{ 'echo.common.account' | t }}</a>
       {%- else -%}
       <a href="{{ u_all }}"><b>{{ 'echo.common.shop_all' | t }}</b></a>
       <div class="sub">
