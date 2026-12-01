@@ -73,7 +73,7 @@
   .echo-statline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);padding:10px 12px;font-size:13px}
   .echo-stat-n{font:600 17px/1 var(--display)}
   .echo-points.years{grid-template-columns:1fr 1fr;gap:20px 16px}.echo-points.years b{font:800 24px/1.1 var(--display);margin-bottom:6px}
-  @media (max-width:879px){.split--bleed>.ph,.split--bleed>.ethr-host{margin-inline:calc(50% - 50vw);width:auto;max-width:none}.split--bleed>.ph,.split--bleed>.ethr-host>.ph{border-radius:0;border:0;aspect-ratio:4/3!important;height:auto;min-height:0}}
+  @media (max-width:879px){.split.split--bleed>.ph,.split.split--bleed>.ethr-host{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important;align-self:stretch}.split.split--bleed>.ph,.split.split--bleed>.ethr-host>.ph,.split.split--bleed.panel .ph{width:100%;height:auto;min-height:0;border:0;border-radius:0;aspect-ratio:4/3!important}.split.split--bleed .ph video,.split.split--bleed .ph img{width:100%;height:100%;object-fit:cover}}
   @media (max-width:749px){.echo-points{grid-template-columns:1fr}.echo-points.years{grid-template-columns:1fr 1fr}}
 </style>
 {%- unless section.settings.hide_on_gift and product.gift_card? -%}
