@@ -13,26 +13,39 @@
     "banner": {
       "type": "echo-xmas-banner",
       "settings": {
+        "layout": "below",
+        "image": "shopify://shop_images/Christmas-banner.png",
         "photo": "echo-xmas-banner.jpg",
+        "photo_mobile": "",
+        "alt": "Festive knitted throws and cushion covers by a Christmas tree",
+        "focus": "50% 50%",
+        "bg": "#3D0B1C",
+        "fg": "#fbf6f1",
+        "sub": "#f1e7e0",
+        "photo_bg": "",
         "heading": "The X'mas Collection",
         "lead": "Festive throws, cushion covers and cosy accessories, knitted from rescued premium yarn in numbered editions. Wrap someone you love in something that lasts.",
         "btn_label": "Shop the collection",
-        "btn_link": "#products",
-        "alt": "Festive knitted throws and cushion covers by a Christmas tree"
+        "btn_link": "#products"
       }
     },
     "main": {
       "type": "echo-main-collection",
       "settings": {
         "mode": "all",
+        "only": "all",
         "picks": [],
         "crumb": "X'mas Collection",
+        "hide_heading": true,
         "h1": "Gifts for a cosy Christmas",
         "intro": "",
         "pad_top": 40,
         "pad_bottom": 40,
         "show_tile": false,
-        "hide_heading": true
+        "tile_eyebrow": "The Yarn Passport",
+        "tile_heading": "Why is every piece numbered?",
+        "tile_text": "The yarn decides the edition size. Read how it works.",
+        "tile_link": ""
       }
     }
   },
