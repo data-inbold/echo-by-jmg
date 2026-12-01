@@ -12,7 +12,7 @@
 <footer class="site" id="ftr">
   <div class="wrap fgrid">
     <div class="f-brand">
-      <a class="f-logo" href="{% render 'echo-url', key: 'home' %}" aria-label="{{ shop.name | escape }}">{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 352 | image_tag: alt: shop.name, widths: '88, 176, 352', sizes: '88px', loading: 'lazy' }}{% else %}<img src="{{ 'echo-footer-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="88" height="88" loading="lazy">{% endif %}</a>
+      <a class="f-logo" href="{% render 'echo-url', key: 'home' %}" aria-label="{{ shop.name | escape }}">{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 352 | image_tag: alt: shop.name, widths: '88, 176, 352', sizes: '88px', loading: 'lazy' }}{% else %}<img src="{{ 'echo-footer-logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="88" height="88" loading="lazy">{% endif %}</a>
       <div class="f-certs">
         <a href="{{ u_factory }}" class="f-certs-t">{{ 'echo.footer.factories_and_certificates' | t }}</a>
         <div class="certrow f-certlogos">
