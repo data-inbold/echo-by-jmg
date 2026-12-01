@@ -340,8 +340,8 @@
               {%- for c in l.links -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- for g in c.links -%}<a href="{{ g.url }}">{{ g.title }}</a>{%- endfor -%}{%- endfor -%}
             {%- endif -%}
             </div></details>
-          {%- elsif l.url == '#' or l.url == blank -%}<span class="mm-h">{{ l.title }}</span>
-          {%- else -%}<a class="mm-link" href="{{ m_url | strip }}">{{ l.title }}</a>
+          {%- elsif l.url == '#' or l.url == blank -%}<span class="mm-link mm-h{% if forloop.last %} mm-last{% endif %}">{{ l.title }}</span>
+          {%- else -%}<a class="mm-link{% if forloop.last %} mm-last{% endif %}" href="{{ m_url | strip }}">{{ l.title }}</a>
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}

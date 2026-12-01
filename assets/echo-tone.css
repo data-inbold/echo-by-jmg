@@ -581,7 +581,9 @@ body.template-yarn-passport #app{background:#F2EEEA}
   .mobile-menu summary .mm-caret{flex:none;transition:transform .2s}
   .mobile-menu .mm-acc[open]>summary .mm-caret{transform:rotate(180deg)}
   .mobile-menu .mm-link{display:flex;align-items:center;height:56px;padding:10px 0;font:300 20px/normal var(--nav);color:#7C7E64;text-decoration:none}
-  .mobile-menu .mm-link:last-of-type{border-bottom:0}
+  .mobile-menu .mm-link.mm-last{border-bottom:0}
+  .mobile-menu .mm-link{border-bottom:1px dashed #ABA499}
+  .mobile-menu .mm-link.mm-last{border-bottom:0}
   .mobile-menu .mm-acc[open]>.sub{background:rgba(233,226,218,.5);padding:12px 0 24px;margin:0;display:flex;flex-direction:column}
   .mobile-menu .mm-acc .sub a{display:flex;align-items:center;height:40px;padding:0 24px;border:0;font:300 16px/normal var(--nav);color:#7C7E64;text-decoration:none;letter-spacing:0;text-transform:none}
   .mobile-menu .mm-lang{margin-top:auto;padding:24px 16px}
