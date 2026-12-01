@@ -19,13 +19,13 @@
         "photo_mobile": "",
         "alt": "Knitted throws shown with their matching cushion covers",
         "focus": "50% 50%",
-        "bg": "#F1E9E5",
+        "bg": "#f1e9e5",
         "fg": "#5a1620",
         "sub": "#3b2a22",
         "photo_bg": "",
         "heading": "Pillow Talk sets",
         "lead": "A throw and its matching cushion covers, knitted from the same yarn batch so the colours belong together.",
-        "btn_label": "Shop the sets",
+        "btn_label": "",
         "btn_link": "#products"
       }
     },
