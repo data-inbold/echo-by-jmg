@@ -13,23 +13,26 @@
     "banner": {
       "type": "echo-xmas-banner",
       "settings": {
+        "layout": "below",
+        "image": "shopify://shop_images/HappyHabitat-banner.png",
         "photo": "echo-happy-habitat-banner.jpg",
+        "photo_mobile": "",
         "alt": "Playful knitted throws and cushion covers for kids' rooms",
-        "bg": "#2F6E9E",
-        "photo_bg": "#C4E2F0",
-        "fg": "#FFFFFF",
-        "sub": "#E3F1FA",
+        "focus": "50% 50%",
+        "bg": "#C3D8F1",
+        "fg": "#ffffff",
+        "sub": "#e3f1fa",
+        "photo_bg": "#c4e2f0",
         "heading": "Happy Habitat",
         "lead": "Rainbows, clouds, cats and pups. Playful knitted pieces for nurseries and kids' rooms.",
         "btn_label": "Shop Happy Habitat",
-        "btn_link": "#products",
-        "focus": "50% 50%"
+        "btn_link": "#products"
       }
     },
     "main": {
       "type": "echo-main-collection",
       "settings": {
-        "crumb": "Happy Habitat",
+        "mode": "all",
         "only": "picks",
         "picks": [
           "happy-sunshine-throw-cloud",
@@ -45,10 +48,17 @@
           "joyful-rainbow-knitted-cushion-cover",
           "fluff-paws-cushion-cover"
         ],
+        "crumb": "Happy Habitat",
+        "hide_heading": true,
         "h1": "Happy Habitat, for kids’ rooms",
         "intro": "From play corners to quiet evenings. Playful pieces for nurseries and kids’ rooms, made to belong wherever comfort grows.",
         "pad_top": 40,
-        "hide_heading": true
+        "pad_bottom": 40,
+        "show_tile": false,
+        "tile_eyebrow": "The Yarn Passport",
+        "tile_heading": "Why is every piece numbered?",
+        "tile_text": "The yarn decides the edition size. Read how it works.",
+        "tile_link": ""
       }
     },
     "illustration": {
@@ -56,6 +66,7 @@
       "settings": {
         "photo": "echo-sofa-icon.png",
         "alt": "",
+        "bg": "none",
         "width": 126,
         "space_above": 20,
         "space_below": 20
@@ -67,9 +78,9 @@
         "heading": "Join the Cozy Club",
         "text": "Get 10% off your first order, and be the first to hear about our new designs!",
         "button_label": "Join the club",
+        "image": "shopify://shop_images/Join_the_Cozy_Club.png",
         "photo": "echo-twister-outdoor.jpg",
-        "focus": "50% 50%",
-        "image": "shopify://shop_images/Join_the_Cozy_Club.png"
+        "focus": "50% 50%"
       }
     }
   },
