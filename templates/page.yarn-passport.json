@@ -17,7 +17,7 @@
         "crumb_current": "Yarn Passport",
         "heading": "Every piece comes\nwith its own passport",
         "drawing_file": "echo-passport-blanket.png",
-        "logo_file": "echo-stat-logo.png",
+        "logo_file": "echo-stat-logo.svg",
         "text_1": "Our Yarn Passport reveals the journey behind your piece — its origins, materials, amount of yarn rescued, and total number of pieces in the batch.",
         "text_2": "View it on the product page and in your post-purchase email; or find each item’s unique number sewn directly into the physical label.",
         "picture_file": "echo-passport-booklet.webp",
@@ -41,7 +41,7 @@
         "row_1": {
           "type": "row",
           "settings": {
-            "icon_file": "echo-stat-yarn.png",
+            "icon_file": "echo-stat-yarn.svg",
             "label": "Origin",
             "text": "Where the rescued yarn came from, including the original production season and its rescue date."
           }
@@ -49,7 +49,7 @@
         "row_2": {
           "type": "row",
           "settings": {
-            "icon_file": "echo-stat-knit.png",
+            "icon_file": "echo-stat-knit.svg",
             "label": "Fibre",
             "text": "The yarn's composition, showing exactly what your piece is made from."
           }
@@ -57,7 +57,7 @@
         "row_3": {
           "type": "row",
           "settings": {
-            "icon_file": "echo-stat-logo.png",
+            "icon_file": "echo-stat-logo.svg",
             "label": "Batch",
             "text": "The reference number identifying the rescued yarn lot and its total weight in kilograms."
           }
@@ -65,7 +65,7 @@
         "row_4": {
           "type": "row",
           "settings": {
-            "icon_file": "echo-stat-pillows.png",
+            "icon_file": "echo-stat-pillows.svg",
             "label": "Your Number",
             "text": "The total number of pieces created from this limited production run. Your individual piece number is sewn into the product label."
           }

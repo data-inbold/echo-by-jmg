@@ -93,7 +93,7 @@
         "bg": "paper",
         "heading": "New vision for a 80-year family legacy",
         "lead": "With over 80-year of experience knitting for luxury fashion houses, we created EchoByJMG with one simple goal: to rescue the pristine surplus yarn left behind by fashion labels and reimagine it into cozy pieces for your home.",
-        "logo_file": "echo-stat-logo.png",
+        "logo_file": "echo-stat-logo.svg",
         "autoplay": true,
         "interval": 5,
         "strip_label": "Photos of the factory and the family"
@@ -212,7 +212,7 @@
           "settings": {
             "n": "{kg}",
             "text": "Yarn rescued",
-            "icon_file": "echo-stat-yarn.png"
+            "icon_file": "echo-stat-yarn.svg"
           }
         },
         "stat_2": {
@@ -220,7 +220,7 @@
           "settings": {
             "n": "{batches}",
             "text": "Batches",
-            "icon_file": "echo-stat-logo.png"
+            "icon_file": "echo-stat-logo.svg"
           }
         },
         "stat_3": {
@@ -228,7 +228,7 @@
           "settings": {
             "n": "{pieces}",
             "text": "Numbered pieces",
-            "icon_file": "echo-stat-knit.png"
+            "icon_file": "echo-stat-knit.svg"
           }
         },
         "stat_4": {
@@ -236,7 +236,7 @@
           "settings": {
             "n": "{open}",
             "text": "Available designs",
-            "icon_file": "echo-stat-pillows.png"
+            "icon_file": "echo-stat-pillows.svg"
           }
         },
         "batch_1": {

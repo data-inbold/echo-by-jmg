@@ -209,7 +209,7 @@
           "settings": {
             "n": "Since 1946",
             "text": "To present",
-            "icon_file": "echo-stat-logo.png"
+            "icon_file": "echo-stat-logo.svg"
           }
         },
         "stat_1": {
@@ -217,7 +217,7 @@
           "settings": {
             "n": "{kg}",
             "text": "Yarn rescued",
-            "icon_file": "echo-stat-yarn.png"
+            "icon_file": "echo-stat-yarn.svg"
           }
         },
         "stat_2": {
@@ -225,7 +225,7 @@
           "settings": {
             "n": "{batches}",
             "text": "Number of Batches",
-            "icon_file": "echo-stat-pillows.png"
+            "icon_file": "echo-stat-pillows.svg"
           }
         },
         "stat_4": {
@@ -233,7 +233,7 @@
           "settings": {
             "n": "0 restocks",
             "text": "Once sold out",
-            "icon_file": "echo-stat-knit.png"
+            "icon_file": "echo-stat-knit.svg"
           }
         }
       },

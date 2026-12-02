@@ -98,7 +98,7 @@
         "p1": {
           "type": "point",
           "settings": {
-            "icon_file": "echo-stat-yarn.png",
+            "icon_file": "echo-stat-yarn.svg",
             "title": "Never worn",
             "text": "Unused yarn, not recycled from clothing."
           }
@@ -106,7 +106,7 @@
         "p2": {
           "type": "point",
           "settings": {
-            "icon_file": "echo-stat-knit.png",
+            "icon_file": "echo-stat-knit.svg",
             "title": "Same quality",
             "text": "The same premium yarn used by fashion houses."
           }
@@ -114,7 +114,7 @@
         "p3": {
           "type": "point",
           "settings": {
-            "icon_file": "echo-stat-pillows.png",
+            "icon_file": "echo-stat-pillows.svg",
             "title": "Limited by yarn",
             "text": "Once a batch runs out, it won’t be restocked."
           }
