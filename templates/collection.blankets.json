@@ -15,6 +15,7 @@
       "settings": {
         "mode": "all",
         "source": "blankets",
+        "one_per_product": true,
         "only": "blankets",
         "picks": [],
         "crumb": "Blankets",
