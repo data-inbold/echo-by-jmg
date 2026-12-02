@@ -13,7 +13,7 @@
     "main": {
       "type": "echo-main-product",
       "settings": {
-        "show_mobilepay": true,
+        "show_mobilepay": false,
         "ticks": "",
         "origin": "",
         "bsci_no": "",
