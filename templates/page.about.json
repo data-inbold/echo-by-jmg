@@ -390,6 +390,7 @@
         },
         "card_1": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "kind": "From the factory",
             "title": "A morning on the factory floor",
@@ -400,6 +401,7 @@
         },
         "card_2": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "kind": "Guide",
             "title": "What is leftover yarn?",
