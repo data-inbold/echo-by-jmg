@@ -324,16 +324,31 @@
             <details class="mm-acc" name="mm-acc"><summary><span>{{ l.title }}</span><svg class="mm-caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
             <div class="sub">
             {%- if m_kind == 'shop' -%}
-              <a href="{% render 'echo-url', key: 'xmas' %}">{{ 'echo.header.xmas' | t }}</a>
-              <a href="{% render 'echo-url', key: 'sets' %}">{{ 'echo.header.pillow_talk_sets' | t }}</a>
-              <a href="{% render 'echo-url', key: 'happy-habitat' %}">{{ 'echo.header.happy_habitat' | t }}</a>
-              {%- comment -%}Last pieces hidden for now{%- endcomment -%}
-              <a href="{% render 'echo-url', key: 'gift-card' %}">{{ 'echo.common.gift_card' | t }}</a>
-              <a href="{% render 'echo-url', key: 'blankets' %}">{% if settings.echo_col_blankets != blank %}{{ settings.echo_col_blankets.title }}{% else %}{{ 'echo.common.blankets' | t }}{% endif %}</a>
-              <a href="{% render 'echo-url', key: 'cushions' %}">{% if settings.echo_col_cushions != blank %}{{ settings.echo_col_cushions.title }}{% else %}{{ 'echo.common.cushion_covers' | t }}{% endif %}</a>
-              <a href="{% render 'echo-url', key: 'bags' %}">{% if settings.echo_col_bags != blank %}{{ settings.echo_col_bags.title }}{% else %}{{ 'echo.common.bags' | t }}{% endif %}</a>
-              <a href="{% render 'echo-url', key: 'accessories' %}">{% if settings.echo_col_accessories != blank %}{{ settings.echo_col_accessories.title }}{% else %}{{ 'echo.common.accessories' | t }}{% endif %}</a>
+              {%- assign mcard_link = section.settings.mega_card_link -%}{%- if mcard_link == blank -%}{%- capture mcard_link -%}{{ routes.all_products_collection_url }}{%- endcapture -%}{%- endif -%}
+              {%- assign mcl = section.settings.mega_card_label -%}{%- if mcl == blank -%}{%- assign mcl = 'echo.header.latest_design' | t -%}{%- endif -%}
+              <div class="mm-grp">
+                <span class="mm-sh">{{ 'echo.header.editions' | t }}</span>
+                <a href="{% render 'echo-url', key: 'xmas' %}">{{ 'echo.header.xmas' | t }}</a>
+                <a href="{% render 'echo-url', key: 'sets' %}">{{ 'echo.header.pillow_talk_sets' | t }}</a>
+                <a href="{% render 'echo-url', key: 'happy-habitat' %}">{{ 'echo.header.happy_habitat' | t }}</a>
+                {%- comment -%}Last pieces hidden for now{%- endcomment -%}
+                <a href="{% render 'echo-url', key: 'gift-card' %}">{{ 'echo.common.gift_card' | t }}</a>
+              </div>
+              <div class="mm-grp">
+                <span class="mm-sh">{{ 'echo.header.shop_by_category' | t }}</span>
+                <a href="{% render 'echo-url', key: 'blankets' %}">{{ 'echo.common.blankets' | t }}</a>
+                <a href="{% render 'echo-url', key: 'cushions' %}">{{ 'echo.common.cushion_covers' | t }}</a>
+                <a href="{% render 'echo-url', key: 'bags' %}">{{ 'echo.common.bags' | t }}</a>
+                <a href="{% render 'echo-url', key: 'accessories' %}">{{ 'echo.common.accessories' | t }}</a>
+              </div>
+              <a class="mm-pcard" href="{{ mcard_link }}">
+                {%- if section.settings.mega_card_image != blank -%}{{ section.settings.mega_card_image | image_url: width: 1080 | image_tag: alt: section.settings.mega_card_title, loading: 'lazy', widths: '358, 716, 1080', sizes: '358px' }}{%- else -%}<img src="{{ 'echo-fg-hero-knit.jpg' | asset_url }}" alt="{{ section.settings.mega_card_title | escape }}" width="358" height="179" loading="lazy">{%- endif -%}
+                <span class="mm-pcard-label">{{ mcl }}</span>
+                <span class="mm-pcard-foot"><span class="mm-pcard-title">{{ section.settings.mega_card_title }}</span><span class="mm-pcard-go">{{ 'echo.header.view_products' | t }}</span></span>
+              </a>
+              <a class="mm-shopall" href="{{ routes.all_products_collection_url }}?sort_by=created-descending">{{ 'echo.common.shop_all' | t }}</a>
             {%- elsif m_kind == 'about' -%}
+              <a href="{% render 'echo-url', key: 'story' %}">{{ 'echo.header.about_us' | t }}</a>
               <a href="{% render 'echo-url', key: 'passport' %}">{{ 'echo.header.yarn_passport' | t }}</a>
               <a href="{% render 'echo-url', key: 'factory' %}">{{ 'echo.header.factory_certificates' | t }}</a>
               <a href="{% render 'echo-url', key: 'tracker' %}">{{ 'echo.header.yarn_tracker' | t }}</a>
