@@ -623,3 +623,8 @@ header.site .tools button[data-act="search"]:focus:not(:focus-visible){outline:0
   .mobile-menu .mm-acc .sub a.mm-shopall{display:inline-flex;align-self:flex-start;height:auto;min-height:0;padding:0;font:600 12px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#380F1C;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
   .mobile-menu .mm-lang{padding:24px 16px 16px}
 }
+
+/* Page background from Figma: #F2EEEA. The header bar, its dropdowns and the phone menu stay the lighter #F6F5F1. */
+:root{--paper:#F2EEEA}
+html,body{background:#F2EEEA}
+header.site,.mega,.mobile-menu,.search{background:#F6F5F1}
