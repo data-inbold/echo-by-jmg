@@ -589,3 +589,7 @@ body.template-yarn-passport #app{background:#F2EEEA}
   .mobile-menu .mm-lang{margin-top:auto;padding:24px 16px}
   .mobile-menu .mm-lang .lang-toggle{margin:0;padding:0;border:0;height:auto}
 }
+
+/* Shop by category: the page you are on is darker and bold, with the line kept under it */
+.mm-col a.mm-cat[aria-current="page"]{color:#380F1C;font-weight:600}
+.mm-cat[aria-current="page"] span::after{transform:scaleX(1);background:#380F1C}

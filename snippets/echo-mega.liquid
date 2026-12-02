@@ -63,8 +63,32 @@
             assign curl = col.url
             assign nm = col.title
           endif
+          assign is_cur = false
+          assign sfx = template.suffix
+          assign ch = collection.handle
+          case key
+            when 'blankets'
+              if sfx == 'blankets' or ch == 'blankets'
+                assign is_cur = true
+              endif
+            when 'cushions'
+              if sfx == 'cushion-covers' or ch == 'cushion-covers' or ch == 'cushions'
+                assign is_cur = true
+              endif
+            when 'bags'
+              if sfx == 'bags' or ch == 'bags' or ch == 'knitted-bag'
+                assign is_cur = true
+              endif
+            when 'accessories'
+              if sfx == 'accessories' or ch == 'accessories'
+                assign is_cur = true
+              endif
+          endcase
+          if col != blank and ch == col.handle and request.page_type == 'collection'
+            assign is_cur = true
+          endif
         -%}
-        <a class="mm-cat" href="{{ curl }}" data-k="{{ key }}">
+        <a class="mm-cat" href="{{ curl }}" data-k="{{ key }}"{% if is_cur %} aria-current="page"{% endif %}>
           {%- assign icon_file = 'echo-cat-' | append: key | append: '.svg' -%}<img src="{{ icon_file | asset_url }}" alt="" width="28" height="28" loading="lazy">
           <span>{{ nm }}</span>
         </a>
