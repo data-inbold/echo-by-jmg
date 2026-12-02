@@ -42,7 +42,7 @@
     when 'passport'
       assign p = '/pages/the-yarn-passport'
     when 'factory'
-      assign p = '/pages/factory-certicates'
+      assign p = '/pages/factory-certificates'
     when 'tracker'
       assign p = '/pages/rescued-yarn-tracker'
     when 'journal'
@@ -76,6 +76,7 @@
     else
       assign p = '/'
   endcase
+  assign p_real = p
   if settings.echo_preview
     assign base = settings.echo_base_page.handle | default: 'contact'
     case key
@@ -111,6 +112,15 @@
       when 'company'
         assign p = '/pages/' | append: base | append: '?view=company'
     endcase
+    comment
+      Pages that exist in the store always use their own address; ?view= is only the fallback for pages that are not created yet.
+    endcomment
+    if p_real contains '/pages/'
+      assign real_handle = p_real | remove: '/pages/'
+      if pages[real_handle].handle == real_handle
+        assign p = p_real
+      endif
+    endif
   endif
   if key == 'journal' and settings.echo_blog != blank
     assign p = settings.echo_blog.url
