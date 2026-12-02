@@ -15,10 +15,6 @@
   .ah-item{flex:none;width:clamp(220px,21vw,302px);aspect-ratio:302/400;overflow:hidden;background:var(--soft);scroll-snap-align:start}
   .ah-item:last-child{margin-right:var(--ah-pad)}
   .ah-item img{display:block;width:100%;height:100%;object-fit:cover}
-  .ah-arrows{display:flex;justify-content:flex-end;gap:24px;margin-top:24px}
-  .ah-arrow{width:50px;height:50px;border-radius:50%;border:1px solid var(--wine);background:transparent;color:var(--wine);display:grid;place-items:center;padding:0;cursor:pointer;transition:background-color .18s ease,color .18s ease}
-  .ah-arrow svg{width:24px;height:24px}
-  .ah-arrow:hover{background:var(--wine);color:var(--pink)}
   @media(prefers-reduced-motion:reduce){.ah-track{scroll-behavior:auto}}
 </style>
 <section class="section ah {{ section.settings.bg }}">
@@ -44,51 +40,56 @@
         </div>
       {%- endfor -%}
     </div>
-    <div class="wrap"><div class="ah-arrows">
-      <button type="button" class="ah-arrow" data-prev aria-label="{{ 'echo.about_hero.previous' | t | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="ah-arrow" data-next aria-label="{{ 'echo.about_hero.next' | t | escape }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div></div>
   </div>
   <script>
   (function(){
     var root=document.currentScript.previousElementSibling;
     if(!root||!root.hasAttribute('data-ah'))return;
-    var tr=root.querySelector('[data-track]'),pv=root.querySelector('[data-prev]'),nx=root.querySelector('[data-next]');
-    /* endless loop: a copy of the photos before and after the real ones; when the scroll stops in a copy it jumps back to the same photo in the real set */
+    var tr=root.querySelector('[data-track]');
+    /* endless loop: a copy of the photos before and after the real ones; the position jumps back to the real set without any visible change */
     var orig=[].slice.call(tr.querySelectorAll('.ah-item')),n=orig.length,loop=n>1,setW=0;
     if(loop){
       var before=document.createDocumentFragment(),after=document.createDocumentFragment();
-      function cl(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.removeAttribute('data-shopify-editor-block');[].forEach.call(c.querySelectorAll('img'),function(i){i.alt='';i.setAttribute('tabindex','-1')});return c}
+      var cl=function(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.removeAttribute('data-shopify-editor-block');[].forEach.call(c.querySelectorAll('img'),function(i){i.alt='';i.setAttribute('tabindex','-1')});return c};
       orig.forEach(function(el){before.appendChild(cl(el));after.appendChild(cl(el))});
       tr.insertBefore(before,tr.firstChild);tr.appendChild(after);
       tr.style.clipPath='inset(0 0 0 var(--ah-pad))';
     }
+    function step(){var c=tr.querySelector('.ah-item');return c?c.getBoundingClientRect().width+24:tr.clientWidth}
     function measure(){if(!loop)return;var all=tr.querySelectorAll('.ah-item');setW=all[n].offsetLeft-all[0].offsetLeft}
-    function jump(to){tr.style.scrollSnapType='none';tr.scrollLeft=to;tr.style.scrollSnapType=''}
-    function home(){measure();if(loop&&setW)jump(setW)}
-    function settle(){if(!loop||!setW)return;var x=tr.scrollLeft;if(x>=2*setW-2)jump(x-setW);else if(x<=setW*.5)jump(x+setW)}
+    var snap=tr.style.scrollSnapType;
+    function jump(to){tr.style.scrollSnapType='none';tr.scrollLeft=to;tr.style.scrollSnapType=auto?'none':snap}
+    var secs=parseInt(root.getAttribute('data-autoplay'),10),auto=!!secs,paused=false,pos=0,last=0,visible=true,resumeT=null;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce)auto=false;
+    if(auto)tr.style.scrollSnapType='none';
+    function home(){measure();if(loop&&setW){jump(setW);pos=setW}}
+    function settle(){if(!loop||!setW)return;var x=tr.scrollLeft;if(x>=2*setW-2){jump(x-setW);pos=x-setW}else if(x<=setW*.5){jump(x+setW);pos=x+setW}}
     var st=null;
-    tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(settle,140)},{passive:true});
-    if('onscrollend' in window)tr.addEventListener('scrollend',settle);
+    tr.addEventListener('scroll',function(){if(paused||!auto){clearTimeout(st);st=setTimeout(function(){settle();pos=tr.scrollLeft},140)}},{passive:true});
     window.addEventListener('resize',home);window.addEventListener('load',home);
     home();requestAnimationFrame(home);
-    function step(){var c=tr.querySelector('.ah-item');return c?c.getBoundingClientRect().width+24:tr.clientWidth}
-    function next(){tr.scrollBy({left:step(),behavior:'smooth'})}
-    function prev(){tr.scrollBy({left:-step(),behavior:'smooth'})}
-    pv.addEventListener('click',function(){prev();restart()});
-    nx.addEventListener('click',function(){next();restart()});
-    tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
-    var secs=parseInt(root.getAttribute('data-autoplay'),10),t=null,hov=false,foc=false;
-    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function stop(){if(t){clearInterval(t);t=null}}
-    function start(){stop();if(secs&&!reduce&&!hov&&!foc)t=setInterval(next,secs*1000)}
-    function restart(){start()}
-    if(secs&&!reduce){
-      root.addEventListener('mouseenter',function(){hov=true;stop()});root.addEventListener('mouseleave',function(){hov=false;start()});
-      root.addEventListener('focusin',function(){foc=true;stop()});root.addEventListener('focusout',function(){foc=false;start()});
-      root.addEventListener('touchstart',function(){hov=true;stop()},{passive:true});root.addEventListener('touchend',function(){hov=false;start()},{passive:true});
-      start();
+    /* keyboard: arrow keys move one photo */
+    tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();tr.scrollBy({left:step(),behavior:'smooth'})}else if(e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:-step(),behavior:'smooth'})}});
+    if(!auto)return;
+    /* slow continuous scroll: one photo every "secs" seconds; pauses while you hover, touch, drag or focus it */
+    function pause(){paused=true;clearTimeout(resumeT)}
+    function resume(d){clearTimeout(resumeT);resumeT=setTimeout(function(){pos=tr.scrollLeft;paused=false},d||0)}
+    root.addEventListener('mouseenter',pause);root.addEventListener('mouseleave',function(){resume(300)});
+    root.addEventListener('focusin',pause);root.addEventListener('focusout',function(){resume(300)});
+    root.addEventListener('touchstart',pause,{passive:true});root.addEventListener('touchend',function(){resume(2500)},{passive:true});
+    root.addEventListener('wheel',function(){pause();resume(2500)},{passive:true});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(root)}
+    function frame(ts){
+      if(!last)last=ts;var dt=Math.min((ts-last)/1000,0.1);last=ts;
+      if(!paused&&visible&&!document.hidden){
+        pos+=step()/secs*dt;
+        if(loop&&setW&&pos>=2*setW-2)pos-=setW;
+        tr.scrollLeft=pos;
+      }
+      requestAnimationFrame(frame);
     }
+    requestAnimationFrame(frame);
   })();
   </script>
   {%- endif -%}
