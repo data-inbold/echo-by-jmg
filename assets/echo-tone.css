@@ -628,3 +628,7 @@ header.site .tools button[data-act="search"]:focus:not(:focus-visible){outline:0
 :root{--paper:#F2EEEA}
 html,body{background:#F2EEEA}
 header.site,.mega,.mobile-menu,.search{background:#F6F5F1}
+
+/* search results list: same card spacing as the product lists (6px between the text lines, 3px more between rows) */
+.template-search .card .meta{gap:6px}
+.template-search .grid.g4{row-gap:27px}
