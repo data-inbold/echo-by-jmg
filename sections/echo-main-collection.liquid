@@ -238,7 +238,7 @@
               continue
             endif
             assign hk = ',' | append: p.handle | append: ','
-            if mode != 'last' and seen contains hk
+            if mode != 'last' and section.settings.one_per_product != true and seen contains hk
               continue
             endif
             for s in p.metafields.custom.linked_products.value
@@ -292,6 +292,7 @@
       { "value": "last", "label": "Last pieces only" }
     ], "default": "all" },
     { "type": "collection", "id": "source", "label": "Take the products from this collection", "info": "Empty = the collection of the page. Use it when this page is shown under /collections/all?view=… so every product of the real collection appears." },
+    { "type": "checkbox", "id": "one_per_product", "label": "One card for every product", "info": "Off = colour versions of a design share one card. On = every product, every colour, gets its own card.", "default": false },
     { "type": "select", "id": "only", "label": "Limit to", "options": [
       { "value": "all", "label": "Everything in the collection" },
       { "value": "blankets", "label": "Blankets (by product category)" },
