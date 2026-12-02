@@ -9,14 +9,45 @@
       </form>
       <div id="s-popular">
         <p class="muted">{{ 'echo.search_overlay.popular' | t }}</p>
-        <div class="grid g4">
-          {%- assign pop = section.settings.popular -%}
-          {%- if pop != blank -%}
-            {%- for p in pop.products limit: 4 -%}{%- render 'echo-card', product: p -%}{%- endfor -%}
-          {%- else -%}
-            {%- for p in collections.all.products limit: 4 -%}{%- render 'echo-card', product: p -%}{%- endfor -%}
-          {%- endif -%}
-        </div>
+        {%- liquid
+          assign pop = section.settings.popular
+          if pop != blank
+            assign pool = pop.products
+          else
+            assign pool = collections.all.products
+          endif
+          assign c_bl = ''
+          assign c_cu = ''
+          assign c_bg = ''
+          assign c_ac = ''
+          for p in pool limit: 80
+            if p.gift_card? or p.available == false
+              continue
+            endif
+            capture pc
+              render 'echo-cat', product: p
+            endcapture
+            assign pc = pc | strip
+            if pc == 'blankets' and c_bl == ''
+              capture c_bl
+                render 'echo-card', product: p
+              endcapture
+            elsif pc == 'cushions' and c_cu == ''
+              capture c_cu
+                render 'echo-card', product: p
+              endcapture
+            elsif pc == 'bags' and c_bg == ''
+              capture c_bg
+                render 'echo-card', product: p
+              endcapture
+            elsif pc == 'accessories' and c_ac == ''
+              capture c_ac
+                render 'echo-card', product: p
+              endcapture
+            endif
+          endfor
+        -%}
+        <div class="grid g4">{{ c_bl }}{{ c_cu }}{{ c_bg }}{{ c_ac }}</div>
       </div>
       <div id="s-res"></div>
     </div>
