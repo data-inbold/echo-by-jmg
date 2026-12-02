@@ -13,8 +13,7 @@
         <p class="muted">{{ 'echo.common.results_count' | t: count: search.results_count }}</p>
         <div class="grid g4">
           {%- for r in search.results -%}
-            {%- if r.object_type == 'product' -%}{%- render 'echo-card', product: r -%}
-            {%- else -%}<a class="card" href="{{ r.url }}">{%- render 'echo-ph', label: r.object_type, ar: '4/3' -%}<div class="meta"><span class="name">{{ r.title }}</span></div></a>{%- endif -%}
+            {%- if r.object_type == 'product' -%}{%- render 'echo-card', product: r -%}{%- endif -%}
           {%- endfor -%}
         </div>
         {%- if paginate.pages > 1 -%}<nav class="pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
