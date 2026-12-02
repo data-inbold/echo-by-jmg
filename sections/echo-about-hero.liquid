@@ -54,10 +54,27 @@
     var root=document.currentScript.previousElementSibling;
     if(!root||!root.hasAttribute('data-ah'))return;
     var tr=root.querySelector('[data-track]'),pv=root.querySelector('[data-prev]'),nx=root.querySelector('[data-next]');
+    /* endless loop: a copy of the photos before and after the real ones; when the scroll stops in a copy it jumps back to the same photo in the real set */
+    var orig=[].slice.call(tr.querySelectorAll('.ah-item')),n=orig.length,loop=n>1,setW=0;
+    if(loop){
+      var before=document.createDocumentFragment(),after=document.createDocumentFragment();
+      function cl(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.removeAttribute('data-shopify-editor-block');[].forEach.call(c.querySelectorAll('img'),function(i){i.alt='';i.setAttribute('tabindex','-1')});return c}
+      orig.forEach(function(el){before.appendChild(cl(el));after.appendChild(cl(el))});
+      tr.insertBefore(before,tr.firstChild);tr.appendChild(after);
+      tr.style.clipPath='inset(0 0 0 var(--ah-pad))';
+    }
+    function measure(){if(!loop)return;var all=tr.querySelectorAll('.ah-item');setW=all[n].offsetLeft-all[0].offsetLeft}
+    function jump(to){tr.style.scrollSnapType='none';tr.scrollLeft=to;tr.style.scrollSnapType=''}
+    function home(){measure();if(loop&&setW)jump(setW)}
+    function settle(){if(!loop||!setW)return;var x=tr.scrollLeft;if(x>=2*setW-2)jump(x-setW);else if(x<=setW*.5)jump(x+setW)}
+    var st=null;
+    tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(settle,140)},{passive:true});
+    if('onscrollend' in window)tr.addEventListener('scrollend',settle);
+    window.addEventListener('resize',home);window.addEventListener('load',home);
+    home();requestAnimationFrame(home);
     function step(){var c=tr.querySelector('.ah-item');return c?c.getBoundingClientRect().width+24:tr.clientWidth}
-    function atEnd(){return tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4}
-    function next(){if(atEnd())tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:step(),behavior:'smooth'})}
-    function prev(){if(tr.scrollLeft<=4)tr.scrollTo({left:tr.scrollWidth,behavior:'smooth'});else tr.scrollBy({left:-step(),behavior:'smooth'})}
+    function next(){tr.scrollBy({left:step(),behavior:'smooth'})}
+    function prev(){tr.scrollBy({left:-step(),behavior:'smooth'})}
     pv.addEventListener('click',function(){prev();restart()});
     nx.addEventListener('click',function(){next();restart()});
     tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
