@@ -160,6 +160,7 @@
           "settings": {
             "title": "Luxury yarn goes unused",
             "text": "From the floor of our family factory, we watch fashion houses leave behind beautiful, premium yarn at the end of every season.",
+            "photo": "",
             "link_word": "",
             "link": ""
           }
@@ -169,9 +170,9 @@
           "settings": {
             "title": "We rescue and reimagine",
             "text": "We reclaim the leftover yarn, designing and producing strictly around what is available.",
+            "photo": "echo-how-rescue.jpg",
             "link_word": "",
-            "link": "",
-            "photo": "echo-how-rescue.jpg"
+            "link": ""
           }
         },
         "step_3": {
@@ -179,9 +180,9 @@
           "settings": {
             "title": "Traceable and exclusively yours",
             "text": "Every limited-edition piece you purchase will include a custom woven label and a Yarn Passport that details your yarn's journey.",
+            "photo": "echo-how-passport.jpg",
             "link_word": "Yarn Passport",
-            "link": "echo:passport",
-            "photo": "echo-how-passport.jpg"
+            "link": "echo:passport"
           }
         }
       },
@@ -456,6 +457,7 @@
       "settings": {
         "photo": "echo-sofa-icon.png",
         "alt": "",
+        "bg": "none",
         "width": 126,
         "space_above": 20,
         "space_below": 20
