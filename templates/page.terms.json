@@ -25,7 +25,7 @@
           "type": "part",
           "settings": {
             "title": "Prices and payment",
-            "text": "<p>All prices are in Danish kroner and include 25% VAT. We accept MobilePay, Visa, Mastercard, Apple Pay and Google Pay.</p>"
+            "text": "<p>All prices are in Danish kroner and include 25% VAT. We accept Visa, Mastercard, Apple Pay and Google Pay.</p>"
           }
         },
         "part_3": {
@@ -39,7 +39,7 @@
           "type": "part",
           "settings": {
             "title": "Your right to cancel (fortrydelsesret)",
-            "text": "<p>You can cancel your purchase within 14 days of receiving the goods, without giving a reason. Tell us by email or use the form below or our <a href=\"echo:returns\">returns page</a>.</p><p>Return the goods within 14 days of telling us. Returns are free with our label. We refund the full amount, including original delivery, within 14 days of receiving your cancellation. We may wait until we have the goods back.</p><p>You may handle the goods as you would in a shop. If they lose value because they were used more than that, we may deduct the difference.</p>"
+            "text": "<p>You can cancel your purchase within 14 days of receiving the goods, without giving a reason. Tell us by email or use the form below or our <a href=\"/pages/return-policy\">returns page</a>.</p><p>Return the goods within 14 days of telling us. Returns are free with our label. We refund the full amount, including original delivery, within 14 days of receiving your cancellation. We may wait until we have the goods back.</p><p>You may handle the goods as you would in a shop. If they lose value because they were used more than that, we may deduct the difference.</p>"
           }
         },
         "part_5": {
@@ -67,7 +67,7 @@
           "type": "part",
           "settings": {
             "title": "Personal data",
-            "text": "<p>Read how we handle your data in our <a href=\"echo:privacy\">privacy policy</a>.</p>"
+            "text": "<p>Read how we handle your data in our <a href=\"/pages/privacy-policy\">privacy policy</a>.</p>"
           }
         }
       },
