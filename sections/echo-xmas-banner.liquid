@@ -7,7 +7,8 @@
   .xbn-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:24px 28px}
   @media (min-width:750px){.xbn .ph{aspect-ratio:8/3!important;height:auto;max-height:760px;min-height:0;background:{{ section.settings.photo_bg | default: section.settings.bg }}}.xbn .ph img{object-fit:cover}}
   .xbn-h{font:400 clamp(30px,4vw,52px)/1.1 var(--display);margin:0;color:var(--xt)}
-  .xbn-in p{margin:6px 0 0;max-width:60ch;font-size:16px;line-height:1.6;color:var(--xs)}
+  .xbn-in p{margin:6px 0 0;max-width:60ch;font-size:16px;line-height:1.6;color:var(--xs);text-wrap:balance}
+  .xbn-h{text-wrap:balance}
   .xbn .btn{background:var(--xt);color:var(--xb);border-color:var(--xt)}
   @media (max-width:749px){.xbn .ph{aspect-ratio:4/3}}
   .xbn-stage{position:relative}
