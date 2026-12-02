@@ -637,3 +637,7 @@ header.site,.mega,.mobile-menu,.search{background:#F6F5F1}
 .template-about .section.normal{padding-block:clamp(48px,8vw,80px)}
 .template-about .section.band.normal{padding-block:clamp(32px,4vw,40px)}
 .template-about .ah{padding-bottom:clamp(48px,8vw,80px)}
+
+/* Stories page spacing from Figma: 60px under the heading line, 40px around the line above Journals, 80px below the list */
+.template-blog .section.tight:has(.cl-row){padding-block:60px 0}
+.cl-head:not(:has(h2,p,a,.mono)){display:none}
