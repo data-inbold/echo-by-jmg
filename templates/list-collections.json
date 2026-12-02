@@ -135,7 +135,7 @@
         "btn1_label": "What is rescued yarn?",
         "btn1_link": "/pages/about-us",
         "btn2_label": "The Yarn Passport",
-        "btn2_link": "/pages/yarn-passport",
+        "btn2_link": "shopify://pages/the-yarn-passport",
         "photo_file": "echo-fg-rescue-cushions.jpg",
         "alt": "Striped knitted cushion covers on a sofa",
         "focus": "52% 50%"
