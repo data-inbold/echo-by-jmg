@@ -317,7 +317,7 @@
           {%- assign m_kind = '' -%}
           {%- if mega_t != blank and mega_set contains l_key -%}{%- assign m_kind = 'shop' -%}{%- endif -%}
           {%- if about_t != blank and m_t == about_t -%}{%- assign m_kind = 'about' -%}{%- endif -%}
-          {%- if m_kind == '' and l.links.size > 0 -%}{%- assign m_kind = 'menu' -%}{%- endif -%}
+          {%- if m_kind == '' and l.links.size > 0 and m_t != 'gift' and m_t != 'gifts' and m_t != 'help' and m_t != help_t -%}{%- assign m_kind = 'menu' -%}{%- endif -%}
           {%- if m_kind != '' -%}
             <details class="mm-acc" name="mm-acc"><summary><span>{{ l.title }}</span><svg class="mm-caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
             <div class="sub">
@@ -341,7 +341,7 @@
             {%- endif -%}
             </div></details>
           {%- elsif l.url == '#' or l.url == blank -%}<span class="mm-link mm-h{% if forloop.last %} mm-last{% endif %}">{{ l.title }}</span>
-          {%- else -%}<a class="mm-link{% if forloop.last %} mm-last{% endif %}" href="{{ m_url | strip }}"><span>{{ l.title }}</span>{% if m_t == 'gift' or m_t == 'gifts' %}<svg class="mm-caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg>{% endif %}</a>
+          {%- else -%}<a class="mm-link{% if forloop.last %} mm-last{% endif %}" href="{{ m_url | strip }}"><span>{{ l.title }}</span></a>
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}
