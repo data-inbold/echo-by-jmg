@@ -114,7 +114,7 @@
             "kind": "Rescued yarn tracker",
             "title": "Rescued yarn tracker",
             "dek": "250 kg rescued so far, 28 editions released. Updated per batch.",
-            "link": ""
+            "link": "echo:tracker"
           }
         },
         "link_XhzzcY": {
@@ -123,7 +123,7 @@
             "kind": "GUIDE",
             "title": "How to choose a knitted blanket",
             "dek": "Size, weights and yarn, and which one suits a sofa, a bed or a reading chair.",
-            "link": "",
+            "link": "echo:journal/how-to-choose-a-knitted-blanket",
             "image": "shopify://shop_images/JMG_NOV_mood_shot46709_jpg.webp"
           }
         },
@@ -134,7 +134,7 @@
             "kind": "Rescued yarn tracker",
             "title": "Rescued yarn tracker",
             "dek": "250 kg rescued so far, 28 editions released. Updated per batch.",
-            "link": ""
+            "link": "echo:tracker"
           }
         },
         "link_4THh6n": {
@@ -143,7 +143,7 @@
             "kind": "Rescued yarn tracker",
             "title": "Rescued yarn tracker",
             "dek": "250 kg rescued so far, 28 editions released. Updated per batch.",
-            "link": ""
+            "link": "echo:tracker"
           }
         }
       },
