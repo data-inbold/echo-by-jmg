@@ -601,3 +601,7 @@ body.template-yarn-passport #app{background:#F2EEEA}
 
 /* SHOP ALL in the Shop dropdown: text only with a line under it, set a little apart from the list */
 .mm .mm-all{margin-top:28px;gap:0}
+
+/* Search from the header: no outline box when the field is clicked, the line under it stays */
+.search input:focus,.search input:focus-visible,#s-q:focus,#s-q:focus-visible{outline:0;box-shadow:none}
+header.site .tools button[data-act="search"]:focus:not(:focus-visible){outline:0}
