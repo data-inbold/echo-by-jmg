@@ -107,52 +107,6 @@
     },
     "list": {
       "type": "echo-main-blog",
-      "blocks": {
-        "link_h6hxnG": {
-          "type": "link",
-          "settings": {
-            "kind": "Rescued yarn tracker",
-            "title": "Rescued yarn tracker",
-            "dek": "250 kg rescued so far, 28 editions released. Updated per batch.",
-            "link": "echo:tracker"
-          }
-        },
-        "link_XhzzcY": {
-          "type": "link",
-          "settings": {
-            "kind": "GUIDE",
-            "title": "How to choose a knitted blanket",
-            "dek": "Size, weights and yarn, and which one suits a sofa, a bed or a reading chair.",
-            "link": "echo:journal/how-to-choose-a-knitted-blanket",
-            "image": "shopify://shop_images/JMG_NOV_mood_shot46709_jpg.webp"
-          }
-        },
-        "link_8U7pTj": {
-          "type": "link",
-          "disabled": true,
-          "settings": {
-            "kind": "Rescued yarn tracker",
-            "title": "Rescued yarn tracker",
-            "dek": "250 kg rescued so far, 28 editions released. Updated per batch.",
-            "link": "echo:tracker"
-          }
-        },
-        "link_4THh6n": {
-          "type": "link",
-          "settings": {
-            "kind": "Rescued yarn tracker",
-            "title": "Rescued yarn tracker",
-            "dek": "250 kg rescued so far, 28 editions released. Updated per batch.",
-            "link": "echo:tracker"
-          }
-        }
-      },
-      "block_order": [
-        "link_h6hxnG",
-        "link_XhzzcY",
-        "link_8U7pTj",
-        "link_4THh6n"
-      ],
       "settings": {
         "part": "list",
         "heading": "Stories Behind The Knits",
