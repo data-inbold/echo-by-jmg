@@ -60,7 +60,9 @@
             render 'echo-url', key: key
           endcapture
           if col != blank
-            assign curl = col.url
+            if key != 'bags'
+              assign curl = col.url
+            endif
             assign nm = col.title
           endif
           assign is_cur = false
