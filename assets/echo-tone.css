@@ -593,3 +593,8 @@ body.template-yarn-passport #app{background:#F2EEEA}
 /* Shop by category: the page you are on is darker and bold, with the line kept under it */
 .mm-col a.mm-cat[aria-current="page"]{color:#380F1C;font-weight:600}
 .mm-cat[aria-current="page"] span::after{transform:scaleX(1);background:#380F1C}
+
+/* Filters & sort panel follows you down the page on desktop (collection pages and Gifts) */
+@media(min-width:900px){
+  .pl-main>.fl,.gl-grid-wrap>.fl{position:sticky;top:112px;align-self:start;max-height:calc(100dvh - 128px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
