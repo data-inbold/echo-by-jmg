@@ -199,7 +199,7 @@
     </aside>
     <div class="stack" style="gap:20px;min-width:0">
     {%- assign src_col = section.settings.source | default: collection -%}
-    {%- paginate src_col.products by 96 -%}
+    {%- paginate src_col.products by 250 -%}
       {%- liquid
         assign seen = ','
         assign n = 0
