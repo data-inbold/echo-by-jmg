@@ -123,8 +123,8 @@
         "alt": "",
         "bg": "none",
         "width": 126,
-        "space_above": 20,
-        "space_below": 20
+        "space_above": 0,
+        "space_below": 60
       }
     },
     "club": {
