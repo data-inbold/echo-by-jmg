@@ -34,6 +34,7 @@
   .gl-search svg{width:24px;height:24px;flex:none}
   .gl-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:0;font:400 16px/normal var(--body);color:#332C2A;min-height:0}
   .gl-search input::placeholder{color:#ABA499}
+  .gl-search:has(input:not(:placeholder-shown)) .gl-lbl{display:none}
   .gl-search button{flex:none;border:0;background:transparent;padding:0;color:#332C2A;cursor:pointer;display:grid;place-items:center;min-height:0}
   .gl-tabs{display:flex;gap:0;margin-top:40px;border-block:1px solid #ABA499;padding-block:12px;overflow-x:auto;scrollbar-width:none}
   .gl-tabs::-webkit-scrollbar{display:none}
@@ -90,9 +91,8 @@
     <div class="gl-top">
       <h2 class="gl-h">{{ section.settings.heading }}</h2>
       <form class="gl-search" action="{{ routes.search_url }}" method="get" role="search">
-        <label for="gl-q-{{ section.id }}"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32ZM40 112a72 72 0 1 1 72 72 72.08 72.08 0 0 1-72-72Z"/></svg>{{ t_search }}</label>
+        <label for="gl-q-{{ section.id }}"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32ZM40 112a72 72 0 1 1 72 72 72.08 72.08 0 0 1-72-72Z"/></svg><span class="gl-lbl">{{ t_search }}</span></label>
         <input id="gl-q-{{ section.id }}" type="search" name="q" placeholder="{{ 'echo.main_collection.search_placeholder' | t | escape }}" autocomplete="off">
-        <button type="submit" aria-label="{{ t_search | escape }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
       </form>
     </div>
     <nav class="gl-tabs" aria-label="{{ section.settings.heading | escape }}">
