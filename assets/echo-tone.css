@@ -598,3 +598,6 @@ body.template-yarn-passport #app{background:#F2EEEA}
 @media(min-width:900px){
   .pl-main>.fl,.gl-grid-wrap>.fl{position:sticky;top:112px;align-self:start;max-height:calc(100dvh - 128px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 }
+
+/* SHOP ALL in the Shop dropdown: text only with a line under it, set a little apart from the list */
+.mm .mm-all{margin-top:28px;gap:0}
