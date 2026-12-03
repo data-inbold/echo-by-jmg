@@ -68,9 +68,11 @@
 {%- assign mega_set = ',' | append: mega_t | replace: ', ', ',' | replace: ' ,', ',' | append: ',' -%}
 {%- assign about_t = section.settings.about_item | strip | downcase -%}
 {%- assign help_t = section.settings.help_item | strip | downcase -%}
-<div class="util">
+<div class="util text-xs">
   {%- assign util_text = section.settings.util_text -%}{%- if util_text == blank -%}{%- assign util_text = 'echo.header.util_text' | t -%}{%- endif -%}
-  {%- if section.settings.util_link != blank -%}<a href="{{ section.settings.util_link }}">{{ util_text }}</a>{%- else -%}{{ util_text }}{%- endif -%}
+  {%- assign uw = util_text | split: ' ' -%}{%- assign un = uw.size | minus: 2 -%}
+  {%- capture util_html -%}{%- if un > 0 -%}{{ uw | slice: 0, un | join: ' ' }} <span class="nw">{{ uw | slice: un, 2 | join: ' ' }}</span>{%- else -%}{{ util_text }}{%- endif -%}{%- endcapture -%}
+  {%- if section.settings.util_link != blank -%}<a href="{{ section.settings.util_link }}">{{ util_html }}</a>{%- else -%}{{ util_html }}{%- endif -%}
 </div>
 {%- capture lang_toggle -%}
         {%- comment -%} Plain links to the same page in the other language: one request, no POST/redirect, cacheable. echo.js keeps ?query on click. {%- endcomment -%}
@@ -153,8 +155,8 @@
     </nav>
     {%- endif -%}
     <div class="tools">
-      <button data-act="search"><img class="hico" src="{{ 'echo-icon-search.png' | asset_url }}" alt="" width="24" height="24"><span class="hlbl">{{ 'echo.common.search' | t }}</span></button>
-      <a class="hide-s" href="{{ routes.account_url }}"><img class="hico" src="{{ 'echo-icon-account.png' | asset_url }}" alt="" width="24" height="24"><span class="hlbl">{{ 'echo.common.account' | t }}</span></a>
+      <button data-act="search" aria-label="{{ 'echo.common.search' | t | escape }}"><img class="hico" src="{{ 'echo-icon-search.png' | asset_url }}" alt="" width="24" height="24"><span class="hlbl">{{ 'echo.common.search' | t }}</span></button>
+      <a class="hide-s" href="{{ routes.account_url }}" aria-label="{{ 'echo.common.account' | t | escape }}"><img class="hico" src="{{ 'echo-icon-account.png' | asset_url }}" alt="" width="24" height="24"><span class="hlbl">{{ 'echo.common.account' | t }}</span></a>
       <button class="hcart" data-act="bag" data-bag-label aria-label="{{ 'echo.bag.aria' | t: count: cart.item_count | escape }}"><img class="hico" src="{{ 'echo-icon-cart.png' | asset_url }}" alt="" width="24" height="24"><span>{{ 'echo.header.bag_html' | t: count: cart.item_count }}</span></button>
       {%- if localization.available_languages.size > 1 -%}
         {{ lang_toggle }}
@@ -321,7 +323,7 @@
           {%- if about_t != blank and m_t == about_t -%}{%- assign m_kind = 'about' -%}{%- endif -%}
           {%- if m_kind == '' and l.links.size > 0 and m_t != 'gift' and m_t != 'gifts' and m_t != 'help' and m_t != help_t -%}{%- assign m_kind = 'menu' -%}{%- endif -%}
           {%- if m_kind != '' -%}
-            <details class="mm-acc" name="mm-acc"><summary><span>{{ l.title }}</span><svg class="mm-caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
+            <details class="mm-acc"><summary><span>{{ l.title }}</span><svg class="mm-caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
             <div class="sub">
             {%- if m_kind == 'shop' -%}
               {%- assign mcard_link = section.settings.mega_card_link -%}{%- if mcard_link == blank -%}{%- capture mcard_link -%}{{ routes.all_products_collection_url }}{%- endcapture -%}{%- endif -%}
