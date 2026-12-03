@@ -510,6 +510,8 @@
   body .hd-l { display: block; min-height: 0; background: var(--bg-default); overflow: visible; container-type: normal; }
   body .hd-l > .ph { position: relative; inset: auto; display: block; aspect-ratio: 3 / 2; width: 100%; background: var(--bg-media); }
   body .hd-l > .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* the lower-left thread starts at the photo edge and would cross the heading: hide it below desktop */
+  body .hd-l > .ethr.l { display: none; }
   body .hd-in { max-width: none; padding: var(--space-10) var(--grid-margin); gap: var(--space-5); align-items: stretch; }
   body .hd-h { font: 300 var(--fs-h1)/1.36 var(--font-heading); color: var(--txt-strong); text-wrap: pretty; }
   body .hd-in p { max-width: none; font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
