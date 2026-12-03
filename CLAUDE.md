@@ -34,3 +34,11 @@ The system's tokens are loaded by `assets/echo-ds.css` (copy of `docs/echo-demo/
 
 - Test with the mocks and theme-check in the session scratchpad if present; `python3 scripts/translations.py check` for locale keys.
 - Section names in schemas are limited to 25 characters. `url` settings reject `echo:` shortcuts (use `text`). Rich text settings reject `echo:` links.
+
+## Design system rollout: status (3 Dec 2026)
+
+Everything lives in `assets/echo-ds.css` and `assets/echo-ds.js` (below 1280px only, loaded after `echo-tone.css`), plus small markup changes in `sections/echo-header.liquid`, `echo-main-collection.liquid`, `echo-gift-list.liquid`.
+
+Done: tokens, type roles, grid and spacing steps; page margin (rule 1); header (64px, sticky, hides on scroll, 44px targets) and the full-page menu; announcement bar; buttons and text links; breadcrumb; fields at 16px; product cards and grids (2 a row, 4 from tablet, 12/4/40 spacing); footer grouped by space; Collection and Gifts (search field, one-line tabs, sticky Filters bar, filters bottom sheet); product page (one column, 68px thumbnails row, swipe, accordions h4/70px with only the first open, type roles); category tiles, How It Works, marquee.
+
+Not done yet (next): slider pager under every swipe row (rule 16: arrow, "1/4", arrow; the old arrows still sit above the rows in the stories clips and the "Latest designs" row); search sheet restyle (rule 27: icon moves right when typed, 58px field); Home hero stacking (words under the photo, rule 6); Stats band, Review cards, Gifts panel, Quote and factory panels, Cozy Club band, Story cards; About page parts (journals row, batches); tracker table; Yarn Passport and Care pages; checking all pages at 320, 375, 390, 768, 1024 and 200% zoom (docs/echo-demo/docs/checking.md). Desktop (1280px and up) must stay as it is.
