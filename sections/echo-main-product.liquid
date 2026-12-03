@@ -8,6 +8,34 @@
     render 'echo-pinfo', product: product
   endcapture
   assign i = raw | strip | split: '~'
+  comment
+    Bundles (Shopify Bundles app) are separate products without their own Yarn Passport. When this product has no
+    batch, take the passport from the product with the same name that has one (the bag inside the bundle).
+    A trailing "+ Charm" / "with charm" in the name is ignored. Own Yarn Passport fields always win.
+  endcomment
+  assign yp_src = product
+  if i[9] == '[ID]' and product.gift_card? == false
+    assign my_key = product.title | downcase | split: '+' | first | split: ' with ' | first | handleize
+  endif
+-%}
+{%- if i[9] == '[ID]' and product.gift_card? == false -%}
+  {%- paginate collections.all.products by 250 -%}
+    {%- for q in collections.all.products -%}
+      {%- if q.id == product.id -%}{%- continue -%}{%- endif -%}
+      {%- assign q_key = q.title | downcase | split: '+' | first | split: ' with ' | first | handleize -%}
+      {%- if q_key != my_key -%}{%- continue -%}{%- endif -%}
+      {%- assign q_b = q.metafields.custom.yp_batch_id.value | default: q.metafields.custom.batch_id.value -%}
+      {%- if q_b != blank -%}{%- assign yp_src = q -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endpaginate -%}
+{%- endif -%}
+{%- liquid
+  if yp_src.id != product.id
+    capture raw
+      render 'echo-pinfo', product: yp_src
+    endcapture
+    assign i = raw | strip | split: '~'
+  endif
   assign cat = i[0]
   capture u_home
     render 'echo-url', key: 'home'
@@ -37,9 +65,9 @@
     assign catname = catcol.title
   endif
   assign variant = product.selected_or_first_available_variant
-  assign comp = product.metafields.custom.composition.value | default: ''
-  assign care = product.metafields.custom.care_guide.value | default: ''
-  assign dims = product.metafields.custom.dimensions.value | default: ''
+  assign comp = product.metafields.custom.composition.value | default: yp_src.metafields.custom.composition.value | default: ''
+  assign care = product.metafields.custom.care_guide.value | default: yp_src.metafields.custom.care_guide.value | default: ''
+  assign dims = product.metafields.custom.dimensions.value | default: yp_src.metafields.custom.dimensions.value | default: ''
   assign compl = comp | downcase
   if care == ''
     if compl contains 'wool'
