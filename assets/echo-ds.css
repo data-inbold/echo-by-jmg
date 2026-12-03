@@ -435,3 +435,67 @@
   .fl-scrim.is-open { display: block; position: fixed; inset: 0; z-index: 65; background: rgb(0 0 0 / .3); }
   html.fl-lock { overflow: hidden; }
 }
+
+/* =====================================================================
+   Product page below desktop (under 1280px): one column, thumbnails row, type roles, accordions
+   (Components: Product gallery, Accordion (product page), Fields; rules 3, 7, 18, 23)
+   ===================================================================== */
+@media (max-width: 79.9375rem) {
+  .pdp-fg { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-top: var(--space-4); padding-bottom: var(--space-10); }
+  .pdp-fg .gallery { flex-direction: column; gap: var(--space-3); min-width: 0; padding-block: 0; position: static; }
+  .pdp-fg .gal-main { min-width: 0; }
+  .pdp-fg .gallery .main { background: var(--bg-raised); border: 1px solid var(--bd-default); }
+  /* thumbnails: a row of 68px squares, 8 apart, scrolling; the current one framed 2px (rule 18) */
+  .pdp-fg .thumbs { flex-direction: row; gap: var(--space-2); width: auto; max-width: 100%; max-height: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .pdp-fg .thumbs button { width: 68px; height: 68px; flex: none; padding: 0; border: 2px solid transparent; background: var(--bg-raised); }
+  .pdp-fg .thumbs button[aria-pressed="true"] { border-color: var(--bd-strong); }
+  .pdp-fg .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .pdp-info { gap: var(--space-10); }
+  .pdp-top { gap: var(--space-6); }
+  .pdp-head { gap: var(--space-2); }
+  .pdp-title { font: 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); }
+  .pr-row .pr { font: 600 var(--fs-xl)/1.6 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .pdp-fg .qty { height: 45px; border-color: var(--bd-strong); }
+  .pdp-fg .qty span { font: 400 var(--fs-lg)/1.6 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .buy-row .btn, .mp-out { min-height: 45px; background: var(--bg-brand); color: var(--txt-on-brand); }
+  @media (hover: hover) { .buy-row .btn:hover, .buy-row .btn:focus-visible { background: var(--bg-brand-strong); color: var(--txt-on-brand); box-shadow: none; } }
+  /* accordions: title h4, rows 70px tall, + / − 24, lines in the divider colour */
+  .pdp-fg .pdp-accs { border-top: 1px solid var(--bd-default); }
+  .pdp-fg details.acc { border-bottom: 1px solid var(--bd-default); }
+  .pdp-fg details.acc summary { min-height: 70px; padding: var(--space-5) 0; font: 400 var(--fs-h4)/1.3 var(--font-heading); color: var(--txt-strong); }
+  .pdp-fg details.acc .body { font-size: var(--fs-base); color: var(--txt-default); padding: 0 0 var(--space-4); }
+  .pdp-fg .ulink { color: var(--txt-default); }
+  .pdp-set { background: var(--bg-muted); gap: var(--space-4); }
+  .pdp-set .nm { font: 500 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-muted); }
+  .pdp-set .pr { font: 600 var(--fs-lg)/1.6 var(--font-sans); }
+  @media (min-width: 48rem) { .pdp-set { gap: var(--space-6); } }
+}
+
+/* =====================================================================
+   Home and About parts below desktop (under 1280px): category tiles, How It Works, marquee
+   (Components: Category tile, How It Works, Marquee; rules 3, 7, 8, 23)
+   ===================================================================== */
+@media (max-width: 79.9375rem) {
+  /* category tile: name is h4 below desktop, 12 to the name, 4 to the price, rows 40; the arrow shows from tablet (rule 8) */
+  .tiles.grid, .tiles { column-gap: var(--grid-gutter); row-gap: var(--space-10); }
+  .tiles.grid .card, .tiles .card { gap: var(--space-3); }
+  .tiles .meta { gap: var(--space-1); padding-top: 0; }
+  .tiles .card .meta .name { font: 400 var(--fs-h4)/1.3 var(--font-heading); color: var(--txt-default); }
+  .tiles .card .meta .name::after { display: none; }
+  .tiles .card .meta .muted { font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-default); }
+  @media (min-width: 48rem) { .tiles .card .meta .name::after { display: inline; color: var(--txt-strong); } }
+
+  /* How It Works: one step open at a time, open step in the strong text colour, the others inactive (rule 23) */
+  .how-panel { background: var(--bg-raised); }
+  .how-acc { padding: var(--space-6) var(--space-5); gap: var(--space-6); }
+  @media (min-width: 48rem) { .how-acc { padding: var(--space-10) var(--space-15); } }
+  .how-i { border-bottom: 1px solid var(--bd-default); padding-bottom: var(--space-6); }
+  .how-i summary { font: 400 var(--fs-h3)/1.3 var(--font-heading); color: var(--txt-inactive); }
+  .how-i[open] summary { color: var(--txt-strong); font-style: normal; }
+  .how-i p { font-size: var(--fs-base); color: var(--txt-default); }
+  @media (hover: hover) { .how-i summary:hover { color: var(--txt-strong); } }
+
+  /* marquee: a divider, 24 above and below with the role's line height */
+  .mq { padding-block: var(--space-6); }
+  .mq-track span { font: 300 var(--fs-xl)/1.6 var(--font-heading); color: var(--txt-subtle); }
+}

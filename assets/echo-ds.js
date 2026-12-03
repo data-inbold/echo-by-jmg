@@ -49,3 +49,34 @@
   /* the sheet only exists below desktop: leaving that width closes it */
   window.matchMedia('(min-width: 80rem)').addEventListener('change', function (m) { if (m.matches) close(); });
 })();
+
+/* Product page below desktop: only the first accordion starts open (rule 23), and the photo swipes one at a time (a swipe moves to the next or previous thumbnail). */
+(function () {
+  var below = window.matchMedia('(max-width: 79.9375rem)');
+  function accordions() {
+    if (!below.matches) return;
+    var list = document.querySelectorAll('.pdp-accs details.acc');
+    for (var i = 1; i < list.length; i++) list[i].removeAttribute('open');
+  }
+  if (document.readyState !== 'loading') accordions(); else document.addEventListener('DOMContentLoaded', accordions);
+
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) {
+    var g = e.target.closest && e.target.closest('.pdp-fg .gal-main');
+    if (!g) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    var thumbs = [].slice.call(document.querySelectorAll('.pdp-fg .thumbs button'));
+    if (thumbs.length < 2) return;
+    var cur = thumbs.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    var next = cur + (dx < 0 ? 1 : -1);
+    if (next < 0 || next >= thumbs.length) return;
+    thumbs[next].click();
+    thumbs[next].scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }, { passive: true });
+})();
