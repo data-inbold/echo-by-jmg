@@ -33,6 +33,9 @@
     when 'blankets', 'cushion-covers', 'knitted-bag', 'accessories'
       assign one_all = true
   endcase
+  if collection.handle == 'all' and section.settings.mode == 'all' and section.settings.only == 'all' and section.settings.source == blank
+    assign one_all = true
+  endif
   assign picks = ','
   for pp in section.settings.picks
     assign picks = picks | append: pp.handle | append: ','
