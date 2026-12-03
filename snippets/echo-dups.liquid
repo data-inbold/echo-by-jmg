@@ -1,0 +1,19 @@
+{%- comment -%} Outputs ",handle," for each older duplicate in `list` (same title as another product with more media). {%- endcomment -%}
+{%- liquid
+  for p in list
+    assign pkey = p.title | handleize | replace: 'smoky', 'smoke'
+    for q in list
+      if q.id == p.id
+        continue
+      endif
+      assign qkey = q.title | handleize | replace: 'smoky', 'smoke'
+      if qkey != pkey
+        continue
+      endif
+      if q.media.size > p.media.size or q.media.size == p.media.size and q.id > p.id
+        echo ',' | append: p.handle | append: ','
+        break
+      endif
+    endfor
+  endfor
+-%}
