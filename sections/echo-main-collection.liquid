@@ -234,11 +234,37 @@
       {%- liquid
         assign seen = ','
         assign n = 0
+        assign dup_skip = ','
+        if one_all == true
+          comment
+            Duplicate products (same name, older copy with fewer images): list only the copy with the most media, so a card opens the product page that has every image.
+          endcomment
+          for p in src_col.products
+            assign pkey = p.title | handleize | replace: 'smoky', 'smoke'
+            for q in src_col.products
+              if q.id == p.id
+                continue
+              endif
+              assign qkey = q.title | handleize | replace: 'smoky', 'smoke'
+              if qkey != pkey
+                continue
+              endif
+              if q.media.size > p.media.size or q.media.size == p.media.size and q.id > p.id
+                assign dup_skip = dup_skip | append: p.handle | append: ','
+                break
+              endif
+            endfor
+          endfor
+        endif
         capture cards_last
         endcapture
         capture cards
           for p in src_col.products
             if p.gift_card?
+              continue
+            endif
+            assign dsk = ',' | append: p.handle | append: ','
+            if dup_skip contains dsk
               continue
             endif
             capture raw
