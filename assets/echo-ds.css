@@ -550,6 +550,17 @@
   }
 }
 
+/* How It Works: the + / - sits at the right of each step title (hidden on desktop) */
+.how-ic { display: none; }
+@media (max-width: 79.9375rem) {
+  body .how-i summary { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); font-weight: 400; text-wrap: pretty; }
+  body .how-i summary .how-ic { display: block; flex: none; margin-top: var(--space-1); }
+  body .how-i summary .how-minus, body .how-i[open] summary .how-plus { display: none; }
+  body .how-i[open] summary .how-minus { display: block; }
+  body .how-i .b { margin-top: var(--space-6); }
+  body .how-icon { align-self: flex-end; margin-top: calc(-1 * var(--space-2)); }
+}
+
 /* Our story / split panels: the long blue thread from the right crosses the panel copy on phones */
 @media (max-width: 79.9375rem) {
   body .ethr.split-thr { display: none; }

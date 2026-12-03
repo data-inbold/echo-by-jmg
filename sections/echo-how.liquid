@@ -41,7 +41,7 @@
               assign step_img = b.settings.photo | asset_url
             endif
           -%}
-          <details class="how-i" name="how-steps"{% if forloop.first %} open{% endif %}{% if step_img != blank %} data-img="{{ step_img }}"{% endif %} {{ b.shopify_attributes }}><summary>{{ b.settings.title }}</summary><div class="b"><p>{{ t }}</p></div></details>
+          <details class="how-i" name="how-steps"{% if forloop.first %} open{% endif %}{% if step_img != blank %} data-img="{{ step_img }}"{% endif %} {{ b.shopify_attributes }}><summary>{{ b.settings.title }}<svg class="how-ic how-plus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="how-ic how-minus" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/></svg></summary><div class="b"><p>{{ t }}</p></div></details>
         {%- endfor -%}
         {%- if section.settings.show_icon -%}<span class="how-icon wool-ico" aria-hidden="true" style="--ico:url('{{ 'echo-wool-icon.png' | asset_url }}')"></span>{%- endif -%}
       </div>
