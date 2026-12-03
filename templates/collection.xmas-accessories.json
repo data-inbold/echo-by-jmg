@@ -36,7 +36,7 @@
         "source": "xmas-collection",
         "cat": "accessories",
         "tabs_view": "xmas",
-        "one_per_product": false,
+        "one_per_product": true,
         "only": "all",
         "picks": [],
         "crumb": "X'mas Collection: Accessories",

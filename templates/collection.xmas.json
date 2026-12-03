@@ -35,7 +35,7 @@
         "mode": "all",
         "tabs_view": "xmas",
         "source": "xmas-collection",
-        "one_per_product": false,
+        "one_per_product": true,
         "only": "all",
         "picks": [],
         "crumb": "X'mas Collection",
