@@ -177,7 +177,7 @@
       var vis = cards.filter(function (c) { return !c.hasAttribute('data-hidden'); });
       if (vis.length > 4) { vis[3].after(tile); tile.hidden = false; } else tile.hidden = true;
     }
-    var cnt = $('[data-shop-count]'); if (cnt) cnt.textContent = n + ' design' + (n === 1 ? '' : 's');
+    var cnt = $('[data-shop-count]'); if (cnt) { var tpl = cnt.getAttribute(n === 1 ? 'data-one' : 'data-other'); cnt.textContent = tpl ? tpl.replace(/\d+/, n) : n + ' design' + (n === 1 ? '' : 's'); }
     var empty = $('[data-shop-empty]'); if (empty) { empty.hidden = n > 0; grid.hidden = n === 0; }
     $$('[data-fam]').forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-fam') === shop.fam) ? 'true' : 'false'); });
     $$('[data-last]').forEach(function (b) { b.setAttribute('aria-pressed', shop.last ? 'true' : 'false'); });

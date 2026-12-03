@@ -22,3 +22,30 @@
     if (burger) burger.setAttribute('aria-expanded', 'false');
   });
 })();
+
+/* Filters and sort as a bottom sheet below desktop (rule 26): opens from the bar's button, the page behind is locked,
+   closes with ×, a tap outside or Escape. */
+(function () {
+  var scrim = null;
+  function sheet() { return document.querySelector('.pl-main > .fl, .gl-grid-wrap > .fl'); }
+  function open() {
+    var fl = sheet(); if (!fl) return;
+    if (!scrim) { scrim = document.createElement('div'); scrim.className = 'fl-scrim'; document.body.appendChild(scrim); scrim.addEventListener('click', close); }
+    fl.classList.add('is-open'); scrim.classList.add('is-open');
+    document.documentElement.classList.add('fl-lock');
+    fl.setAttribute('role', 'dialog'); fl.setAttribute('aria-modal', 'true'); fl.setAttribute('tabindex', '-1'); fl.focus();
+  }
+  function close() {
+    var fl = sheet(); if (!fl) return;
+    fl.classList.remove('is-open'); if (scrim) scrim.classList.remove('is-open');
+    document.documentElement.classList.remove('fl-lock');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-fl-open],[data-fl-close]');
+    if (!t) return;
+    if (t.hasAttribute('data-fl-open')) open(); else close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  /* the sheet only exists below desktop: leaving that width closes it */
+  window.matchMedia('(min-width: 80rem)').addEventListener('change', function (m) { if (m.matches) close(); });
+})();

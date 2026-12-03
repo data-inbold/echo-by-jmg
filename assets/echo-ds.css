@@ -338,3 +338,100 @@
   .mobile-menu .mm-lang .lt-opt { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-1) !important; font: 400 var(--fs-base)/1.6 var(--font-heading) !important; color: var(--txt-disabled) !important; }
   .mobile-menu .mm-lang .lt-opt[aria-current="true"] { color: var(--txt-muted) !important; }
 }
+
+/* =====================================================================
+   Shared parts below desktop (under 1280px): page margin, buttons, links, breadcrumb, fields, footer
+   ===================================================================== */
+@media (max-width: 79.9375rem) {
+  /* rule 1: one margin (20 phone / 40 tablet), no section sets its own side padding */
+  .wrap { padding-inline: var(--grid-margin); box-sizing: border-box; }
+  footer.site .wrap { padding-inline: var(--grid-margin); max-width: var(--wrap); }
+  /* rule 5: nothing scrolls sideways */
+  body { overflow-x: clip; }
+
+  /* fields: 16px so iOS does not zoom (rule 7) */
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]), select, textarea { font-size: var(--fs-lg); }
+
+  /* buttons: Primary (plum), Outline, 44px touch area, label type */
+  .btn { min-height: 44px; padding: 0 var(--space-6); gap: var(--space-2); background: var(--bg-brand); color: var(--txt-on-brand); border: 1px solid var(--bd-brand); border-radius: 0; box-shadow: none; font: 500 var(--fs-label)/1.6 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+  .btn.ghost { background: transparent; color: var(--txt-brand); border-color: var(--bd-brand); }
+  .btn[disabled] { opacity: .5; }
+  @media (hover: hover) {
+    .btn:hover, .btn:focus-visible { background: var(--bg-brand-strong); color: var(--txt-on-brand); box-shadow: none; }
+    .btn.ghost:hover, .btn.ghost:focus-visible { background: var(--bg-brand); color: var(--txt-on-brand); }
+  }
+  /* text link: label at 600, 4px above and below, 1px underline in the text colour */
+  .link { color: var(--txt-brand); font: 600 var(--fs-label)/1.6 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; padding: var(--space-1) 0; border-bottom: 1px solid currentColor; text-decoration: none; }
+
+  /* breadcrumb: one line, the last crumb is cut with an ellipsis (rule 20) */
+  .crumbs { display: flex; align-items: center; gap: var(--space-2); flex-wrap: nowrap; white-space: nowrap; font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-subtle); padding-top: var(--space-5); }
+  .crumbs a { color: var(--txt-subtle); text-decoration: none; flex: none; padding-block: var(--space-1); }
+  .crumbs .crumb-sep { color: var(--txt-subtle); flex: none; }
+  .crumbs > span:last-child { color: var(--txt-default); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* product card (collection, search, Gifts): 12 from photo to name, 4 between lines, 40 between rows (rule 3) */
+  .card { gap: var(--space-3); }
+  .card .meta { gap: var(--space-1); }
+  .card .name { font: 400 var(--fs-lg)/1.3 var(--font-sans); color: var(--txt-muted); }
+  .card .ed { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-subtle); }
+  .card .meta > span:not([class]) { font: 600 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-default); font-variant-numeric: tabular-nums; }
+  .pl .card, .gl-grid .card { gap: var(--space-3); }
+  .pl .card .meta, .gl-grid .card .meta, .template-search .card .meta { gap: var(--space-1); }
+  .pl .grid.g4, .gl-grid, .template-search .grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-10); }
+  @media (min-width: 48rem) {
+    .pl .grid.g4, .gl-grid, .template-search .grid.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* footer: grouped by space, 40 padding; 48 between groups; headings 4 above 44px link rows (rule 3) */
+  footer.site { background: var(--bg-brand-subtle); color: var(--txt-default); }
+  footer.site .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: 3rem; padding-block: var(--space-10) 0; }
+  footer.site .fgrid > div:nth-child(4) { grid-column: 1 / -1; }
+  footer.site .f-brand { grid-column: 1 / -1; gap: var(--space-6); }
+  footer.site .fgrid h4 { font: 500 var(--fs-h5)/1.3 var(--font-heading); color: var(--txt-strong); margin: 0 0 var(--space-1); }
+  footer.site .fgrid ul { gap: 0; font-size: var(--fs-base); }
+  footer.site .fgrid li a { display: flex; align-items: center; min-height: 44px; color: var(--txt-default); }
+  footer.site .f-certs-t { color: var(--txt-default); margin-bottom: var(--space-2); }
+  footer.site .f-bottom { gap: 3rem; padding-block: 3rem var(--space-10); }
+  footer.site .f-bottom .payments { justify-content: flex-start; }
+  footer.site .f-info { gap: var(--space-1); color: var(--txt-default); font-size: var(--fs-base); }
+  footer.site .f-right { gap: var(--space-5); align-items: flex-start; }
+  footer.site .f-social { gap: var(--space-2); }
+  footer.site .f-social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--txt-secondary); }
+  footer.site .f-legal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); width: 100%; }
+  footer.site .f-legal a { display: flex; align-items: center; min-height: 44px; color: var(--txt-default); }
+  footer.site .f-legal a + a { border-left: 0; margin-left: 0; padding-left: 0; }
+}
+
+/* =====================================================================
+   Collection and Gifts below desktop: tabs on one line, search field, the Filters bar and the filters as a bottom sheet
+   (Components: Collection tabs, Filters card, Fields; rules 4, 20, 25, 26)
+   ===================================================================== */
+.fl-bar, .fl-x, .fl-scrim { display: none; }
+@media (max-width: 79.9375rem) {
+  /* search field: 58px tall, a bottom line, the line turns 2px on focus (the height stays) */
+  .pl-search, .gl-search { height: 58px; box-sizing: border-box; border-bottom: 1px solid var(--txt-default); }
+  .pl-search:focus-within, .gl-search:focus-within { border-bottom-width: 2px; }
+  .pl-search input, .gl-search input { color: var(--txt-default); }
+  .pl-search input::placeholder, .gl-search input::placeholder { color: var(--txt-subtle); }
+  /* tabs: the search field's line sits above, so the tabs keep the line below only (rule 4) */
+  .pl-tabs, .gl-tabs { border-top: 0; border-bottom: 1px solid var(--bd-strong); padding-block: var(--space-3); margin-top: var(--space-6); overflow-x: auto; scrollbar-width: none; }
+  .pl-tabs a, .gl-tabs > * { font: 400 var(--fs-h4)/1.3 var(--font-heading); color: var(--txt-subtle); padding: var(--space-1) var(--space-4); min-height: 44px; }
+  .pl-tabs a[aria-current="page"], .gl-tabs [aria-pressed="true"] { color: var(--txt-brand); font-weight: 400; }
+  .pl-tabs a:first-child, .gl-tabs > :first-child { padding-left: 0; }
+  @media (max-width: 47.9375rem) {
+    .pl-tabs, .gl-tabs { -webkit-mask-image: linear-gradient(to right, #000 90%, transparent); mask-image: linear-gradient(to right, #000 90%, transparent); }
+  }
+  /* one column: the filters card is a sheet, so the grid takes the full width */
+  .pl-main, .gl-grid-wrap { grid-template-columns: minmax(0, 1fr); }
+  /* the bar that opens the sheet: sticks under the header, and moves to the top while the header is away (rule 25) */
+  .fl-bar { position: sticky; top: 65px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; margin-bottom: var(--space-4); background: var(--bg-default); border-bottom: 1px solid var(--bd-default); transition: top .3s ease; }
+  html[data-nav="hidden"] .fl-bar { top: 0; }
+  .fl-bar .btn { min-height: 44px; }
+  .fl-count { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-secondary); font-variant-numeric: tabular-nums; }
+  /* the filters as a bottom sheet */
+  .pl-main > .fl, .gl-grid-wrap > .fl { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 70; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-5) var(--grid-margin) var(--space-8); background: var(--bg-raised); transform: translateY(100%); visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; }
+  .pl-main > .fl.is-open, .gl-grid-wrap > .fl.is-open { transform: none; visibility: visible; transition: transform .3s ease; }
+  .fl-x { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; padding: 0; border: 0; background: none; color: var(--txt-default); cursor: pointer; }
+  .fl-scrim.is-open { display: block; position: fixed; inset: 0; z-index: 65; background: rgb(0 0 0 / .3); }
+  html.fl-lock { overflow: hidden; }
+}

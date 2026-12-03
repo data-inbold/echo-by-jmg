@@ -553,7 +553,7 @@ body.template-yarn-passport #app{background:#F2EEEA}
 .mm-cat[aria-current="page"] span::after{transform:scaleX(1);background:#380F1C}
 
 /* Filters & sort panel follows you down the page on desktop (collection pages and Gifts) */
-@media(min-width:900px){
+@media(min-width:80rem){
   .pl-main>.fl,.gl-grid-wrap>.fl{position:sticky;top:112px;align-self:start;max-height:calc(100dvh - 128px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 }
 
