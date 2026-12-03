@@ -33,6 +33,9 @@
       "type": "echo-main-collection",
       "settings": {
         "mode": "all",
+        "one_per_product": true,
+        "tabs_view": "pillow-talk-sets",
+        "tabs_only": "blankets,cushions",
         "only": "sets",
         "picks": [],
         "crumb": "Pillow Talk sets",

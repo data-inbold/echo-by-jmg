@@ -33,6 +33,9 @@
       "type": "echo-main-collection",
       "settings": {
         "mode": "all",
+        "one_per_product": true,
+        "tabs_view": "happy-habitat",
+        "tabs_only": "blankets,cushions",
         "only": "picks",
         "picks": [
           "happy-sunshine-throw-cloud",
