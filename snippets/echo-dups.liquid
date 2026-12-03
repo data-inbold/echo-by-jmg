@@ -1,6 +1,13 @@
 {%- comment -%} Outputs ",handle," for each older duplicate in `list` (same title as another product with more media). {%- endcomment -%}
 {%- liquid
+  comment
+    Duplicate hiding is OFF (all products show). Remove the next line to turn it back on.
+  endcomment
+  assign dups_enabled = false
   for p in list
+    if dups_enabled != true
+      break
+    endif
     assign pkey = p.title | handleize | replace: 'smoky', 'smoke'
     for q in list
       if q.id == p.id

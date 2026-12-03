@@ -235,7 +235,10 @@
         assign seen = ','
         assign n = 0
         assign dup_skip = ','
-        if one_all == true
+        comment
+          Duplicate hiding is OFF: every product shows, including older copies. Set to one_all == true to hide older duplicates again.
+        endcomment
+        if one_all == 'dedupe-off'
           comment
             Duplicate products (same name, older copy with fewer images): list only the copy with the most media, so a card opens the product page that has every image.
           endcomment
