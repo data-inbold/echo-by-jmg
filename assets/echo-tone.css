@@ -159,7 +159,7 @@ header.site :focus-visible{outline-color:var(--olive)}
 /* four across, 24px gap */
 .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:43px 24px}
 @media(min-width:900px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{gap:20px}
+.card{gap:16px}
 .card .ph.pack{background:var(--soft);aspect-ratio:302/360}
 .card .ph.pack img{mix-blend-mode:multiply}
 .card .meta{gap:3px}
