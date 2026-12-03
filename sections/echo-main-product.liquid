@@ -160,9 +160,27 @@
   {%- capture ic_check -%}<svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="m229.66 77.66-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z"/></svg>{%- endcapture -%}
   <div class="wrap pdp pdp-fg pdp-gc">
     <div class="gallery">
+      {%- assign gc_media = product.media | where: 'media_type', 'image' -%}
       <div class="gal-main">
-        {%- if product.featured_media -%}{%- render 'echo-pic', image: product.featured_media.preview_image, alt: product.title, cls: 'main', eager: true, sizes: '(min-width: 900px) 56vw, 100vw' -%}{%- else -%}{%- render 'echo-ph', label: 'eGift card visual', cls: 'main' -%}{%- endif -%}
+        {%- if gc_media.size > 0 -%}
+          {%- for m in gc_media -%}
+            <div data-main="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+              {%- render 'echo-pic', image: m.preview_image, alt: m.alt | default: product.title, cls: 'main', eager: forloop.first, sizes: '(min-width: 900px) 56vw, 100vw' -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- render 'echo-ph', label: 'eGift card visual', cls: 'main' -%}
+        {%- endif -%}
       </div>
+      {%- if gc_media.size > 1 -%}
+      <div class="thumbs">
+        {%- for m in gc_media -%}
+          <button type="button" data-img="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'echo.main_product.photo_n' | t: n: forloop.index | escape }}">
+            {%- render 'echo-pic', image: m.preview_image, alt: '', sizes: '120px' -%}
+          </button>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
     </div>
     <div class="pdp-info">
       {%- form 'product', product, class: 'pdp-buy', data-pdp-form: '' -%}
