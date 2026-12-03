@@ -594,3 +594,20 @@
 @media (max-width: 79.9375rem) {
   body .how-media > .ethr, body .how-media .ethr-clip { display: none; }
 }
+
+/* Join the Cozy Club band below desktop: centred copy, a 58px email field with a centred placeholder, a centred text link with its arrow hanging outside the label (rules 7, 14, 27) */
+@media (max-width: 79.9375rem) {
+  body .cb { min-height: 0; padding: var(--space-15) var(--grid-margin); margin-top: var(--space-10); }
+  body .cb-in { width: 100%; max-width: 30rem; gap: var(--space-3); }
+  body .cb-in h2 { font: 400 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-white); white-space: normal; text-wrap: pretty; }
+  body .cb-in p { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-white); }
+  body .cb-form { flex-direction: column; align-items: stretch; gap: var(--space-6); margin-top: var(--space-7); padding-block: 0; }
+  body .cb-form input[type="email"] { flex: none; height: 58px; padding: 0; text-align: center; font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-white); border-bottom: 1px solid var(--bd-white); }
+  body .cb-form input[type="email"]::placeholder { color: var(--txt-white); opacity: 1; }
+  body .cb-form input[type="email"]:focus { border-bottom-width: 2px; }
+  body .cb-form input[type="email"]:focus-visible { outline: none; }
+  body .cb-form button { position: relative; align-self: center; min-height: 44px; padding: var(--space-1) 0; border: 0; background: none; color: var(--txt-white); font: 600 var(--fs-label)/1.6 var(--font-sans); letter-spacing: .1em; }
+  body .cb-form button::before { content: ""; position: absolute; left: 0; right: 0; bottom: var(--space-2); border-bottom: 1px solid var(--bd-white); }
+  body .cb-form button::after { position: absolute; left: calc(100% + var(--space-3)); top: 50%; transform: translateY(-50%); font-size: 1.4em; }
+  body .cb-ok, body .cb-err { font: 400 var(--fs-base)/1.6 var(--font-sans); }
+}
