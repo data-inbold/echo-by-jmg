@@ -30,7 +30,7 @@
             <div class="rv-stars" aria-label="{{ 'echo.review_cards.5_out_of_5_stars' | t | escape }}">★★★★★</div>
             <p>{{ b.settings.quote }}</p>
             {%- if p != blank -%}
-              <a class="rv-prod" href="{{ p.url }}">{%- render 'echo-pack-pic', product: p, alt: p.title, sizes: '56px' -%}<span><b>{{ p.title }}</b>{% render 'echo-money', price: p.price %}</span></a>
+              <a class="rv-prod" href="{{ p.url }}">{%- if b.settings.thumb != blank -%}{%- render 'echo-pic', asset: b.settings.thumb, alt: p.title, cls: 'pack' -%}{%- else -%}{%- render 'echo-pack-pic', product: p, alt: p.title, sizes: '56px' -%}{%- endif -%}<span><b>{{ p.title }}</b>{% render 'echo-money', price: p.price %}</span></a>
             {%- elsif b.settings.product_name != blank -%}
               <span class="rv-prod"><span class="ph" aria-hidden="true"></span><span><b>{{ b.settings.product_name }}</b>{{ b.settings.product_price }}</span></span>
             {%- endif -%}
@@ -61,6 +61,7 @@
       { "type": "text", "id": "photo", "label": "Bundled photo file", "info": "Used when no photo is picked.", "default": "echo-v2-review-1.jpg" },
       { "type": "text", "id": "alt", "label": "Photo description" },
       { "type": "product", "id": "product", "label": "Product bought" },
+      { "type": "text", "id": "thumb", "label": "Product thumbnail file", "info": "Optional file name in assets. Used instead of the product's own packshot." },
       { "type": "text", "id": "product_name", "label": "Product name (when no product is picked)" },
       { "type": "text", "id": "product_price", "label": "Price text (when no product is picked)" }
     ] }
