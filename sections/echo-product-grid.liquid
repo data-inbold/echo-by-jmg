@@ -42,9 +42,16 @@
         else
           assign list = collections.all.products
         endif
+        capture dups
+          render 'echo-dups', list: list
+        endcapture
         for p in list
           if n >= section.settings.limit
             break
+          endif
+          assign dsk = ',' | append: p.handle | append: ','
+          if dups contains dsk
+            continue
           endif
           assign hk = ',' | append: p.handle | append: ','
           if seen contains hk and section.settings.group

@@ -130,9 +130,10 @@
         {%- assign seen = ',' -%}
         {%- assign idx = 0 -%}
         {%- assign nsrc = occs.size | plus: 1 -%}
+        {%- capture dups -%}{%- render 'echo-dups', list: list -%}{%- endcapture -%}
         {%- for p in list limit: 250 -%}
           {%- assign hk = ',' | append: p.handle | append: ',' -%}
-          {%- if seen contains hk -%}{%- continue -%}{%- endif -%}
+          {%- if seen contains hk or dups contains hk -%}{%- continue -%}{%- endif -%}
           {%- assign group = hk -%}
           {%- for s in p.metafields.custom.linked_products.value -%}{%- assign group = group | append: s.handle | append: ',' -%}{%- assign seen = seen | append: s.handle | append: ',' -%}{%- endfor -%}
           {%- assign seen = seen | append: p.handle | append: ',' -%}

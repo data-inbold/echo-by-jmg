@@ -79,13 +79,14 @@
     <div class="grid g4 gf-grid" data-gift-grid>
       {%- assign n = 0 -%}
       {%- assign seen = ',' -%}
+      {%- capture dups -%}{%- render 'echo-dups', list: list -%}{%- endcapture -%}
       {%- assign nsrc = section.blocks.size | plus: 1 -%}
       {%- for si in (0..nsrc) -%}
       {%- if si == 0 -%}{%- assign src = section.settings.popular -%}{%- elsif si == nsrc -%}{%- assign src = list -%}{%- else -%}{%- assign bi = si | minus: 1 -%}{%- assign src = section.blocks[bi].settings.products -%}{%- endif -%}
       {%- for p in src limit: 100 -%}
         {%- if p.gift_card? -%}{%- continue -%}{%- endif -%}
         {%- assign hk = ',' | append: p.handle | append: ',' -%}
-        {%- if seen contains hk -%}{%- continue -%}{%- endif -%}
+        {%- if seen contains hk or dups contains hk -%}{%- continue -%}{%- endif -%}
         {%- for s in p.metafields.custom.linked_products.value -%}{%- assign seen = seen | append: s.handle | append: ',' -%}{%- endfor -%}
         {%- assign seen = seen | append: p.handle | append: ',' -%}
         {%- assign is_pop = false -%}

@@ -37,10 +37,15 @@
   <div class="wrap stack" style="gap:20px">
     <h2 class="h2">{{ heading }}</h2>
     <div class="grid g4">
+      {%- capture dups -%}{%- render 'echo-dups', list: compl -%}{%- endcapture -%}
       {%- for p in compl -%}
         {%- liquid
           if n >= 4
             break
+          endif
+          assign dsk = ',' | append: p.handle | append: ','
+          if dups contains dsk
+            continue
           endif
           assign hk = ',' | append: p.handle | append: ','
           if seen contains hk or p.gift_card?
