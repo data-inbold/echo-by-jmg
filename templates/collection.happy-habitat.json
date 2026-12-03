@@ -36,7 +36,8 @@
         "one_per_product": true,
         "tabs_view": "happy-habitat",
         "tabs_only": "blankets,cushions",
-        "only": "picks",
+        "only": "all",
+        "source": "happy-habitat",
         "picks": [
           "happy-sunshine-throw-cloud",
           "happy-sunshine-throw-cloud-smoky-mauve",
