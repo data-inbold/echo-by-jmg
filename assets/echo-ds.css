@@ -549,3 +549,8 @@
     body .stats-icons .stats-cta { display: flex; justify-content: center; }
   }
 }
+
+/* Our story / split panels: the long blue thread from the right crosses the panel copy on phones */
+@media (max-width: 79.9375rem) {
+  body .ethr.split-thr { display: none; }
+}

@@ -79,7 +79,7 @@
 {%- unless section.settings.hide_on_gift and product.gift_card? -%}
 <section class="section {{ section.settings.spacing }} {{ section.settings.bg }}"{% if section.settings.focus != blank %} style="--focus:{{ section.settings.focus }}"{% endif %}>
   {%- if section.settings.outer_heading != blank -%}<div class="wrap" style="margin-bottom:28px"><h2 class="h2">{{ section.settings.outer_heading }}</h2></div>{%- endif -%}
-  {%- if section.settings.thread -%}{%- render 'echo-thread', shape: 'long', side: 'r', x: -14, y: -182, w: 366, cap: true, z: 3, mx: -24, my: -90, mw: 150 -%}{%- endif -%}
+  {%- if section.settings.thread -%}{%- render 'echo-thread', shape: 'long', side: 'r', x: -14, y: -182, w: 366, cap: true, z: 3, mx: -24, my: -90, mw: 150, cls: 'split-thr' -%}{%- endif -%}
   {%- if section.settings.icon -%}<img class="split-ico" src="{{ 'echo-yarnknitting-ourstory.png' | asset_url }}" alt="" width="109" height="120" loading="lazy">{%- endif -%}
   <div class="wrap split{% if section.settings.mobile_full %} split--bleed{% endif %}{% if section.settings.rev %} rev{% endif %}{% if section.settings.panel != 'none' %} panel panel-{{ section.settings.panel }}{% if section.settings.media_first %} mf{% endif %}{% endif %}"{% if section.settings.top %} style="align-items:start"{% endif %}>
     {%- if section.settings.media_first -%}{{ media }}{{ text }}{%- else -%}{{ text }}{{ media }}{%- endif -%}
