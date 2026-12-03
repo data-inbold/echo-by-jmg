@@ -121,12 +121,14 @@
         {%- assign is_mega = false -%}
         {%- if mega_t != blank and mega_set contains l_key -%}{%- assign is_mega = true -%}{%- endif -%}
         {%- if about_t != blank and l_t == about_t -%}{%- assign is_mega = true -%}{%- endif -%}
+        {%- if l.links.size > 0 -%}{%- assign is_mega = true -%}{%- endif -%}
         {%- if help_t != blank and l_t == help_t -%}{%- assign is_mega = true -%}{%- endif -%}
         {%- if is_mega -%}
           {%- if l_t != help_t -%}
             {%- assign split_key = 'story' -%}
             {%- if mega_t != blank and mega_set contains l_key -%}{%- assign split_key = 'shop-all' -%}{%- endif -%}
             {%- capture split_url -%}{%- render 'echo-url', key: split_key -%}{%- endcapture -%}
+            {%- unless mega_set contains l_key or l_t == about_t -%}{%- assign split_url = l.url -%}{%- endunless -%}
             <span class="nav-split"><a href="{{ split_url | strip }}"{% if is_act %} aria-current="page"{% endif %}>{{ l.title }}</a><button type="button" class="nav-caret" data-act="dd-{{ forloop.index }}" aria-expanded="false" aria-label="{{ l.title | escape }}"><svg class="caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></button></span>
           {%- else -%}
           <button data-act="dd-{{ forloop.index }}"{% if l_t == 'help' %} data-nav-help{% endif %} aria-expanded="false"{% if is_act %} aria-current="page"{% endif %}><span class="nav-word">{{ l.title }}</span><svg class="caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></button>
@@ -170,9 +172,10 @@
 {%- assign l_key = ',' | append: l_t | append: ',' -%}
     {%- assign is_mega = false -%}
     {%- if mega_t != blank and mega_set contains l_key -%}{%- assign is_mega = true -%}{%- endif -%}
-    {%- if mega_t != blank and mega_set contains l_key -%}
+    {%- comment -%} A menu item with sub-items in Content > Menus always shows those sub-items; the built-in Shop / About dropdowns are only used when it has none. {%- endcomment -%}
+    {%- if l.links.size == 0 and mega_t != blank and mega_set contains l_key -%}
       {%- render 'echo-mega', s: section.settings, idx: forloop.index -%}
-    {%- elsif about_t != blank and l_t == about_t -%}
+    {%- elsif l.links.size == 0 and about_t != blank and l_t == about_t -%}
       {%- render 'echo-about-menu', idx: forloop.index -%}
     {%- elsif help_t != blank and l_t == help_t -%}
       {%- render 'echo-help-menu', idx: forloop.index -%}
@@ -319,8 +322,8 @@
           {%- if help_t != blank and m_t == help_t -%}{%- capture m_url -%}{%- render 'echo-url', key: 'help' -%}{%- endcapture -%}{%- endif -%}
           {%- assign l_key = ',' | append: m_t | append: ',' -%}
           {%- assign m_kind = '' -%}
-          {%- if mega_t != blank and mega_set contains l_key -%}{%- assign m_kind = 'shop' -%}{%- endif -%}
-          {%- if about_t != blank and m_t == about_t -%}{%- assign m_kind = 'about' -%}{%- endif -%}
+          {%- if l.links.size == 0 and mega_t != blank and mega_set contains l_key -%}{%- assign m_kind = 'shop' -%}{%- endif -%}
+          {%- if l.links.size == 0 and about_t != blank and m_t == about_t -%}{%- assign m_kind = 'about' -%}{%- endif -%}
           {%- if m_kind == '' and l.links.size > 0 and m_t != 'gift' and m_t != 'gifts' and m_t != 'help' and m_t != help_t -%}{%- assign m_kind = 'menu' -%}{%- endif -%}
           {%- if m_kind != '' -%}
             <details class="mm-acc"><summary><span>{{ l.title }}</span><svg class="mm-caret" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
@@ -415,8 +418,8 @@
   "class": "echo-header",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "info": "Content → Menus in Shopify admin. Items with sub-items open a dropdown. Empty = the built-in menu (Shop, Gifts, About us, Help)." },
-    { "type": "text", "id": "mega_item", "label": "Menu item with the big dropdown", "info": "The menu item whose title matches this opens the Editions / Shop by category / Latest Design dropdown. Separate several titles with a comma. Empty = none.", "default": "Shop" },
-    { "type": "text", "id": "about_item", "label": "Menu item with the About dropdown", "info": "The menu item whose title matches this opens the About list (About Us, Yarn Passport, Factory, Tracker, Stories). Empty = none.", "default": "About Us" },
+    { "type": "text", "id": "mega_item", "label": "Menu item with the big dropdown", "info": "The menu item whose title matches this opens the Editions / Shop by category / Latest Design dropdown, only while it has no sub-items in Content → Menus (sub-items always win). Separate several titles with a comma. Empty = none.", "default": "Shop" },
+    { "type": "text", "id": "about_item", "label": "Menu item with the About dropdown", "info": "The menu item whose title matches this opens the About list (About Us, Yarn Passport, Factory, Tracker, Stories), only while it has no sub-items in Content → Menus. Empty = none.", "default": "About Us" },
     { "type": "text", "id": "help_item", "label": "Menu item with the Help dropdown", "info": "The menu item whose title matches this opens the Help list (Questions & Answers, Track your order, Returns, and so on). Empty = none.", "default": "Help" },
     { "type": "text", "id": "mega_card_label", "label": "Dropdown card: small label", "info": "Leave empty to use the translated label." },
     { "type": "text", "id": "mega_card_title", "label": "Dropdown card: product name", "default": "Twisted Rope Knitted Blanket" },
