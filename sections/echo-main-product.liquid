@@ -15,14 +15,14 @@
   endcomment
   assign yp_src = product
   if i[9] == '[ID]' and product.gift_card? == false
-    assign my_key = product.title | downcase | split: '+' | first | split: ' with ' | first | handleize
+    assign my_key = product.title | downcase | split: '+' | first | split: ' with ' | first | handleize | replace: 'smoky', 'smoke'
   endif
 -%}
 {%- if i[9] == '[ID]' and product.gift_card? == false -%}
   {%- paginate collections.all.products by 250 -%}
     {%- for q in collections.all.products -%}
       {%- if q.id == product.id -%}{%- continue -%}{%- endif -%}
-      {%- assign q_key = q.title | downcase | split: '+' | first | split: ' with ' | first | handleize -%}
+      {%- assign q_key = q.title | downcase | split: '+' | first | split: ' with ' | first | handleize | replace: 'smoky', 'smoke' -%}
       {%- if q_key != my_key -%}{%- continue -%}{%- endif -%}
       {%- assign q_b = q.metafields.custom.yp_batch_id.value | default: q.metafields.custom.batch_id.value -%}
       {%- if q_b != blank -%}{%- assign yp_src = q -%}{%- break -%}{%- endif -%}
