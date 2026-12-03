@@ -108,7 +108,7 @@
   .pl-tabs a[aria-current="page"]{font-weight:400;color:var(--wine)}
   .pl{padding-block:40px {{ section.settings.pad_bottom }}px}
   .pl-main{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
-  @media(min-width:900px){.pl-main{grid-template-columns:302px minmax(0,1fr)}}
+  @media(min-width:80rem){.pl-main{grid-template-columns:302px minmax(0,1fr)}}
   .fl{background:#fff;padding:24px;display:flex;flex-direction:column;gap:16px}
   .fl-tags{display:none;margin-top:12px}
   .fl:has([data-last][aria-pressed="true"]) .fl-tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -176,7 +176,7 @@
 <section class="pl">
   <div class="wrap pl-main">
     <aside class="fl" aria-label="{{ 'echo.main_collection.filters_and_sort' | t | escape }}">
-      <div class="fl-head"><b>{{ 'echo.main_collection.filters_and_sort' | t | upcase }}</b><button class="fl-clear" type="button" data-fam="">{{ 'echo.main_collection.clear_all' | t }}</button></div>
+      <div class="fl-head"><b>{{ 'echo.main_collection.filters_and_sort' | t | upcase }}</b><button class="fl-clear" type="button" data-fam="">{{ 'echo.main_collection.clear_all' | t }}</button><button class="fl-x" type="button" data-fl-close aria-label="{{ 'echo.search_overlay.close_search' | t | escape }}"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button></div>
       <div class="fl-tags"><button class="fl-tag" type="button" onclick="this.closest('.fl').querySelector('[data-last]').click()">{{ 'echo.main_collection.final_pieces_only' | t }} <span aria-hidden="true">×</span></button></div>
       <hr>
       {%- if mode != 'last' -%}
@@ -258,6 +258,7 @@
           endfor
         endcapture
       -%}
+      <div class="fl-bar"><button class="btn ghost" type="button" data-fl-open aria-haspopup="dialog">{{ 'echo.main_collection.filters_and_sort' | t }}</button><span class="fl-count" aria-live="polite"><span data-shop-count data-one="{{ 'echo.common.results_count' | t: count: 1 | escape }}" data-other="{{ 'echo.common.results_count' | t: count: 2 | escape }}">{{ 'echo.common.results_count' | t: count: n }}</span></span></div>
       <div class="grid g4" data-shop-grid{% if n == 0 %} hidden{% endif %}>
         {{ cards_last }}{{ cards }}
         {%- if section.settings.show_tile -%}

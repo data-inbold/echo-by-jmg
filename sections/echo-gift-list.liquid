@@ -46,7 +46,7 @@
   .gl-hero .wrap,.gl-main .wrap{padding-inline:0;max-width:none}
   @media(min-width:720px){.gl-hero,.gl-main{padding-inline:max(80px,calc((100vw - var(--wrap)) / 2 + 80px))}}
   .gl-grid-wrap{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
-  @media(min-width:900px){.gl-grid-wrap{grid-template-columns:302px minmax(0,1fr)}}
+  @media(min-width:80rem){.gl-grid-wrap{grid-template-columns:302px minmax(0,1fr)}}
   .fl{background:#fff;padding:24px;display:flex;flex-direction:column;gap:16px}
   .fl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
   .fl-head b{font:600 16px/1.6 var(--body);letter-spacing:.1em;color:var(--wine)}
@@ -106,7 +106,7 @@
 <section class="gl-main">
   <div class="wrap gl-grid-wrap">
     <aside class="fl" aria-label="{{ 'echo.main_collection.filters_and_sort' | t | escape }}">
-      <div class="fl-head"><b>{{ 'echo.main_collection.filters_and_sort' | t | upcase }}</b><button class="fl-clear" type="button" data-clear>{{ 'echo.main_collection.clear_all' | t }}</button></div>
+      <div class="fl-head"><b>{{ 'echo.main_collection.filters_and_sort' | t | upcase }}</b><button class="fl-clear" type="button" data-clear>{{ 'echo.main_collection.clear_all' | t }}</button><button class="fl-x" type="button" data-fl-close aria-label="{{ 'echo.search_overlay.close_search' | t | escape }}"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button></div>
       <div class="fl-chips" data-chips></div>
       <hr>
       <details open>
@@ -125,6 +125,7 @@
       <hr>
     </aside>
     <div style="min-width:0">
+      <div class="fl-bar"><button class="btn ghost" type="button" data-fl-open aria-haspopup="dialog">{{ 'echo.main_collection.filters_and_sort' | t }}</button></div>
       <div class="gl-grid" data-grid>
         {%- assign seen = ',' -%}
         {%- assign idx = 0 -%}
