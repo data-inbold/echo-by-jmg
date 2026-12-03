@@ -1,0 +1,72 @@
+---
+// How It Works: a card of steps (one open at a time, native <details name>, + / − as the product page's accordions) and a photo.
+// Desktop: a blue thread runs behind the photo and out of it, its white twin runs over the photo.
+// Mobile: card then photo; desktop: card 600 + photo 680, 556 tall.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Container from "./Container.astro";
+import Icon from "./Icon.astro";
+import Thread from "./Thread.astro";
+
+type Props = {
+  steps: { title: string; text: string }[];
+  image: ImageMetadata | string;
+  alt: string;
+};
+
+const { steps, image, alt } = Astro.props;
+---
+
+<section class="overflow-x-clip section" aria-labelledby="how-title">
+  <Container>
+    <h2 id="how-title" class="section-title desktop:mb-10">
+      How It Works
+    </h2>
+    <div class="grid desktop:grid-cols-[600fr_680fr]">
+      <div class="flex flex-col gap-6 bg-surface-raised px-5 py-6 desktop:px-15 desktop:py-10">
+        {steps.map((step, i) => (
+          <details class="group border-b border-line pb-6" name="how" open={i === 0}>
+            <!-- desktop: the + / − sits in the card's right padding, so the titles wrap as live -->
+            <summary class="relative flex items-start justify-between gap-4 font-heading text-h3 font-normal text-pretty text-fg-inactive group-open:text-fg-strong desktop:font-light">
+              {step.title}
+              <Icon
+                name="plus"
+                size={24}
+                class="mt-1 shrink-0 group-open:hidden desktop:absolute desktop:-right-10 desktop:mt-2"
+              />
+              <Icon
+                name="minus"
+                size={24}
+                class="mt-1 hidden shrink-0 group-open:block desktop:absolute desktop:-right-10 desktop:mt-2"
+              />
+            </summary>
+            <p class="mt-6" set:html={step.text} />
+          </details>
+        ))}
+        <span class="-mt-2 knit self-end knit-thread desktop:mt-4"></span>
+      </div>
+      <div class="thread-host aspect-4/3 bg-surface-media desktop:aspect-auto desktop:min-h-139">
+        <Thread name="how-blue" />
+        <div class="absolute inset-0 overflow-hidden">
+          {typeof image === "string" ? (
+            <img
+              class="absolute inset-0 size-full object-cover"
+              src={image}
+              alt={alt}
+              loading="lazy"
+            />
+          ) : (
+            <Image
+              class="absolute inset-0 size-full object-cover"
+              src={image}
+              alt={alt}
+              widths={[400, 680, 1360]}
+              sizes="(min-width: 80rem) 680px, 100vw"
+            />
+          )}
+          <Thread name="how-white" />
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

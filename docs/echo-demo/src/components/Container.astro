@@ -1,0 +1,10 @@
+---
+// The system's container: max 1280px, the grid's side margin (20 → 80px). Every section's content sits in one.
+import { twMerge } from "../utils/twMerge";
+
+const { class: className, as: Tag = "div", ...rest } = Astro.props;
+---
+
+<Tag class={twMerge("site-container", className)} {...rest}>
+  <slot />
+</Tag>

@@ -1,0 +1,28 @@
+---
+// One accordion row of the product page: title in h4, + / − on the right, the body in the slot. A native <details>.
+// `open` starts it open everywhere; `openOnDesktop` only from desktop (the page's inline script opens those).
+import Icon from "./Icon.astro";
+
+type Props = {
+  title: string;
+  open?: boolean;
+  openOnDesktop?: boolean;
+};
+
+const { title, open = false, openOnDesktop = false } = Astro.props;
+---
+
+<details
+  class="group border-b border-line"
+  open={open}
+  data-open-desktop={openOnDesktop ? "" : undefined}
+>
+  <summary class="flex min-h-[70px] items-center justify-between gap-4 py-[19px] text-fg-strong">
+    <h2 class="text-h4">{title}</h2>
+    <Icon name="plus" size={24} class="group-open:hidden" />
+    <Icon name="minus" size={24} class="hidden group-open:block" />
+  </summary>
+  <div class="flex flex-col gap-2.5 pb-4">
+    <slot />
+  </div>
+</details>

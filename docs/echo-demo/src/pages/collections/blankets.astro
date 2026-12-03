@@ -1,0 +1,143 @@
+---
+// Collection: Blankets. Mobile: little top space, the search under the intro, tabs that scroll with a
+// faded right edge under 768px, where they do not all fit (mobile rule 20), and one 44px "Filters & sort" button opening a bottom sheet, so products start on the first screen.
+// Desktop: the filters card beside a grid of 3, as the live site.
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Container from "../../components/Container.astro";
+import Icon from "../../components/Icon.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import SearchField from "../../components/SearchField.astro";
+import { blankets, collectionFilters, collectionTabs } from "../../data/shop";
+---
+
+<Base title="Blankets">
+  <!-- ===== collection head ===== -->
+  <section class="pt-6 desktop:pt-20" aria-labelledby="collection-title">
+    <Container>
+      <Breadcrumb
+        class="pb-4 desktop:pb-7"
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Shop", href: "/collections/blankets" },
+          { label: "Blanket" },
+        ]}
+      />
+      <!-- Mobile: title, intro, then the search (with the tabs and filters under it); desktop: the search right of the title, as live -->
+      <div class="site-grid gap-y-3 desktop:gap-y-5">
+        <h1 id="collection-title" class="col-span-full text-fg-strong desktop:col-span-7">
+          Blanket
+        </h1>
+        <p class="col-span-full max-w-[529px]">
+          Timeless knitted throws made from rescued premium yarns. Natural warmth, soft texture, and
+          elevated simplicity for cosy, conscious living.
+        </p>
+        <SearchField
+          id="collection-q"
+          class="col-span-full mt-3 desktop:col-span-5 desktop:col-start-8 desktop:row-start-1 desktop:mt-0 desktop:self-end"
+        />
+      </div>
+      <!-- Below desktop the search field's line already closes the block above: the tabs keep only their bottom line -->
+      <nav
+        class="mt-6 border-b border-line-strong py-3 desktop:mt-10 desktop:border-t"
+        aria-label="Collections"
+      >
+        <ul class="scrollbar-none flex overflow-x-auto max-desktop:bleed max-tablet:mask-r-from-90%">
+          {collectionTabs.map((tab) => (
+            <li class="shrink-0 desktop:flex-auto">
+              <a
+                class:list={[
+                  "flex min-h-11 items-center justify-center px-4 font-heading text-h4 whitespace-nowrap tablet:px-5 desktop:px-10",
+                  tab === "Blankets" ? "text-fg-brand" : "text-fg-subtle hover:text-fg",
+                ]}
+                href="/collections/blankets"
+                aria-current={tab === "Blankets" ? "page" : undefined}
+              >
+                {tab}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </Container>
+  </section>
+
+  <!-- ===== products ===== -->
+  <section class="pt-5 pb-10 desktop:pt-10" aria-label="Products">
+    <Container class="site-grid desktop:items-start">
+      <!-- Below desktop the bar sticks under the header, and to the top while the header is scrolled away -->
+      <div class="sticky top-(--nav-h) z-20 col-span-full -mt-3 mb-2 flex items-center justify-between gap-4 border-b border-line bg-surface py-3 transition-[top] duration-300 desktop:hidden nav-hidden:top-0">
+        <button class="btn-outline gap-2 px-4" type="button" popovertarget="filters">
+          <Icon name="sliders" size={16} /> Filters &amp; sort
+        </button>
+        <p class="text-fg-secondary">{blankets.length} products</p>
+      </div>
+
+      <!-- On mobile a bottom sheet (popover); from desktop the card beside the grid -->
+      <aside
+        id="filters"
+        popover
+        class="inset-x-0 top-auto bottom-0 sheet max-h-[85dvh] w-full overflow-y-auto bg-surface-raised p-4 desktop:static desktop:col-span-3 desktop:block desktop:max-h-none desktop:overflow-visible desktop:p-6"
+        aria-labelledby="filters-title"
+      >
+        <div class="mb-4 flex items-center justify-between">
+          <h2 id="filters-title" class="font-sans text-lg font-semibold text-fg-brand uppercase">
+            Filters &amp; sort
+          </h2>
+          <button
+            class="icon-btn -mr-2.5 desktop:hidden"
+            type="button"
+            popovertarget="filters"
+            popovertargetaction="hide"
+            aria-label="Close filters"
+          >
+            <Icon name="x" size={24} />
+          </button>
+        </div>
+        {collectionFilters.map((f, i) => (
+          <details
+            class:list={[
+              "group border-t border-line",
+              i === collectionFilters.length - 1 && "border-b",
+            ]}
+          >
+            <summary class="flex min-h-14 items-center justify-between font-heading text-h6">
+              {f.title}
+              <Icon name="down" size={16} class="transition-transform group-open:rotate-180" />
+            </summary>
+            <fieldset class="pb-4">
+              <legend class="sr-only">{f.title}</legend>
+              {f.options.map((opt, j) => (
+                <label class="flex min-h-11 items-center gap-3">
+                  <input
+                    class="size-5 accent-brand"
+                    type={f.type}
+                    name={f.title}
+                    checked={j === 0}
+                  />
+                  {opt}
+                </label>
+              ))}
+            </fieldset>
+          </details>
+        ))}
+        <button
+          class="mt-6 btn-primary w-full desktop:hidden"
+          type="button"
+          popovertarget="filters"
+          popovertargetaction="hide"
+        >
+          Show {blankets.length} products
+        </button>
+      </aside>
+
+      <ul class="col-span-full site-grid gap-y-10 desktop:col-span-9 desktop:grid-cols-3 desktop:gap-y-6">
+        {blankets.map((p) => (
+          <li class="col-span-2 desktop:col-span-1">
+            <ProductCard product={p} ground="raised" />
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </section>
+</Base>

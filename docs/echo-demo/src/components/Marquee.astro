@@ -1,0 +1,13 @@
+---
+// Marquee: one static row of the site's tags (xl at 300, text-fg-subtle), cut at the page's edges. Decorative.
+// Desktop 156px tall as live (40 padding, a 76px line); below desktop 86px (24 padding, the role's own line), a divider, not a section.
+const words = ["#Limited Editions", "#EchoByJMG", "#Rescue The Yarn"];
+---
+
+<div class="overflow-hidden py-6 desktop:py-10" aria-hidden="true">
+  <div class="flex -translate-x-[211px] gap-14 whitespace-nowrap">
+    {[...words, ...words, ...words].map((w) => (
+      <span class="text-xl font-light text-fg-subtle desktop:leading-19">{w}</span>
+    ))}
+  </div>
+</div>

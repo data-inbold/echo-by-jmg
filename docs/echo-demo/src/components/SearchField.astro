@@ -1,0 +1,55 @@
+---
+// The search field (collection page, search sheet). Empty: the icon left of the placeholder. Once typed: the icon moves
+// right as the submit button. Focused: the line is 2px (pb-px keeps the height the same). The states come from the
+// field itself (:placeholder-shown, :focus-within), no script. 16px text so iOS doesn't zoom.
+import { twMerge } from "../utils/twMerge";
+
+type Props = {
+  id: string;
+  placeholder?: string;
+  autofocus?: boolean;
+  class?: string;
+};
+
+const {
+  id,
+  placeholder = "Search blankets, cushion covers, …",
+  autofocus,
+  class: className,
+} = Astro.props;
+---
+
+<form
+  class={twMerge(
+    "group flex items-center gap-2.5 border-b border-current pb-px text-fg focus-within:border-b-2 focus-within:pb-0",
+    className,
+  )}
+  action="/collections/blankets"
+  role="search"
+>
+  <img
+    class="hidden size-6 group-has-placeholder-shown:block"
+    src="/assets/png/i-search.png"
+    alt=""
+  />
+  <label class="sr-only" for={id}>
+    Search products
+  </label>
+  <input
+    id={id}
+    class="min-h-14 min-w-0 flex-1 bg-transparent text-lg placeholder:text-fg-subtle [&::-webkit-search-cancel-button]:appearance-none"
+    type="search"
+    name="q"
+    placeholder={placeholder}
+    autocomplete="off"
+    enterkeyhint="search"
+    autofocus={autofocus}
+  />
+  <button
+    class="grid size-11 place-items-center group-has-placeholder-shown:hidden"
+    type="submit"
+    aria-label="Search"
+  >
+    <img class="size-6" src="/assets/png/i-search.png" alt="" />
+  </button>
+</form>

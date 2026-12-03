@@ -1,0 +1,389 @@
+---
+// About Us. No preview in the system: desktop follows the live page (Dec 2026), mobile follows the system's mobile rules
+// with the patterns of Home (How It Works, stats band, split panels) and the plan's notes for the timeline (vertical on
+// mobile) and the tracker table (one card per batch on mobile).
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Container from "../../components/Container.astro";
+import HowItWorks from "../../components/HowItWorks.astro";
+import Icon from "../../components/Icon.astro";
+import Marquee from "../../components/Marquee.astro";
+import SliderNav from "../../components/SliderNav.astro";
+import Stats from "../../components/Stats.astro";
+import Thread from "../../components/Thread.astro";
+import { certificates, homeSteps } from "../../data/shop";
+import { aboutStats, batches, journals, photos, stories, timeline } from "../../data/about";
+
+import founder from "../../assets/about/founder.png";
+import threadBlue from "../../assets/about/thread-letter-blue.png";
+import threadWhite from "../../assets/about/thread-letter-white.png";
+import how from "../../assets/about/how.png";
+import passport from "../../assets/about/passport.png";
+import factory1 from "../../assets/about/factory-1.png";
+import factory2 from "../../assets/about/factory-2.png";
+---
+
+<Base title="About Us">
+  <!-- ===== intro: title, then the logo and the lead (beside it on desktop: title 7 columns, lead 5) ===== -->
+  <section class="pt-4 pb-8 desktop:pt-10 desktop:pb-15" aria-labelledby="about-title">
+    <Container>
+      <Breadcrumb
+        class="pb-4 desktop:pb-7"
+        items={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+      />
+      <div class="site-grid gap-y-6">
+        <h1 id="about-title" class="col-span-full text-fg-strong desktop:col-span-7">
+          New vision <span class="max-desktop:whitespace-nowrap">for a 80-year</span>{" "}
+          <span class="max-desktop:whitespace-nowrap">family legacy</span>
+        </h1>
+        <div class="col-span-full flex flex-col items-start gap-4 tablet:flex-row desktop:col-span-5 desktop:flex-col desktop:items-center">
+          <img
+            class="size-12 shrink-0 object-contain desktop:size-17"
+            src="/assets/png/stat-logo.png"
+            alt=""
+          />
+          <p class="">
+            With over <span class="max-desktop:whitespace-nowrap">80-year</span> of experience
+            knitting for luxury fashion houses, we created EchoByJMG with one simple goal: to rescue
+            the pristine surplus yarn left behind by fashion labels and reimagine it into cozy
+            pieces for your home.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- ===== photo strip: a row that swipes, edge to edge, the pager under it (the count between the arrows, centred); desktop: 4 photos on the grid (302 × 400), the rest off the right edge ===== -->
+  <section class="pb-10" aria-label="Photos from the factory and the family">
+    <Container data-slider>
+      <ul class="bleed snap-row" data-slider-track>
+        {photos.map((p) => (
+          <li class="aspect-[302/400] w-[70%] shrink-0 bg-surface-media tablet:w-[38%] desktop:w-[calc((100%-3*var(--grid-gutter))/4)]">
+            <Image
+              class="size-full object-cover"
+              src={p.src}
+              alt={p.alt}
+              widths={[300, 600]}
+              sizes="(min-width: 80rem) 300px, 70vw"
+            />
+          </li>
+        ))}
+      </ul>
+      <SliderNav label="photos" total={photos.length} />
+    </Container>
+  </section>
+
+  <!-- ===== letter from our founders: photo then letter on mobile; desktop: photo 600 + letter 680.
+       Desktop: a blue thread drawing behind the panel, its white twin over the photo ===== -->
+  <section class="overflow-x-clip section" aria-labelledby="letter-title">
+    <Container class="relative isolate">
+      <Image
+        class="absolute -top-36 -left-21 -z-1 hidden w-150 desktop:block"
+        src={threadBlue}
+        alt=""
+        widths={[600, 1200]}
+        sizes="600px"
+      />
+      <h2 id="letter-title" class="section-title desktop:mb-10 desktop:text-right">
+        Letter From Our Founders
+      </h2>
+      <div class="grid desktop:grid-cols-[600fr_680fr]">
+        <div class="relative bg-surface-raised p-2 desktop:p-5">
+          <Image
+            class="aspect-[560/674] size-full object-cover object-[50%_30%] tablet:aspect-4/3 desktop:aspect-[560/674]"
+            src={founder}
+            alt="Ming, founder of EchoByJMG"
+            widths={[400, 840]}
+            sizes="(min-width: 80rem) 560px, 100vw"
+          />
+          <Image
+            class="absolute right-0 bottom-0 hidden w-100 desktop:block"
+            src={threadWhite}
+            alt=""
+            widths={[400, 746]}
+            sizes="400px"
+          />
+        </div>
+        <figure class="relative flex flex-col gap-6 bg-brand-subtle p-7 desktop:px-15 desktop:py-10">
+          <blockquote class="flex flex-col gap-7 font-heading text-h5 leading-normal font-light text-fg-strong italic">
+            <p>
+              “Knitting has been part of my family for generations. What began with my grandfather’s
+              knitting factory in 1946 has grown into decades of craftsmanship and a deep
+              appreciation for beautiful yarns.
+            </p>
+            <p>
+              Over the years, I’ve seen extraordinary materials left behind after production;
+              beautiful, high-quality yarns that still have so much potential. I couldn’t help
+              thinking: surely, they deserve more than to be forgotten?
+            </p>
+            <p>
+              That thought became EchoByJMG. A brand born from my passion for giving beautiful yarns
+              a new purpose, transforming what was once overlooked into something meaningful,
+              playful and made to be loved.”
+            </p>
+          </blockquote>
+          <figcaption class="border-t border-line-strong pt-6 text-fg-muted">
+            Ming, Founder of EchoByJMG
+          </figcaption>
+          <span class="absolute right-15 bottom-10 knit hidden text-fg-strong desktop:block"></span>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- ===== timeline: a vertical line on mobile, a horizontal one on desktop.
+       The line and dots are the live olive (neutral-600): the system has it as text-fg-muted only, so they paint with currentColor ===== -->
+  <section class="section" aria-label="Our history">
+    <Container>
+      <ol class="flex flex-col gap-8 border-l-2 border-current pl-6 text-fg-muted desktop:grid desktop:grid-cols-3 desktop:gap-0 desktop:border-l-0 desktop:pl-0">
+        {timeline.map((t) => (
+          <li class="relative flex flex-col gap-2 desktop:gap-6">
+            <i class="absolute top-2.5 -left-[31px] size-3 rounded-full bg-current desktop:hidden"></i>
+            <p class="font-heading text-h3 font-normal text-pretty text-fg-strong desktop:text-center desktop:font-light">
+              ({t.year})
+            </p>
+            <div class="hidden items-center desktop:flex" aria-hidden="true">
+              <i class="flex-1 border-t-2 border-current"></i>
+              <i class="size-3 rounded-full bg-current"></i>
+              <i class="flex-1 border-t-2 border-current"></i>
+            </div>
+            <p class="text-lg text-fg desktop:pr-3 desktop:pl-20">{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <Marquee />
+
+  <HowItWorks steps={homeSteps} image={how} alt="Cones of yarn in many colours" />
+
+  <!-- ===== our rescue journey, in numbers: one stat per row and one card per batch on mobile; a row of 4 and table rows on desktop ===== -->
+  <section id="numbers" class="bg-surface-muted py-10" aria-labelledby="numbers-title">
+    <Container>
+      <div class="mb-10 flex flex-col items-start gap-4 tablet:flex-row tablet:items-center tablet:justify-between">
+        <h2 id="numbers-title" class="text-fg-strong">
+          Our Rescue Journey, In Numbers
+        </h2>
+        <a class="btn-outline" href="/pages/about-us#numbers">
+          Open tracker <Icon name="ne" size={16} />
+        </a>
+      </div>
+      <Stats stats={aboutStats} />
+      <hr class="my-6 border-line-strong" />
+      <h3 class="mb-3 font-sans text-lg font-semibold text-fg-brand uppercase">Latest batches</h3>
+      <ul class="desktop:text-lg">
+        {batches.map((b) => (
+          <li class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-b border-line-strong py-3 last:border-b-0 desktop:grid-cols-[9.5rem_1fr_7rem_7rem] desktop:py-2">
+            <span class="font-medium desktop:font-normal">{b.id}</span>
+            <!-- one fibre per line below desktop; one line in the desktop table row -->
+            <span class="col-start-1 row-start-2 flex flex-col desktop:col-start-auto desktop:row-start-auto desktop:flex-row desktop:gap-1">
+              {b.fibre.map((part) => (
+                <span>{part}</span>
+              ))}
+            </span>
+            <span class="col-start-2 row-start-2 text-right desktop:col-start-auto desktop:row-start-auto">
+              {b.weight}
+            </span>
+            <span class="col-start-2 row-start-1 text-right text-fg-secondary desktop:col-start-auto desktop:row-start-auto">
+              {b.date}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </section>
+
+  <!-- ===== yarn passport: copy then image on mobile; desktop: copy 5 columns, image 7 ===== -->
+  <section id="passport" class="thread-host overflow-clip section" aria-labelledby="passport-title">
+    <Thread name="story" class="max-desktop:hidden" />
+    <Container class="relative z-2 site-grid gap-y-8">
+      <div class="col-span-full flex flex-col items-start gap-5 tablet:col-span-4 desktop:col-span-5 desktop:gap-10">
+        <h2 id="passport-title" class="text-fg-strong">
+          How We Track Each Piece With Our Yarn Passport
+        </h2>
+        <p class="">
+          Our Yarn Passport reveals the journey behind your piece — its origins, materials, amount
+          of yarn rescued, and total number of pieces in the batch.
+        </p>
+        <a class="btn-outline" href="/pages/about-us#passport">
+          Discover more <Icon name="ne" size={16} />
+        </a>
+        <span class="knit hidden text-fg-strong desktop:block"></span>
+      </div>
+      <div class="col-span-full tablet:col-span-4 desktop:col-span-7">
+        <Image
+          class="h-auto w-full"
+          src={passport}
+          alt="The Yarn Passport, open beside its blue cover"
+          widths={[600, 1000, 1400]}
+          sizes="(min-width: 80rem) 740px, (min-width: 48rem) 50vw, 100vw"
+        />
+      </div>
+    </Container>
+  </section>
+
+  <!-- ===== factory & certificates: title and text first on mobile, photos under them; desktop: photos 628, 48 apart from the text ===== -->
+  <section id="factory" class="section" aria-labelledby="factory-title">
+    <Container class="grid gap-y-8 desktop:grid-cols-[628fr_604fr] desktop:items-start desktop:gap-x-12">
+      <div class="grid grid-cols-2 gap-(--grid-gutter)">
+        <Image
+          class="aspect-[302/480] size-full object-cover"
+          src={factory1}
+          alt="The knitting hall"
+          widths={[300, 440]}
+          sizes="(min-width: 80rem) 300px, 50vw"
+        />
+        <Image
+          class="aspect-[302/480] size-full object-cover"
+          src={factory2}
+          alt="Finished blankets"
+          widths={[300, 604]}
+          sizes="(min-width: 80rem) 300px, 50vw"
+        />
+      </div>
+      <div class="order-first flex flex-col items-start gap-6 desktop:order-none desktop:gap-10">
+        <h2 id="factory-title" class="text-fg-strong">
+          Our Factory &amp; Certificates
+        </h2>
+        <hr class="w-full border-line-strong" />
+        <p class="">
+          All of our products are crafted in our family-owned Dongguan factory, operating since
+          1946. We are proudly BSCI-audited and utilize RCS and OCS certified materials wherever
+          applicable.
+        </p>
+        <ul class="flex flex-wrap gap-3 desktop:gap-4">
+          {certificates.map((c) => (
+            <li>
+              <img
+                class="size-14 object-contain desktop:size-22"
+                src={c.image}
+                alt={c.name}
+                loading="lazy"
+              />
+            </li>
+          ))}
+        </ul>
+        <a class="btn-outline" href="/pages/about-us#factory">
+          Discover more <Icon name="ne" size={16} />
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <!-- ===== stories from our factory floor: video cards (9:16), a row that swipes on mobile, 4 in a row on desktop ===== -->
+  <section class="section" aria-labelledby="stories-title">
+    <Container data-slider>
+      <!-- Mobile: title, its intro, then the button; from tablet the button sits beside the title -->
+      <div class="grid items-center justify-items-start gap-x-6 gap-y-5 tablet:grid-cols-[1fr_auto] tablet:gap-y-6">
+        <h2 id="stories-title" class="text-fg-strong">
+          Stories From Our Factory Floor
+        </h2>
+        <p class="max-w-137 tablet:col-span-2">
+          See our behind-the-scene as it is, with raw, unfiltered footages and honest stories shared
+          by the very people who make your pieces.
+        </p>
+        <a
+          class="btn-outline shrink-0 tablet:col-start-2 tablet:row-start-1"
+          href="/pages/about-us"
+        >
+          Discover more <Icon name="ne" size={16} />
+        </a>
+      </div>
+      <div class="mt-6 hidden min-h-12 items-center gap-6 desktop:flex">
+        <hr class="flex-1 border-line-strong" />
+        <!-- data-slider-nav: the arrows hide while all four cards fit (nothing to page); the row keeps its 48px -->
+        <div class="flex gap-4 desktop:gap-6" data-slider-nav>
+          <button
+            class="round-arrow"
+            type="button"
+            aria-label="Previous stories"
+            disabled
+            data-slider-prev
+          >
+            <Icon name="left" size={18} />
+          </button>
+          <button class="round-arrow" type="button" aria-label="Next stories" data-slider-next>
+            <Icon name="right" size={18} />
+          </button>
+        </div>
+      </div>
+      <!-- Story cards, the one rounded card on the site, framed in text-fg-muted (the live olive, which the system has as a
+           text colour only). Mobile (Dec 2026 design): radius 12, 1px frame, the title with a time chip. Desktop as live:
+           radius 24, 2px frame, title, text, place and time -->
+      <ul
+        class="mt-6 snap-row max-desktop:bleed desktop:grid desktop:grid-cols-4"
+        data-slider-track
+      >
+        {stories.map((s) => (
+          <li class="w-[62%] shrink-0 overflow-hidden rounded-xl border border-current text-fg-muted tablet:w-[32%] desktop:w-auto desktop:rounded-3xl desktop:border-2">
+            <a
+              class="relative block aspect-9/16 overflow-hidden bg-surface-dark text-fg-white"
+              href={s.video}
+            >
+              <Image
+                class="absolute inset-0 size-full object-cover"
+                src={s.poster}
+                alt=""
+                widths={[300, 600]}
+                sizes="(min-width: 80rem) 300px, 62vw"
+              />
+              <span class="absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-surface-dark from-30% to-transparent p-3 pt-16 desktop:from-40% desktop:px-6 desktop:pb-6">
+                <span class="flex items-end justify-between gap-3">
+                  <span class="font-heading text-h4 leading-tight text-pretty">{s.title}</span>
+                  <span class="mb-1 shrink-0 rounded-sm border border-line-white/30 bg-surface-dark px-1.5 py-0.5 text-xs tabular-nums desktop:hidden">
+                    {s.time}
+                  </span>
+                </span>
+                <span class="hidden desktop:block">{s.text}</span>
+                <span class="hidden items-center justify-between text-xs desktop:flex">
+                  <span>{s.place}</span>
+                  <span class="flex items-center gap-1">
+                    <Icon name="play" size={12} />
+                    {s.time}
+                  </span>
+                </span>
+              </span>
+              <span class="sr-only">, play video</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <SliderNav label="stories" total={stories.length} class="desktop:hidden" />
+    </Container>
+  </section>
+
+  <!-- ===== journals: a row that swipes on mobile, 4 in a row on desktop (each card 12px inside its column, as live) ===== -->
+  <section class="pb-10" aria-labelledby="journals-title">
+    <Container data-slider>
+      <hr class="mb-6 border-line-strong" />
+      <h2 id="journals-title" class="section-title desktop:mb-6">
+        Journals
+      </h2>
+      <ul class="snap-row max-desktop:bleed desktop:grid desktop:grid-cols-4" data-slider-track>
+        {journals.map((j) => (
+          <li class="w-[70%] shrink-0 tablet:w-[40%] desktop:w-auto">
+            <article class="relative flex h-full flex-col items-start gap-2 desktop:p-3 desktop:pb-10">
+              <Image
+                class="mb-4 aspect-[296/240] w-full object-cover"
+                src={j.image}
+                alt=""
+                widths={[296]}
+                sizes="296px"
+              />
+              <p class="text-label text-fg-subtle uppercase">{j.tag}</p>
+              <h3 class="font-sans text-lg">{j.title}</h3>
+              <p class="text-fg-secondary">{j.text}</p>
+              <a class="mt-auto text-link pt-4 text-fg" href="/pages/about-us">
+                <span>Read more</span>
+                <span class="sr-only">: {j.title}</span>
+              </a>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <SliderNav label="journals" total={journals.length} class="desktop:hidden" />
+    </Container>
+  </section>
+</Base>

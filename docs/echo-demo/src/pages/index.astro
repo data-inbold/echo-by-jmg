@@ -1,0 +1,337 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Container from "../components/Container.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Icon from "../components/Icon.astro";
+import Marquee from "../components/Marquee.astro";
+import ProductCard from "../components/ProductCard.astro";
+import SliderNav from "../components/SliderNav.astro";
+import Stars from "../components/Stars.astro";
+import Stats from "../components/Stats.astro";
+import Thread from "../components/Thread.astro";
+import { heroSlides } from "../data/home";
+import { categories, homeReviews, homeStats, homeSteps, latest, PRODUCT_URL } from "../data/shop";
+---
+
+<Base title="Limited Edition Luxury Knitted Homeware & Accessories">
+  <!-- ===== hero: mobile, the copy under the photo (mobile rule 6); desktop, the copy on the knit and the slide beside it ===== -->
+  <section class="grid grid-cols-[minmax(0,1fr)] desktop:min-h-[41vw] desktop:grid-cols-[1067fr_853fr]">
+    <div class="thread-host grid overflow-clip desktop:items-center">
+      <div class="relative aspect-[375/260] tablet:aspect-[16/7] desktop:absolute desktop:inset-0 desktop:aspect-auto">
+        <img
+          class="absolute inset-0 size-full object-cover"
+          src="/assets/img/hero-bg.jpg"
+          alt="Cream cable knit"
+          fetchpriority="high"
+        />
+      </div>
+      <Thread name="hero-left" class="text-fg-strong" />
+      <Thread name="hero-right" class="text-fg-strong" />
+      <div class="relative z-2 flex flex-col gap-5 bg-surface px-(--grid-margin) pt-8 pb-10 desktop:bg-transparent desktop:py-0">
+        <h1 class="max-w-120 text-fg-strong">Where luxury yarn finds a second life.</h1>
+        <p class="max-w-103">
+          Discover limited-edition pieces knit from surplus luxury yarn, brought to life by three
+          generations of family craftsmanship.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn-primary grow px-3 tablet:grow-0 tablet:px-6" href="/collections/blankets">
+            See our products
+          </a>
+          <a class="btn-paper grow px-3 tablet:grow-0 tablet:px-6" href="#how-title">
+            How it works
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- The slider: only the photos swipe. The names sit stacked in one cell and the current one shows, so on desktop
+         the pager stays in the name's row (as live). Below desktop: name and link centred, then the pager (count, arrows). -->
+    <div
+      class="flex flex-col gap-6 bg-surface-raised px-(--grid-margin) pt-6 pb-8 desktop:p-6"
+      data-slider
+    >
+      <ul class="snap-row desktop:flex-1" aria-label="Featured designs" data-slider-track>
+        {heroSlides.map((slide, i) => (
+          <li class="relative aspect-4/3 w-full shrink-0 overflow-hidden bg-surface-media tablet:aspect-video desktop:aspect-auto">
+            <Image
+              class="absolute inset-0 size-full object-cover"
+              src={slide.image}
+              alt={slide.name}
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 80rem) 44vw, 100vw"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-col items-center gap-y-2 text-center desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-x-4 desktop:text-left">
+        <div class="grid min-w-0" data-slider-dots>
+          {heroSlides.map((slide, i) => (
+            <div
+              class="invisible col-start-1 row-start-1 flex flex-col items-center aria-current:visible desktop:items-start desktop:gap-2"
+              aria-current={i === 0 ? "true" : "false"}
+            >
+              <p class="text-lg">{slide.name}</p>
+              <a class="text-link text-fg-brand" href={slide.href}>
+                <span>View products</span>
+              </a>
+            </div>
+          ))}
+        </div>
+        <SliderNav label="slide" total={heroSlides.length} class="mt-2 w-full desktop:hidden" />
+        <!-- desktop: the live pager, arrows round a dash for the current slide and the count -->
+        <div class="hidden shrink-0 items-center gap-2.5 text-fg-strong desktop:flex">
+          <button
+            class="icon-btn size-6 text-fg-strong disabled:text-fg-disabled"
+            type="button"
+            aria-label="Previous slide"
+            data-slider-prev
+            disabled
+          >
+            <Icon name="left" size={18} />
+          </button>
+          <span class="flex items-center gap-1" aria-hidden="true" data-slider-dots>
+            {heroSlides.map((_, i) => (
+              <i
+                class="block h-1 w-1 rounded-full bg-surface-muted aria-current:w-8 aria-current:bg-brand"
+                aria-current={i === 0 ? "true" : "false"}
+              />
+            ))}
+          </span>
+          <span class="flex" aria-hidden="true">
+            <span data-slider-current>1</span>
+            <span class="text-fg-disabled">/</span>
+            <span class="text-fg-disabled" data-slider-total>
+              {heroSlides.length}
+            </span>
+          </span>
+          <button
+            class="icon-btn size-6 text-fg-strong disabled:text-fg-disabled"
+            type="button"
+            aria-label="Next slide"
+            data-slider-next
+          >
+            <Icon name="right" size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== shop by products: in a card the name sits close to its photo (12; the serif adds its own space above) and price (4), 40 between rows; desktop as live ===== -->
+  <section class="thread-host overflow-x-clip section desktop:pt-20" aria-labelledby="cat-title">
+    <Thread name="categories" />
+    <Container class="relative z-2">
+      <h2 id="cat-title" class="section-title">
+        Shop By Products
+      </h2>
+      <div class="site-grid gap-y-10">
+        {categories.map((c) => (
+          <article class="relative col-span-2 desktop:col-span-3">
+            <div class="mb-3 aspect-[302/420] overflow-hidden bg-surface-media desktop:mb-6">
+              <img class="size-full object-cover" src={c.image} alt="" loading="lazy" />
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-h4 text-fg desktop:text-h3">
+                <a class="after:absolute after:inset-0" href={c.href}>
+                  {c.name}
+                </a>
+              </h3>
+              <Icon
+                name="ne"
+                size={18}
+                class="mt-1 hidden text-fg-strong tablet:mt-1.5 tablet:block desktop:mt-2"
+              />
+            </div>
+            <p class="mt-1 text-lg desktop:mt-2">from DKK {c.price}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <Marquee />
+
+  <HowItWorks
+    steps={homeSteps}
+    image="/assets/img/how.jpg"
+    alt="A JM Group yarn label on a knitted fair-isle piece"
+  />
+
+  <Marquee />
+
+  <!-- ===== stats band: one stat per row on mobile (icon left), 4 in a row from tablet ===== -->
+  <section class="my-10 bg-surface-muted py-10" aria-label="EchoByJMG in numbers">
+    <Container>
+      <Stats stats={homeStats} />
+      <div class="mt-10 flex justify-center">
+        <a
+          class="btn-outline w-full tablet:w-auto desktop:min-w-[408px]"
+          href="/pages/about-us#numbers"
+        >
+          View rescued yarn tracker <Icon name="ne" size={16} />
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <!-- ===== latest designs: 2 in view on mobile, 4 from tablet, the row inside the margins (no peek).
+       Mobile: title left, See all right, the pager under the row (the count between the arrows, centred); from tablet the arrows sit in the title row ===== -->
+  <section class="thread-host overflow-x-clip section" aria-labelledby="latest-title">
+    <Thread name="latest" />
+    <Container class="relative z-2" data-slider>
+      <div class="mb-5 flex items-center justify-between gap-4">
+        <div class="flex flex-1 items-center justify-between gap-5 tablet:flex-none tablet:justify-start">
+          <h2 id="latest-title" class="text-fg-strong">
+            Latest Designs
+          </h2>
+          <a class="text-link text-fg" href="/collections/blankets">
+            <span>See all</span>
+            <Icon name="ne" size={14} />
+          </a>
+        </div>
+        <div class="hidden gap-4 tablet:flex desktop:gap-6">
+          <button
+            class="round-arrow"
+            type="button"
+            aria-label="Previous designs"
+            disabled
+            data-slider-prev
+          >
+            <Icon name="left" size={18} />
+          </button>
+          <button class="round-arrow" type="button" aria-label="Next designs" data-slider-next>
+            <Icon name="right" size={18} />
+          </button>
+        </div>
+      </div>
+      <div class="snap-row" data-slider-track>
+        {latest.map((p) => (
+          <ProductCard
+            product={p}
+            class="w-[calc((100%-var(--grid-gutter))/2)] shrink-0 tablet:w-[calc((100%-3*var(--grid-gutter))/4)]"
+          />
+        ))}
+      </div>
+      <SliderNav label="designs" total={Math.ceil(latest.length / 2)} class="tablet:hidden" />
+    </Container>
+  </section>
+
+  <!-- ===== our story: the photo inside the margins, the quote panel under it (beside it on desktop) ===== -->
+  <section class="thread-host overflow-x-clip section" aria-labelledby="story-title">
+    <Thread name="story" />
+    <Container class="relative z-2">
+      <h2 id="story-title" class="section-title desktop:mb-7">
+        Our Story
+      </h2>
+      <div class="grid desktop:min-h-[560px] desktop:grid-cols-[680fr_600fr]">
+        <div class="relative aspect-4/3 overflow-hidden bg-surface-media tablet:aspect-video desktop:aspect-auto">
+          <img
+            class="absolute inset-0 size-full object-cover"
+            src="/assets/img/story.jpg"
+            alt="Yarn colour cards on a table"
+            loading="lazy"
+          />
+        </div>
+        <figure class="relative flex flex-col items-start justify-center gap-6 bg-brand-subtle p-7 desktop:p-10">
+          <blockquote class="font-heading text-h3 font-normal text-pretty text-fg-strong italic desktop:max-w-[520px] desktop:font-light">
+            “To me, EchoByJMG is more than a collection of knitted products. It’s a continuation of
+            our family’s story, with a fresh purpose for the future.”
+          </blockquote>
+          <figcaption class="w-full border-t border-line-strong pt-6 text-fg-muted">
+            Ming, founder of EchoByJMG
+          </figcaption>
+          <a class="btn-outline" href="/pages/about-us">
+            Read our story <Icon name="ne" size={16} />
+          </a>
+          <span class="absolute right-10 bottom-8 knit hidden text-fg-strong desktop:block"></span>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- ===== reviews: one under the other on mobile (photo then card), side by side from tablet;
+       desktop: two pairs of photo + card (302 each, 12 between), 48 between the pairs ===== -->
+  <section class="section" aria-labelledby="reviews-title">
+    <Container>
+      <h2 id="reviews-title" class="section-title desktop:mb-7">
+        What Our Customers Say
+      </h2>
+      <ul class="site-grid gap-y-10 desktop:flex desktop:gap-12">
+        {homeReviews.map((r) => (
+          <li class="col-span-full grid grid-rows-[auto_1fr] tablet:col-span-4 desktop:flex-1 desktop:grid-cols-2 desktop:grid-rows-none desktop:gap-x-3">
+            <div class="mb-3 aspect-4/3 overflow-hidden bg-surface-media desktop:mb-0 desktop:aspect-auto desktop:h-105">
+              <img class="size-full object-cover" src={r.photo} alt="" loading="lazy" />
+            </div>
+            <figure class="flex flex-col gap-4 bg-surface-raised p-5 desktop:h-105">
+              <figcaption class="flex items-center gap-3">
+                <span
+                  class="grid size-12 shrink-0 place-items-center rounded-full bg-surface-media font-heading text-h5 font-light text-fg-secondary"
+                  aria-hidden="true"
+                >
+                  {r.name[0]}
+                </span>
+                <span>
+                  <span class="block font-heading text-h5 font-light">{r.name}</span>
+                  <span class="block text-xs text-fg-secondary">Denmark</span>
+                </span>
+              </figcaption>
+              <hr class="border-line" />
+              <Stars />
+              <blockquote class="text-lg">{r.text}</blockquote>
+              <a class="mt-auto flex items-center gap-3 bg-surface-media p-2" href={PRODUCT_URL}>
+                <span class="h-12 w-15 shrink-0 overflow-hidden bg-surface-raised">
+                  <img
+                    class="size-full object-contain mix-blend-multiply"
+                    src={r.product.image}
+                    alt=""
+                    loading="lazy"
+                  />
+                </span>
+                <span>
+                  <span class="block text-xs text-fg-secondary">{r.product.name}</span>
+                  <span class="block font-semibold">DKK {r.product.price}</span>
+                </span>
+              </a>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <span class="mt-7 knit text-fg-strong max-desktop:hidden"></span>
+    </Container>
+  </section>
+
+  <!-- ===== gifts: plum panel, the photo under the copy (mobile), beside it (desktop).
+       Desktop: a blue thread runs behind the photo and out of the panel, its white twin runs over the photo ===== -->
+  <section class="overflow-x-clip section" aria-labelledby="gift-title">
+    <Container>
+      <div class="grid bg-brand desktop:min-h-105 desktop:grid-cols-[470fr_810fr]">
+        <div class="flex flex-col items-start justify-center gap-4 p-7 desktop:p-10">
+          <h2 id="gift-title" class="text-on-brand">
+            Gifts with a story
+          </h2>
+          <p class="text-fg-white">
+            No price on the packing slip, wrapped in tissue, with a small surprise inside. Or let
+            them choose with a gift card.
+          </p>
+          <a class="btn-on-brand" href="/collections/blankets">
+            Gift guide <Icon name="ne" size={16} />
+          </a>
+        </div>
+        <div class="thread-host aspect-[343/282] tablet:aspect-video desktop:aspect-auto">
+          <Thread name="gift-blue" />
+          <div class="absolute inset-0 overflow-hidden">
+            <img
+              class="absolute inset-0 size-full object-cover"
+              src="/assets/img/giftsec.jpg"
+              alt="A gift wrapped in tissue with a card"
+              loading="lazy"
+            />
+            <Thread name="gift-white" />
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Base>

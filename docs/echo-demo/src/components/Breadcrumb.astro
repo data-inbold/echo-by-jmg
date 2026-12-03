@@ -1,0 +1,30 @@
+---
+// Breadcrumb (lg): one line, the last crumb cut with an ellipsis (mobile rule 20)
+import { twMerge } from "../utils/twMerge";
+
+type Props = {
+  items: { label: string; href?: string }[];
+  class?: string;
+};
+
+const { items, class: className } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class={twMerge("min-w-0", className)}>
+  <ol class="flex min-w-0 items-center gap-2 text-lg whitespace-nowrap text-fg-subtle">
+    {items.map((item, i) => (
+      <li class:list={["flex items-center gap-2", i === items.length - 1 ? "min-w-0" : "shrink-0"]}>
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {item.href ? (
+          <a class="hover:text-fg" href={item.href}>
+            {item.label}
+          </a>
+        ) : (
+          <span class="truncate text-fg" aria-current="page">
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

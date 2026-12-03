@@ -1,0 +1,22 @@
+---
+// A row of stats (Home and About bands): icon, figure in h2 italic, caption.
+// Mobile: one stat per row, the icon (80) left, 32 to the text. From tablet: 4 in a row, centred under the icon (68).
+// Figures wrap pretty, as every heading role, so "Since 1946" never leaves a lone word (mobile rule 8).
+type Props = {
+  stats: { icon: string; figure: string; caption: string }[];
+};
+
+const { stats } = Astro.props;
+---
+
+<ul class="site-grid gap-y-8">
+  {stats.map((s) => (
+    <li class="col-span-full grid grid-cols-[auto_1fr] items-center gap-x-8 tablet:col-span-2 tablet:grid-cols-1 tablet:justify-items-center tablet:text-center desktop:col-span-3">
+      <img class="size-20 object-contain tablet:size-17" src={s.icon} alt="" loading="lazy" />
+      <div>
+        <p class="font-heading text-h2 text-pretty text-fg-strong italic">{s.figure}</p>
+        <p>{s.caption}</p>
+      </div>
+    </li>
+  ))}
+</ul>

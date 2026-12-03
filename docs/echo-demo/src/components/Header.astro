@@ -1,0 +1,315 @@
+---
+// Announcement bar and header. Mobile: 64px tall; menu, logo on the left, then search, account, cart (44px touch areas).
+// Below desktop the header sticks to the top, hides while you scroll down and comes back as soon as you scroll up.
+// Desktop: nav · logo centred · tools and language, not sticky (as live). The menu and search open as native popovers.
+import Container from "./Container.astro";
+import Icon from "./Icon.astro";
+import SearchSheet from "./SearchSheet.astro";
+import { menuAbout, menuShop, nav } from "../data/shop";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+// The demo points several menu items at one page: only the first that matches is marked current
+const current = nav.find((item) => path !== "" && item.href === path)?.label;
+---
+
+<!-- ===== announcement bar ===== -->
+<p class="bg-surface-dark px-(--grid-margin) py-2 text-center font-heading text-xs leading-normal text-fg-white">
+  Free delivery in Denmark · Free 14-day returns to a{" "}
+  <span class="whitespace-nowrap">Danish address</span>
+</p>
+
+<!-- ===== header ===== -->
+<header class="z-30 border-b border-line bg-surface transition-transform duration-300 max-desktop:sticky max-desktop:top-0 max-desktop:nav-hidden:-translate-y-full">
+  <Container class="grid h-16 grid-cols-[auto_1fr_auto] items-center gap-x-1 desktop:h-[79px] desktop:grid-cols-[1fr_auto_1fr] desktop:gap-x-4">
+    <button
+      class="icon-btn -ml-2.5 desktop:hidden"
+      type="button"
+      popovertarget="menu"
+      aria-label="Open menu"
+    >
+      <Icon name="menu" size={24} />
+    </button>
+
+    <nav class="hidden desktop:block" aria-label="Main">
+      <ul class="flex gap-7">
+        {nav.map((item) => (
+          <li>
+            <a
+              class:list={[
+                "flex items-center gap-1.5 font-heading text-h6 text-fg-muted hover:text-fg",
+                item.label === current && "underline underline-offset-4",
+              ]}
+              href={item.href}
+              aria-current={item.label === current ? "page" : undefined}
+            >
+              {item.label}
+              {item.menu && <Icon name="down" size={14} />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a
+      class="flex min-h-11 w-max items-center desktop:justify-self-center"
+      href="/"
+      aria-label="EchoByJMG, home"
+    >
+      <img class="h-6 w-auto desktop:h-8" src="/assets/logo.svg" alt="" width="142" height="32" />
+    </a>
+
+    <div class="-mr-2.5 flex items-center justify-end desktop:mr-0 desktop:gap-5">
+      <button
+        class="icon-btn desktop:flex desktop:w-auto desktop:gap-1.5"
+        type="button"
+        popovertarget="search"
+        aria-label="Search"
+      >
+        <img class="size-6" src="/assets/png/i-search.png" alt="" />
+        <span class="hidden font-heading text-h6 text-fg-muted desktop:inline" aria-hidden="true">
+          Search
+        </span>
+      </button>
+      <a
+        class="icon-btn desktop:flex desktop:w-auto desktop:gap-1.5"
+        href="/pages/about-us"
+        aria-label="Account"
+      >
+        <img class="size-6" src="/assets/png/i-account.png" alt="" />
+        <span class="hidden font-heading text-h6 text-fg-muted desktop:inline" aria-hidden="true">
+          Account
+        </span>
+      </a>
+      <a
+        class="icon-btn desktop:flex desktop:w-auto desktop:gap-1.5"
+        href="/pages/about-us"
+        aria-label="Cart, 0 items"
+      >
+        <span class="relative">
+          <img class="size-6" src="/assets/png/i-cart.png" alt="" />
+          <span
+            class="absolute -right-1.5 -bottom-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-xs leading-none text-on-brand desktop:hidden"
+            aria-hidden="true"
+          >
+            0
+          </span>
+        </span>
+        <span class="hidden font-heading text-h6 text-fg-muted desktop:inline" aria-hidden="true">
+          Cart (0)
+        </span>
+      </a>
+      <p class="hidden items-center gap-1.5 border-l border-line pl-6 font-heading text-h6 desktop:flex">
+        <a class="text-fg-muted" href="/" aria-current="true" lang="en">
+          EN
+        </a>
+        <span class="text-fg-disabled" aria-hidden="true">
+          /
+        </span>
+        <a class="text-fg-disabled hover:text-fg-muted" href="/" lang="da">
+          DA
+        </a>
+      </p>
+    </div>
+  </Container>
+</header>
+
+<!-- ===== menu (mobile): a full page. Its top row is the header's, with × for ☰. Shop and About us open in place
+     (both may be open) on a tinted panel; dashed lines between the top items; EN / DA at the bottom ===== -->
+<div
+  id="menu"
+  popover
+  class="inset-0 sheet h-dvh w-full overflow-y-auto overscroll-contain"
+  aria-label="Menu"
+>
+  <!-- flex on this inner box, not on the popover: there it would override the closed popover's display: none -->
+  <div class="flex min-h-full flex-col">
+    <div class="sticky top-0 z-10 border-b border-line bg-surface">
+      <Container class="grid h-16 grid-cols-[auto_1fr_auto] items-center gap-x-1">
+        <button
+          class="icon-btn -ml-2.5"
+          type="button"
+          popovertarget="menu"
+          popovertargetaction="hide"
+          aria-label="Close menu"
+        >
+          <Icon name="x" size={24} />
+        </button>
+        <a class="flex min-h-11 w-max items-center" href="/" aria-label="EchoByJMG, home">
+          <img class="h-6 w-auto" src="/assets/logo.svg" alt="" width="142" height="32" />
+        </a>
+        <div class="-mr-2.5 flex items-center">
+          <button class="icon-btn" type="button" popovertarget="search" aria-label="Search">
+            <img class="size-6" src="/assets/png/i-search.png" alt="" />
+          </button>
+          <a class="icon-btn" href="/pages/about-us" aria-label="Account">
+            <img class="size-6" src="/assets/png/i-account.png" alt="" />
+          </a>
+          <a class="icon-btn" href="/pages/about-us" aria-label="Cart, 0 items">
+            <span class="relative">
+              <img class="size-6" src="/assets/png/i-cart.png" alt="" />
+              <span
+                class="absolute -right-1.5 -bottom-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-xs leading-none text-on-brand"
+                aria-hidden="true"
+              >
+                0
+              </span>
+            </span>
+          </a>
+        </div>
+      </Container>
+    </div>
+
+    <nav class="flex-1 px-(--grid-margin) pt-2" aria-label="Main">
+      <ul>
+        <!-- Shop -->
+        <li class="border-b border-dashed border-line has-open:border-transparent">
+          <details class="group">
+            <summary class="flex min-h-12 items-center justify-between font-heading text-h4 text-fg-muted">
+              Shop
+              <Icon name="down" size={16} class="transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="-mx-(--grid-margin) flex flex-col gap-5 bg-surface-muted px-(--grid-margin) py-4">
+              <div>
+                <h3 class="font-sans text-label text-fg-strong uppercase">Editions</h3>
+                <ul class="mt-1 pl-4">
+                  {menuShop.editions.map((label) => (
+                    <li>
+                      <a
+                        class="flex min-h-10 items-center font-heading text-lg text-fg"
+                        href="/collections/blankets"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-sans text-label text-fg-strong uppercase">Shop by category</h3>
+                <ul class="mt-1 pl-4">
+                  {menuShop.categories.map((label) => (
+                    <li>
+                      <a
+                        class="flex min-h-10 items-center font-heading text-lg text-fg"
+                        href="/collections/blankets"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a
+                class="relative block aspect-2/1 overflow-hidden bg-surface-media text-fg-white"
+                href="/collections/blankets"
+              >
+                <img
+                  class="absolute inset-0 size-full object-cover"
+                  src={menuShop.latest.image}
+                  alt=""
+                  loading="lazy"
+                />
+                <span class="absolute inset-0 bg-linear-to-t from-surface-dark/80 to-transparent to-70%"></span>
+                <span class="absolute top-3 left-3 text-label uppercase">Latest design</span>
+                <span class="absolute inset-x-3 bottom-1 flex items-end justify-between gap-4">
+                  <span class="max-w-[14ch] pb-2">{menuShop.latest.name}</span>
+                  <span class="text-link text-fg-white">
+                    <span>View products</span>
+                  </span>
+                </span>
+              </a>
+              <a class="text-link text-fg" href="/collections/blankets">
+                <span>Shop all</span>
+              </a>
+            </div>
+          </details>
+        </li>
+        <!-- Gifts -->
+        <li class="border-b border-dashed border-line">
+          <a
+            class="flex min-h-12 items-center font-heading text-h4 text-fg-muted"
+            href="/collections/blankets"
+          >
+            Gifts
+          </a>
+        </li>
+        <!-- About us -->
+        <li class="border-b border-dashed border-line has-open:border-transparent">
+          <details class="group">
+            <summary class="flex min-h-12 items-center justify-between font-heading text-h4 text-fg-muted">
+              About us
+              <Icon name="down" size={16} class="transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="-mx-(--grid-margin) bg-surface-muted px-(--grid-margin) py-3">
+              <ul class="pl-4">
+                {menuAbout.map((item) => (
+                  <li>
+                    <a
+                      class="flex min-h-10 items-center font-heading text-lg text-fg"
+                      href={item.href}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        </li>
+        <!-- Help -->
+        <li>
+          <a
+            class="flex min-h-12 items-center font-heading text-h4 text-fg-muted"
+            href="/pages/about-us"
+          >
+            Help
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <p class="flex items-center gap-1 px-(--grid-margin) py-4 font-heading text-base">
+      <a
+        class="flex min-h-11 items-center pr-1 text-fg-muted"
+        href="/"
+        aria-current="true"
+        lang="en"
+      >
+        EN
+      </a>
+      <span class="text-fg-disabled" aria-hidden="true">
+        /
+      </span>
+      <a class="flex min-h-11 items-center px-1 text-fg-disabled" href="/" lang="da">
+        DA
+      </a>
+    </p>
+  </div>
+</div>
+
+<!-- ===== search: a full page (SearchSheet) ===== -->
+<SearchSheet />
+
+<script>
+  // The menu closes when you follow one of its links (an anchor on the same page would leave it open)
+  const menu = document.getElementById("menu")!;
+  menu.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) menu.hidePopover();
+  });
+
+  // Below desktop: hide the header while scrolling down, show it again on any scroll up.
+  // Marks <html data-nav="hidden">; the nav-hidden: variant (global.css) does the moving.
+  const root = document.documentElement;
+  let lastY = scrollY;
+  addEventListener(
+    "scroll",
+    () => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) < 6) return; // ignore tiny moves and iOS bounce
+      if (y > lastY && y > 120) root.dataset.nav = "hidden";
+      else delete root.dataset.nav;
+      lastY = y;
+    },
+    { passive: true },
+  );
+</script>

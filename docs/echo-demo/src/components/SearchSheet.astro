@@ -1,0 +1,100 @@
+---
+// Search: a full page over the site (as live), opened by the header's search button (native popover).
+// Top, pinned while the results scroll: "Search" and close, then the field. Before you type: the popular products.
+// As you type: the products whose name holds every word, with the count, or a way out when nothing matches. Products 2 in a row on mobile, 4 from tablet (as live's desktop).
+import Container from "./Container.astro";
+import Icon from "./Icon.astro";
+import ProductCard from "./ProductCard.astro";
+import SearchField from "./SearchField.astro";
+import { searchPopular, searchProducts } from "../data/shop";
+---
+
+<div
+  id="search"
+  popover
+  class="inset-0 sheet h-dvh w-full overflow-y-auto overscroll-contain"
+  aria-labelledby="search-title"
+>
+  <!-- ===== top: title, close and the field, pinned ===== -->
+  <div class="sticky top-0 z-10 bg-surface">
+    <Container class="flex h-16 items-center justify-between desktop:h-[79px]">
+      <h2 id="search-title" class="font-sans text-label text-fg-subtle uppercase">
+        Search
+      </h2>
+      <button
+        class="icon-btn -mr-2.5"
+        type="button"
+        popovertarget="search"
+        popovertargetaction="hide"
+        aria-label="Close search"
+      >
+        <Icon name="x" size={24} />
+      </button>
+    </Container>
+    <Container class="pb-2">
+      <SearchField id="search-q" placeholder="Search blankets, bags, colours" autofocus />
+    </Container>
+  </div>
+
+  <Container class="pt-6 pb-10">
+    <!-- ===== results: "Popular" before you type, then the count ===== -->
+    <p class="mb-5 text-fg-secondary" aria-live="polite" data-search-status>
+      Popular
+    </p>
+    <ul class="site-grid gap-y-8" data-search-results>
+      {searchProducts.map((p) => (
+        <li
+          class="col-span-2 desktop:col-span-3"
+          data-name={p.name.toLowerCase()}
+          data-popular={searchPopular.includes(p) ? "" : undefined}
+          hidden={!searchPopular.includes(p)}
+        >
+          <ProductCard product={p} />
+        </li>
+      ))}
+    </ul>
+
+    <!-- ===== nothing matches ===== -->
+    <div class="flex flex-col items-start gap-5" data-search-empty hidden>
+      <p class="max-w-prose text-lg">Try a shorter word, or browse every design in the shop.</p>
+      <a class="btn-outline" href="/collections/blankets">
+        Shop all <Icon name="ne" size={16} />
+      </a>
+    </div>
+  </Container>
+</div>
+
+<script>
+  // Filter the products as you type: a product shows when its name holds every word (a trailing "s" is dropped, so
+  // "blankets" finds "Blanket"). Empty field: the popular products again.
+  const sheet = document.getElementById("search")!;
+  const input = sheet.querySelector<HTMLInputElement>("#search-q")!;
+  const items = [...sheet.querySelectorAll<HTMLElement>("[data-search-results] > li")];
+  const status = sheet.querySelector<HTMLElement>("[data-search-status]")!;
+  const empty = sheet.querySelector<HTMLElement>("[data-search-empty]")!;
+
+  function update() {
+    const query = input.value.trim();
+    const words = query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
+    let count = 0;
+    for (const item of items) {
+      const show = words.length
+        ? words.every((w) => item.dataset.name!.includes(w))
+        : "popular" in item.dataset;
+      item.hidden = !show;
+      if (show) count++;
+    }
+    empty.hidden = !words.length || count > 0;
+    status.textContent = !words.length
+      ? "Popular"
+      : count
+        ? `${count} ${count === 1 ? "result" : "results"}`
+        : `No results for “${query}”`;
+  }
+
+  input.addEventListener("input", update);
+</script>

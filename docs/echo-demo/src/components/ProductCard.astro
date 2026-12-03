@@ -1,0 +1,41 @@
+---
+// Product card: packshot on the media ground (home) or white (collection, product page), name, edition, price.
+// Photo 302:360, packshot inset 8%. Below desktop the text sits close: 12 between photo and name, 4 between lines;
+// desktop as live: 20 and 8.
+import { twMerge } from "../utils/twMerge";
+import type { Product } from "../data/shop";
+
+type Props = {
+  product: Product;
+  ground?: "media" | "raised";
+  class?: string;
+};
+
+const { product, ground = "media", class: className } = Astro.props;
+---
+
+<article class={twMerge("relative flex flex-col gap-3 desktop:gap-5", className)}>
+  <div
+    class:list={[
+      "aspect-[302/360] overflow-hidden",
+      ground === "media" ? "bg-surface-media" : "bg-surface-raised",
+    ]}
+  >
+    <img
+      class="size-full object-contain p-[8%] mix-blend-multiply"
+      src={product.image}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="flex flex-col gap-1 desktop:gap-2">
+    <h3 class="font-sans text-lg leading-[1.3] text-fg-muted">
+      <a class="after:absolute after:inset-0" href={product.href}>
+        {product.name}
+      </a>
+    </h3>
+    <p class="text-fg-subtle">Edition of {product.edition}</p>
+    <p class="text-lg font-semibold text-fg">DKK {product.price}</p>
+  </div>
+</article>

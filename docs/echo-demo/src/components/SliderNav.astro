@@ -1,0 +1,39 @@
+---
+// The pager under a row that swipes, centred: a round arrow either side of the count ("1/4").
+// Goes inside a [data-slider] whose row is [data-slider-track]; src/scripts/slider.ts makes it work, keeps the count
+// current and hides the pager when every card fits. `label` names what the row holds, for the arrows ("designs").
+// `total` is the count before the script measures (the pages on mobile).
+import { twMerge } from "../utils/twMerge";
+import Icon from "./Icon.astro";
+
+type Props = {
+  label: string;
+  total: number;
+  class?: string;
+};
+
+const { label, total, class: className } = Astro.props;
+---
+
+<div class={twMerge("mt-6 flex items-center justify-center gap-4", className)} data-slider-nav>
+  <button
+    class="round-arrow"
+    type="button"
+    aria-label={`Previous ${label}`}
+    data-slider-prev
+    disabled
+  >
+    <Icon name="left" size={18} />
+  </button>
+  <!-- flex drops the formatter's line breaks, so "1/4" has no spaces; a set width so the arrows never move -->
+  <p class="flex min-w-12 justify-center text-lg text-fg-strong tabular-nums" aria-hidden="true">
+    <span data-slider-current>1</span>
+    <span class="text-fg-disabled">/</span>
+    <span class="text-fg-disabled" data-slider-total>
+      {total}
+    </span>
+  </p>
+  <button class="round-arrow" type="button" aria-label={`Next ${label}`} data-slider-next>
+    <Icon name="right" size={18} />
+  </button>
+</div>

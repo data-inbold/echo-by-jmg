@@ -1,0 +1,44 @@
+---
+// One of the site's doodle threads, by name. The drawings and their placement come from the design system
+// (public/assets/svg/threads.json, a synced copy); .thread in global.css places them. The parent needs .thread-host.
+//
+// How a thread is placed (the numbers in the JSON's `style`):
+//   --W            the host width the numbers were drawn for (--W:1440 means "x, y and w are px on a 1440 host")
+//   --x --y --w    left (or right, for class r), top and width in those units; they scale with the host
+//   cap            never scale up past 1 unit = 1px
+//   m              has a mobile placement: --mx --my --mw in px, used below desktop (mr: measured from the right)
+//   --z            stacking order inside the host
+// A thread is blue; a colour utility in `class` (text-fg-strong) repaints it. The -white twins carry their own colour.
+import threads from "../../public/assets/svg/threads.json";
+
+const names = {
+  "hero-left": 0,
+  "hero-right": 1,
+  categories: 2,
+  "how-blue": 3, // behind the How It Works photo
+  "how-white": 4, // its twin, over the photo
+  latest: 5,
+  story: 6,
+  "gift-blue": 7, // behind the Gifts photo
+  "gift-white": 8, // its twin, over the photo
+};
+
+type Props = {
+  name: keyof typeof names;
+  class?: string;
+};
+
+const { name, class: className } = Astro.props;
+const thread = threads[names[name]];
+// The data still names an old theme colour (--c:var(--wine)) on the hero threads: dropped, a colour utility replaces it
+const style = thread.style.replace(/--c:var\([^)]*\);/, "");
+---
+
+<svg
+  class:list={[thread.cls.replace("ethr", "thread"), className]}
+  viewBox={thread.vb}
+  fill="none"
+  style={style}
+  aria-hidden="true"
+  set:html={thread.inner}
+/>

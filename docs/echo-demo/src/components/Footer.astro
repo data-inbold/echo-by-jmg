@@ -1,0 +1,160 @@
+---
+// Sofa illustration, the Cozy Club and the footer: the end of every page.
+// Footer: brand-subtle ground, 40 padding; columns 2 a row on mobile, at columns 5, 8 and 11 on desktop;
+// mobile hierarchy by spacing alone: a title 4 above its links, 48 between groups (brand, Shop + About, Help, payments);
+// legal links wrap with a gap on mobile, separators on desktop only (mobile rule 21).
+import Container from "./Container.astro";
+import Icon from "./Icon.astro";
+import social from "../../public/assets/svg/social.json";
+import { certificates, footerColumns, legalLinks, payments, socialNames } from "../data/shop";
+
+const colStart = ["desktop:col-start-5", "desktop:col-start-8", "desktop:col-start-11"];
+---
+
+<!-- ===== illustration ===== -->
+<div class="grid place-items-center bg-surface py-5">
+  <img
+    class="h-auto w-[126px]"
+    src="/assets/png/sofa.png"
+    alt=""
+    width="300"
+    height="286"
+    loading="lazy"
+  />
+</div>
+
+<!-- ===== cozy club: below desktop the form sits 32 under the text (12 between heading and text), its own group ===== -->
+<section
+  class="relative mt-10 grid min-h-80 items-center overflow-hidden py-16 text-center text-fg-white desktop:py-0"
+  aria-labelledby="cozy-title"
+>
+  <img
+    class="absolute inset-0 size-full object-cover"
+    src="/assets/img/cozy.jpg"
+    alt=""
+    loading="lazy"
+  />
+  <div class="absolute inset-0 bg-[rgb(0_0_0/.3)]"></div>
+  <Container class="relative w-[calc(100%-2*var(--grid-margin))]">
+    <div class="mx-auto grid max-w-[410px] justify-items-center gap-3">
+      <h2 id="cozy-title" class="font-normal text-fg-white">
+        Join the Cozy Club
+      </h2>
+      <p class="">Get 10% off your first order, and be the first to hear about our new designs!</p>
+      <form class="mt-5 grid w-full gap-3 desktop:mt-0 desktop:grid-cols-[1fr_auto] desktop:items-end desktop:gap-x-6">
+        <label class="sr-only" for="cozy-email">
+          Your email
+        </label>
+        <input
+          id="cozy-email"
+          class="h-11 w-full border-b border-line-white bg-transparent text-center text-lg placeholder:text-fg-white desktop:h-10 desktop:text-left desktop:text-base"
+          type="email"
+          name="email"
+          autocomplete="email"
+          placeholder="Your email"
+        />
+        <button
+          class="relative text-link justify-self-center text-fg-white desktop:justify-self-auto"
+          type="submit"
+        >
+          <span>Join the club</span>
+          <!-- below desktop the arrow hangs outside, so the words (not words + arrow) are centred -->
+          <Icon
+            name="ne"
+            size={14}
+            class="max-desktop:absolute max-desktop:left-full max-desktop:ml-1.5"
+          />
+        </button>
+      </form>
+    </div>
+  </Container>
+</section>
+
+<!-- ===== footer ===== -->
+<footer class="bg-brand-subtle py-10 text-fg">
+  <Container>
+    <div class="site-grid gap-y-12">
+      <div class="col-span-full desktop:col-span-4">
+        <img
+          class="mb-6 size-22 desktop:mb-10"
+          src="/assets/svg/footer-logo.svg"
+          alt="EchoByJMG"
+          loading="lazy"
+        />
+        <p class="mb-2">Factory and certificates</p>
+        <ul class="flex flex-wrap gap-2">
+          {certificates.map((c) => (
+            <li>
+              <img class="size-11 object-contain" src={c.image} alt={c.name} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      {footerColumns.map((col, i) => (
+        <nav
+          class:list={["col-span-2 flex flex-col gap-1 desktop:gap-4", colStart[i]]}
+          aria-label={col.title}
+        >
+          <h2 class="text-h5 text-fg-strong">{col.title}</h2>
+          <ul class="flex flex-col desktop:gap-2">
+            {col.links.map((label) => (
+              <li>
+                <a
+                  class="flex min-h-11 items-center hover:underline desktop:min-h-0"
+                  href="/pages/about-us"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <ul class="mt-12 flex items-center gap-3 desktop:mt-10 desktop:justify-end">
+      {payments.map((p) => (
+        <li>
+          <img class="h-4 w-auto desktop:h-5" src={p.image} alt={p.name} loading="lazy" />
+        </li>
+      ))}
+    </ul>
+
+    <!-- Below desktop, compact: the notes, then the social icons and the legal links (2 a row, none left alone) -->
+    <div class="mt-6 grid gap-4 border-t border-line-strong pt-6 desktop:grid-cols-[1fr_auto] desktop:items-start desktop:gap-6">
+      <div class="flex flex-col gap-1 desktop:gap-2">
+        <p>
+          Ships from Parcel Feeder, Brøndby ·{" "}
+          <span class="whitespace-nowrap">Free 14-day returns</span>
+        </p>
+        <p>EchoByJMG is owned by JM Group Limited, Hong Kong, the legal seller.</p>
+      </div>
+      <div class="grid gap-1 desktop:justify-items-end desktop:gap-5">
+        <ul class="-mx-2.5 flex desktop:mx-0 desktop:gap-6">
+          {social.map((svg, i) => (
+            <li>
+              <a
+                class="icon-btn text-fg-secondary desktop:size-6 [&_svg]:size-6"
+                href="/"
+                aria-label={socialNames[i]}
+                set:html={svg}
+              />
+            </li>
+          ))}
+        </ul>
+        <ul class="grid grid-cols-2 gap-x-4 tablet:flex tablet:flex-wrap desktop:gap-x-3">
+          {legalLinks.map((label) => (
+            <li class="desktop:[&+&]:border-l desktop:[&+&]:border-line-strong desktop:[&+&]:pl-3">
+              <a
+                class="flex min-h-11 items-center hover:underline desktop:min-h-0"
+                href="/pages/about-us"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Container>
+</footer>

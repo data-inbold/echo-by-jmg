@@ -1,0 +1,12 @@
+---
+// Rating stars: their own #E2CFA8 (the one colour the system keeps outside it, see DESIGN.md)
+import Icon from "./Icon.astro";
+
+const { size = 20, label = "Rated 5 out of 5" } = Astro.props;
+---
+
+<span class="flex gap-1 text-[#E2CFA8]" role="img" aria-label={label}>
+  {Array.from({ length: 5 }, () => (
+    <Icon name="star" size={size} />
+  ))}
+</span>

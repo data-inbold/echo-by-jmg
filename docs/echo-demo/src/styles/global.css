@@ -1,0 +1,202 @@
+/* The site's one stylesheet, imported by src/layouts/Base.astro.
+   base.tailwind.css is the EchoByJMG design system in Tailwind v4 (tokens, type roles, grid, spacing as utilities):
+   a synced copy, never edit it here. Fonts come from Astro's Fonts API (astro.config.mjs) as --font-manrope and --font-literata.
+   Mobile first: no prefix is mobile, then tablet: (48rem) and desktop: (80rem).
+   max-desktop: is for the few things that exist below desktop only (a row that bleeds, a faded edge). */
+@import "tailwindcss";
+@import "./base.tailwind.css";
+
+/* nav-hidden: while the header is scrolled away (below desktop the header hides on scroll down and comes back on
+   scroll up; the script in Header.astro marks <html data-nav="hidden">) */
+@custom-variant nav-hidden (:root[data-nav="hidden"] &);
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Below desktop the header sticks: an anchor lands under it, not behind it */
+  @media (width < 80rem) {
+    html {
+      scroll-padding-top: var(--nav-h);
+    }
+  }
+  body {
+    overflow-x: clip;
+  }
+  /* Browsers without overflow: clip (Safari before 16) would let the doodle threads scroll the page sideways.
+     Body only: its overflow passes to the viewport, so the sticky header keeps working */
+  @supports not (overflow-x: clip) {
+    body {
+      overflow-x: hidden;
+    }
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  [popover] {
+    color: inherit;
+  }
+  /* While a sheet is open (menu, search, filters) the page behind it doesn't scroll */
+  html:has(:popover-open) {
+    overflow: hidden;
+  }
+}
+
+/* Components as utilities (Tailwind v4: @apply only takes utilities). Mobile first. */
+/* Buttons: label role, square corners, 43px tall (44px touch area on mobile) */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border px-6 text-center text-label whitespace-nowrap uppercase desktop:min-h-[43px];
+}
+@utility btn-primary {
+  @apply btn border-line-brand bg-brand text-on-brand hover:bg-brand-strong;
+}
+@utility btn-outline {
+  @apply btn border-line-brand text-fg-brand;
+}
+@utility btn-on-brand {
+  @apply btn border-line-white text-on-brand;
+}
+@utility btn-paper {
+  @apply btn border-line bg-surface text-fg-strong;
+}
+
+/* Text link: label at 600, 1px underline in the text colour, 44px touch area on mobile */
+@utility text-link {
+  @apply inline-flex min-h-11 w-max shrink-0 items-center gap-1.5 text-label font-semibold whitespace-nowrap uppercase desktop:min-h-0 desktop:py-1;
+  & > span {
+    @apply border-b border-current py-1;
+  }
+}
+
+/* Round arrow (sliders): 48px circle */
+@utility round-arrow {
+  @apply grid size-12 shrink-0 place-items-center rounded-full border border-line-brand text-fg-brand disabled:border-line-strong disabled:text-fg-subtle;
+}
+
+/* Icon button (header tools, close): 44px touch area around a 24px icon */
+@utility icon-btn {
+  @apply relative grid size-11 shrink-0 place-items-center text-fg;
+}
+
+/* A section: 40px top and bottom, title 20px above its content */
+@utility section {
+  @apply py-10;
+}
+@utility section-title {
+  @apply mb-5 text-fg-strong;
+}
+
+/* The distance from the viewport's edge to the container's content: the grid margin (20 / 40 / 80px), or more once
+   the container stops growing (from 1440px) */
+/* The sticky header's height below desktop (64px and its 1px border): what a bar that sticks under it offsets by */
+:root {
+  --nav-h: calc(--spacing(16) + 1px);
+}
+
+:root {
+  --page-edge: max(var(--grid-margin), calc((100vw - var(--container-max)) / 2));
+}
+
+/* Hide a scroll row's scrollbar (it still scrolls) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A row that scrolls sideways, one card per snap */
+@utility snap-row {
+  @apply scrollbar-none flex snap-x snap-mandatory gap-(--grid-gutter) overflow-x-auto overscroll-x-contain;
+  & > * {
+    @apply snap-start;
+  }
+}
+
+/* Full bleed, for a snap-row inside a container: the row reaches both edges of the viewport, its first card still
+   starts on the container's edge, and card widths in % still count from the container's width */
+@utility bleed {
+  margin-inline: calc(var(--page-edge) * -1);
+  padding-inline: var(--page-edge);
+  scroll-padding-inline: var(--page-edge);
+}
+
+/* The knitting doodle, painted in the text colour */
+@utility knit {
+  @apply block h-30 w-[109px] shrink-0 bg-current;
+  mask: url("/assets/svg/knitting.svg") center / contain no-repeat;
+}
+
+/* A sheet (menu, search, filters): native popover. Mobile: slides in from an edge; full width */
+@utility sheet {
+  @apply m-0 max-h-none max-w-none bg-surface p-0 text-fg;
+  &::backdrop {
+    /* the Cozy Club's photo shade, the system's one shade */
+    background: rgb(0 0 0 / 0.3);
+  }
+}
+
+/* The site's doodle threads (src/components/Thread.astro explains the numbers). Illustration, so their blue is not a
+   system colour: it is named once here. Positions are in units of the host's width (cqw), as on the site.
+   Below desktop the layout is the mobile stack, so the threads marked .m take their own mobile place and size
+   and the others hide. The host only positions them: the section around it takes overflow-x-clip so the page
+   never scrolls sideways (mobile rule 5). */
+:root {
+  --thread-blue: #97b5e1;
+}
+
+@layer components {
+  .thread-host {
+    position: relative;
+    container-type: inline-size;
+    isolation: isolate;
+  }
+  .thread {
+    --u: min(calc(100cqw / var(--W)), var(--cap, 100px));
+    position: absolute;
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+    z-index: var(--z, 0);
+    color: var(--c, var(--thread-blue));
+  }
+  .thread.l {
+    left: calc(var(--x) * var(--u));
+  }
+  .thread.r {
+    right: calc(var(--x) * var(--u));
+  }
+  .thread.cap {
+    --cap: 1px;
+  }
+  @media (width < 80rem) {
+    .thread.m {
+      top: calc(var(--my) * 1px);
+      width: calc(var(--mw) * 1px);
+    }
+    .thread.m.l {
+      left: calc(var(--mx) * 1px);
+    }
+    .thread.m.r {
+      right: calc(var(--mx) * 1px);
+    }
+    .thread.m.mr {
+      left: auto;
+      right: calc(var(--mx) * 1px);
+    }
+    .thread:not(.m) {
+      display: none;
+    }
+  }
+}
+
+/* The knitting doodle in the threads' blue (How It Works card): illustration, like the threads */
+@utility knit-thread {
+  color: var(--thread-blue);
+}
