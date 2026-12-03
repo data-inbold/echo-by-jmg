@@ -29,28 +29,6 @@
         "btn_link": ""
       }
     },
-    "main": {
-      "type": "echo-main-collection",
-      "settings": {
-        "mode": "all",
-        "tabs_view": "xmas",
-        "source": "xmas-collection",
-        "one_per_product": true,
-        "only": "all",
-        "picks": [],
-        "crumb": "X'mas Collection",
-        "hide_heading": true,
-        "h1": "Gifts for a cosy Christmas",
-        "intro": "",
-        "pad_top": 40,
-        "pad_bottom": 40,
-        "show_tile": false,
-        "tile_eyebrow": "The Yarn Passport",
-        "tile_heading": "Why is every piece numbered?",
-        "tile_text": "The yarn decides the edition size. Read how it works.",
-        "tile_link": ""
-      }
-    },
     "illustration": {
       "type": "echo-illustration",
       "settings": {
@@ -71,6 +49,28 @@
         "image": "shopify://shop_images/Join_the_Cozy_Club.png",
         "photo": "echo-twister-outdoor.jpg",
         "focus": "50% 50%"
+      }
+    },
+    "main": {
+      "type": "echo-main-collection",
+      "settings": {
+        "mode": "all",
+        "tabs_view": "xmas",
+        "source": "xmas-collection",
+        "one_per_product": true,
+        "only": "all",
+        "picks": [],
+        "crumb": "X'mas Collection",
+        "hide_heading": true,
+        "h1": "Gifts for a cosy Christmas",
+        "intro": "",
+        "pad_top": 40,
+        "pad_bottom": 40,
+        "show_tile": false,
+        "tile_eyebrow": "The Yarn Passport",
+        "tile_heading": "Why is every piece numbered?",
+        "tile_text": "The yarn decides the edition size. Read how it works.",
+        "tile_link": ""
       }
     }
   },
