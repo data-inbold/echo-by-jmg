@@ -334,6 +334,7 @@
             "photo": "echo-v2-review-1.jpg",
             "alt": "A blue knitted blanket with a green border in a play tent",
             "product": "bonjour-pup-cushion-cover",
+            "thumb": "echo-v2-review-pup.jpg",
             "product_name": "",
             "product_price": ""
           }
@@ -347,6 +348,7 @@
             "photo": "echo-v2-review-2.jpg",
             "alt": "A grey knitted blanket with a soft toy rabbit",
             "product": "cotton-candy-cloud-throw-cloud",
+            "thumb": "echo-v2-review-cloud.jpg",
             "product_name": "Cotton Candy Cloud Knitted Throw",
             "product_price": "DKK 1,379"
           }
