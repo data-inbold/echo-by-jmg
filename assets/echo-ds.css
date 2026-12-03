@@ -589,3 +589,8 @@
   body .rv-prod .ph { position: relative; display: block; flex: none; overflow: hidden; border: 0; }
   body .rv-prod .ph img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; mix-blend-mode: multiply; opacity: 1; }
 }
+
+/* How It Works: the wave thread (blue behind, cream over the photo) crosses the other doodles on phones, so it hides below desktop */
+@media (max-width: 79.9375rem) {
+  body .how-media > .ethr, body .how-media .ethr-clip { display: none; }
+}
