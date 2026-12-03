@@ -371,13 +371,13 @@
 
   /* product card (collection, search, Gifts): 12 from photo to name, 4 between lines, 40 between rows (rule 3) */
   body .card { gap: var(--space-3); }
-  body .card .meta { gap: var(--space-1); }
+  body .card .meta { gap: 0; }
   body .card .name { font: 400 var(--fs-lg)/1.3 var(--font-sans); color: var(--txt-muted); }
   body .card .ed { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-subtle); }
   body .card .meta > span:not([class]) { font: 600 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-default); font-variant-numeric: tabular-nums; }
   body .pl .card, body .gl-grid .card { gap: var(--space-3); }
-  body .pl .card .meta, body .gl-grid .card .meta, body .template-search .card .meta { gap: var(--space-1); }
-  body .pl .grid.g4, body .gl-grid, body .template-search .grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-10); }
+  body .pl .card .meta, body .gl-grid .card .meta, body .template-search .card .meta { gap: 0; }
+  body .pl .grid.g4, body .gl-grid, body .template-search .grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: 45px; }
   @media (min-width: 48rem) {
     body .pl .grid.g4, body .gl-grid, body .template-search .grid.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
