@@ -499,3 +499,51 @@
   .mq { padding-block: var(--space-6); }
   .mq-track span { font: 300 var(--fs-xl)/1.6 var(--font-heading); color: var(--txt-subtle); }
 }
+
+/* =====================================================================
+   Home hero and numbers band below desktop (under 1280px), from the design preview
+   (rule 6: words under the photo, not on it; Slider pager; Stats band)
+   ===================================================================== */
+@media (max-width: 79.9375rem) {
+  /* hero: the photo on top, then the copy on the page colour */
+  .hd { background: var(--bg-default); }
+  .hd-l { display: block; min-height: 0; background: var(--bg-default); overflow: visible; container-type: normal; }
+  .hd-l > .ph { position: relative; inset: auto; display: block; aspect-ratio: 3 / 2; width: 100%; background: var(--bg-media); }
+  .hd-l > .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hd-in { max-width: none; padding: var(--space-10) var(--grid-margin); gap: var(--space-5); align-items: stretch; }
+  .hd-h { font: 300 var(--fs-h1)/1.36 var(--font-heading); color: var(--txt-strong); text-wrap: pretty; }
+  .hd-in p { max-width: none; font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
+  .hd-in .row { gap: var(--space-3); }
+  .hd-in .row .btn { min-height: 44px; letter-spacing: .1em; font-size: var(--fs-label); }
+  .hd-in .row .btn.sec { background: var(--bg-default); color: var(--txt-strong); border-color: var(--bd-default); }
+  /* product slider under it: photo, centred name and link, then the pager (arrow, 1/4, arrow) */
+  .hd-r { background: var(--bg-raised); padding: var(--space-10) var(--grid-margin); gap: var(--space-6); }
+  .hd-stage { aspect-ratio: 4 / 3; background: var(--bg-media); }
+  .hd-bar { flex-direction: column; align-items: center; gap: var(--space-6); }
+  .hd-cap { align-items: center; text-align: center; gap: var(--space-3); }
+  .hd-cap .t { font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-default); }
+  .hd-cap a { font: 600 var(--fs-label)/1.6 var(--font-sans); letter-spacing: .1em; color: var(--txt-brand); border-bottom: 1px solid currentColor; }
+  .hd-pager { gap: var(--space-4); font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
+  .hd-pager .tot { color: var(--txt-disabled); }
+  .hd-pager .hd-dots { display: none; }
+  .hd-pager > span:not(.hd-dots) { display: inline-block; min-width: 48px; text-align: center; }
+  .hd-arrow { width: 48px; height: 48px; border: 1px solid var(--bd-brand); border-radius: 50%; color: var(--txt-brand); }
+  .hd-arrow:disabled { color: var(--txt-subtle); border-color: var(--bd-strong); cursor: default; }
+
+  /* numbers band: one stat a row with the icon on the left; four in a row from tablet */
+  .stats-icons.section { background: var(--bg-muted); padding-block: var(--space-10); margin-block: var(--space-10); }
+  .stats-icons .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .stats-icons .stat { flex-direction: row; align-items: center; gap: var(--space-8); }
+  .stats-icons .stat-ic, .stats-icons .stat-img { width: 80px; height: 80px; flex: none; color: var(--txt-muted); }
+  .stats-icons .stat .n { font: italic 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
+  .stats-icons .stat p { margin: 0; font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
+  .stats-icons .stats-cta { display: block; margin-top: var(--space-10) !important; }
+  .stats-icons .stats-cta .btn { width: 100%; background: transparent; color: var(--txt-brand); border-color: var(--bd-brand); }
+  @media (min-width: 48rem) {
+    .stats-icons .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stats-icons .stat { flex-direction: column; text-align: center; gap: var(--space-3); }
+    .stats-icons .stat-ic, .stats-icons .stat-img { width: 68px; height: 68px; }
+    .stats-icons .stats-cta .btn { width: auto; }
+    .stats-icons .stats-cta { display: flex; justify-content: center; }
+  }
+}
