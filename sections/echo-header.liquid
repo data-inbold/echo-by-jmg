@@ -171,9 +171,9 @@
     {%- assign is_mega = false -%}
     {%- if mega_t != blank and mega_set contains l_key -%}{%- assign is_mega = true -%}{%- endif -%}
     {%- if mega_t != blank and mega_set contains l_key -%}
-      {%- render 'echo-mega', s: section.settings, idx: forloop.index -%}
+      {%- render 'echo-mega', s: section.settings, idx: forloop.index, item: l -%}
     {%- elsif about_t != blank and l_t == about_t -%}
-      {%- render 'echo-about-menu', idx: forloop.index -%}
+      {%- render 'echo-about-menu', idx: forloop.index, item: l -%}
     {%- elsif help_t != blank and l_t == help_t -%}
       {%- render 'echo-help-menu', idx: forloop.index -%}
     {%- elsif l.links.size > 0 -%}
@@ -328,6 +328,14 @@
             {%- if m_kind == 'shop' -%}
               {%- assign mcard_link = section.settings.mega_card_link -%}{%- if mcard_link == blank -%}{%- capture mcard_link -%}{{ routes.all_products_collection_url }}{%- endcapture -%}{%- endif -%}
               {%- assign mcl = section.settings.mega_card_label -%}{%- if mcl == blank -%}{%- assign mcl = 'echo.header.latest_design' | t -%}{%- endif -%}
+              {%- if l.links.size > 0 -%}
+              {%- for g in l.links limit: 2 -%}
+              <div class="mm-grp">
+                <span class="mm-sh">{{ g.title }}</span>
+                {%- for c in g.links -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endfor -%}
+              </div>
+              {%- endfor -%}
+              {%- else -%}
               <div class="mm-grp">
                 <span class="mm-sh">{{ 'echo.header.editions' | t }}</span>
                 <a href="{% render 'echo-url', key: 'xmas' %}">{{ 'echo.header.xmas' | t }}</a>
@@ -343,12 +351,15 @@
                 <a href="{% render 'echo-url', key: 'bags' %}">{{ 'echo.common.bags' | t }}</a>
                 <a href="{% render 'echo-url', key: 'accessories' %}">{{ 'echo.common.accessories' | t }}</a>
               </div>
+              {%- endif -%}
               <a class="mm-pcard" href="{{ mcard_link }}">
                 {%- if section.settings.mega_card_image != blank -%}{{ section.settings.mega_card_image | image_url: width: 1080 | image_tag: alt: section.settings.mega_card_title, loading: 'lazy', widths: '358, 716, 1080', sizes: '358px' }}{%- else -%}<img src="{{ 'echo-fg-hero-knit.jpg' | asset_url }}" alt="{{ section.settings.mega_card_title | escape }}" width="358" height="179" loading="lazy">{%- endif -%}
                 <span class="mm-pcard-label">{{ mcl }}</span>
                 <span class="mm-pcard-foot"><span class="mm-pcard-title">{{ section.settings.mega_card_title }}</span><span class="mm-pcard-go">{{ 'echo.header.view_products' | t }}</span></span>
               </a>
               <a class="mm-shopall" href="{{ routes.all_products_collection_url }}?sort_by=created-descending">{{ 'echo.common.shop_all' | t }}</a>
+            {%- elsif m_kind == 'about' and l.links.size > 0 -%}
+              {%- for c in l.links -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endfor -%}
             {%- elsif m_kind == 'about' -%}
               <a href="{% render 'echo-url', key: 'story' %}">{{ 'echo.header.about_us' | t }}</a>
               <a href="{% render 'echo-url', key: 'passport' %}">{{ 'echo.header.yarn_passport' | t }}</a>

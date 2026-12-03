@@ -1,15 +1,19 @@
 {%- comment -%}
   Dropdown for the About Us header item: one column "About" with the story pages.
-  Params: idx (panel number)
+  Params: idx (panel number), item (the menu link, optional: its sub-items in Content > Menus replace the built-in list)
 {%- endcomment -%}
 <div class="mega" data-panel="dd-{{ idx }}" hidden>
   <div class="wrap mm mm-about">
     <div class="mm-col">
       <h4>{{ 'echo.header.about_heading' | t }}</h4>
+      {%- if item.links.size > 0 -%}
+      {%- for c in item.links -%}<a href="{{ c.url }}"{% if c.active %} aria-current="page"{% endif %}>{{ c.title }}</a>{%- endfor -%}
+      {%- else -%}
       <a href="{% render 'echo-url', key: 'passport' %}">{{ 'echo.header.yarn_passport' | t }}</a>
       <a href="{% render 'echo-url', key: 'factory' %}">{{ 'echo.header.factory_certificates' | t }}</a>
       <a href="{% render 'echo-url', key: 'tracker' %}">{{ 'echo.header.yarn_tracker' | t }}</a>
       <a href="{% render 'echo-url', key: 'journal' %}">{{ 'echo.header.stories' | t }}</a>
+      {%- endif -%}
     </div>
   </div>
 </div>
