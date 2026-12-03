@@ -166,7 +166,8 @@
         {%- if gc_media.size > 0 -%}
           {%- for m in gc_media -%}
             <div data-main="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-              {%- render 'echo-pic', image: m.preview_image, alt: m.alt | default: product.title, cls: 'main', eager: forloop.first, sizes: '(min-width: 900px) 56vw, 100vw' -%}
+              {%- assign gc_alt = m.alt | default: product.title -%}
+              {%- render 'echo-pic', image: m.preview_image, alt: gc_alt, cls: 'main', eager: forloop.first, sizes: '(min-width: 900px) 56vw, 100vw' -%}
             </div>
           {%- endfor -%}
         {%- else -%}
