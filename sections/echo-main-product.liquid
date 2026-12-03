@@ -11,7 +11,7 @@
   comment
     Bundles (Shopify Bundles app) are separate products without their own Yarn Passport. When this product has no
     batch, take the passport from the product with the same name that has one (the bag inside the bundle).
-    A trailing "+ Charm" / "with charm" in the name is ignored. Own Yarn Passport fields always win.
+    A trailing "+ Charm" / "with charm" in the name is ignored, and Smoky = Smoke. Own Yarn Passport fields always win.
   endcomment
   assign yp_src = product
   if i[9] == '[ID]' and product.gift_card? == false
