@@ -33,6 +33,8 @@
       "type": "echo-main-collection",
       "settings": {
         "mode": "all",
+        "source": "xmas-collection",
+        "one_per_product": false,
         "only": "all",
         "picks": [],
         "crumb": "X'mas Collection",
