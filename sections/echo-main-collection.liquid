@@ -70,6 +70,9 @@
   if section.settings.tabs_view != blank
     assign tv_col = section.settings.source | default: collection
     assign u_tab_all = tv_col.url
+    if section.settings.source == blank
+      assign u_tab_all = tv_col.url | append: '?view=' | append: section.settings.tabs_view
+    endif
     assign u_tab_blankets = tv_col.url | append: '?view=' | append: section.settings.tabs_view | append: '-blankets'
     assign u_tab_cushions = tv_col.url | append: '?view=' | append: section.settings.tabs_view | append: '-cushions'
     assign u_tab_bags = tv_col.url | append: '?view=' | append: section.settings.tabs_view | append: '-bags'
@@ -87,8 +90,10 @@
         assign cur_tab = 'accessories'
     endcase
   endif
-  if mode != 'all' or only == 'sets' or only == 'picks'
-    assign cur_tab = 'none'
+  if section.settings.tabs_view == blank
+    if mode != 'all' or only == 'sets' or only == 'picks'
+      assign cur_tab = 'none'
+    endif
   endif
   assign t_search = 'echo.main_collection.search' | t
   assign t_sort_label = 'echo.main_collection.sort' | t
@@ -174,10 +179,18 @@
     {%- if intro != blank and collection.handle != 'all' and section.settings.hide_heading != true -%}<p class="pl-intro">{{ intro }}</p>{%- endif -%}
     <nav class="pl-tabs" aria-label="{{ 'echo.common.shop' | t | escape }}">
       <a href="{{ u_tab_all }}"{% if cur_tab == 'all' %} aria-current="page"{% endif %}>{{ 'echo.common.shop_all' | t }}</a>
+      {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'blankets' -%}
       <a href="{{ u_tab_blankets }}"{% if cur_tab == 'blankets' %} aria-current="page"{% endif %}>{{ 'echo.common.blankets' | t }}</a>
+      {%- endif -%}
+      {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'cushions' -%}
       <a href="{{ u_tab_cushions }}"{% if cur_tab == 'cushions' %} aria-current="page"{% endif %}>{{ 'echo.common.cushion_covers' | t }}</a>
+      {%- endif -%}
+      {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'bags' -%}
       <a href="{{ u_tab_bags }}"{% if cur_tab == 'bags' %} aria-current="page"{% endif %}>{{ 'echo.common.bags' | t }}</a>
+      {%- endif -%}
+      {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'accessories' -%}
       <a href="{{ u_tab_acc }}"{% if cur_tab == 'accessories' %} aria-current="page"{% endif %}>{{ 'echo.common.accessories' | t }}</a>
+      {%- endif -%}
     </nav>
   </div>
 </section>
@@ -317,6 +330,7 @@
       { "value": "bags", "label": "Bags" },
       { "value": "accessories", "label": "Accessories" }
     ], "default": "all", "info": "Used by the X'mas Collection pages, so a category shows only that collection's products." },
+    { "type": "text", "id": "tabs_only", "label": "Tabs to show (when tabs stay in the collection)", "info": "Empty = all four. For example: blankets,cushions hides the Bags and Accessories tabs." },
     { "type": "text", "id": "tabs_view", "label": "Tabs stay in this collection: page name prefix", "info": "Empty = the tabs open the shop's category pages. With a prefix such as xmas, each tab opens this collection with ?view=xmas-blankets (and -cushions, -bags, -accessories), so those templates must exist." },
     { "type": "select", "id": "only", "label": "Limit to", "options": [
       { "value": "all", "label": "Everything in the collection" },
