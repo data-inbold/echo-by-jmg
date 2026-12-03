@@ -28,6 +28,11 @@
     assign title = section.settings.crumb
   endif
   assign only = section.settings.only
+  assign one_all = section.settings.one_per_product
+  case collection.handle
+    when 'blankets', 'cushion-covers', 'knitted-bag', 'accessories'
+      assign one_all = true
+  endcase
   assign picks = ','
   for pp in section.settings.picks
     assign picks = picks | append: pp.handle | append: ','
@@ -84,7 +89,7 @@
         assign cur_tab = 'blankets'
       when 'cushion-covers', 'cushions'
         assign cur_tab = 'cushions'
-      when 'bags'
+      when 'bags', 'knitted-bag'
         assign cur_tab = 'bags'
       when 'accessories'
         assign cur_tab = 'accessories'
@@ -267,7 +272,7 @@
               continue
             endif
             assign hk = ',' | append: p.handle | append: ','
-            if mode != 'last' and section.settings.one_per_product != true and seen contains hk
+            if mode != 'last' and one_all != true and seen contains hk
               continue
             endif
             for s in p.metafields.custom.linked_products.value
