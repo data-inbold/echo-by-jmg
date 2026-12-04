@@ -540,6 +540,8 @@
   body .stats-icons .stat .n { font: italic 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
   body .stats-icons .stat p { margin: 0; font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
   body .stats-icons .stats-cta { display: block; margin-top: var(--space-10) !important; }
+  /* Feature section with two photos (About Us factory): keep them side by side on mobile, equal height */
+  body .ft-media { grid-template-columns: repeat(var(--ft-n, 1), minmax(0, 1fr)); gap: var(--space-4); }
   /* About Us "In Numbers" band: one stat a row with the icon left, then the batches as two-line rows */
   body .echo-tband.band { background: var(--bg-muted); padding-block: var(--space-10); }
   body .echo-tband .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
