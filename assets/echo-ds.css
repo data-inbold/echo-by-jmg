@@ -540,6 +540,33 @@
   body .stats-icons .stat .n { font: italic 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
   body .stats-icons .stat p { margin: 0; font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
   body .stats-icons .stats-cta { display: block; margin-top: var(--space-10) !important; }
+  /* About Us "In Numbers" band: one stat a row with the icon left, then the batches as two-line rows */
+  body .echo-tband.band { background: var(--bg-muted); padding-block: var(--space-10); }
+  body .echo-tband .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  body .echo-tband .stack { gap: var(--space-8) !important; }
+  body .echo-tband .stat { flex-direction: row; align-items: center; text-align: left; gap: var(--space-8); }
+  body .echo-tband .stat-t { display: block; }
+  body .echo-tband .stat-img { width: 80px; height: 80px; flex: none; }
+  body .echo-tband .stat .n { font: italic 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
+  body .echo-tband .stat p { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
+  body .echo-tband hr, body .echo-tband-log .r { border-color: var(--bd-strong); }
+  body .echo-tband-logl { font: 700 var(--fs-lg)/1.2 var(--font-sans); letter-spacing: 0; text-transform: uppercase; color: var(--txt-strong); margin: 0 0 var(--space-4); }
+  body .echo-tband-log .r { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id dt" "fibre kg"; font: 400 var(--fs-base)/1.6 var(--font-sans); align-items: start; padding-block: var(--space-4); }
+  body .echo-tband-log .r > * { padding: 0; text-align: left; }
+  body .echo-tband-log .r .id { grid-area: id; font-weight: 600; color: var(--txt-default); }
+  body .echo-tband-log .r .dt { grid-area: dt; display: block; text-align: right; font-weight: 400; color: var(--txt-muted); }
+  body .echo-tband-log .r > span:nth-child(2) { grid-area: fibre; }
+  body .echo-tband-log .r .kg { grid-area: kg; text-align: right; }
+  @media (min-width: 48rem) {
+    body .echo-tband .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    body .echo-tband .stat { flex-direction: column; text-align: center; gap: var(--space-3); }
+    body .echo-tband .stat-img { width: 68px; height: 68px; }
+    body .echo-tband-log .r { grid-template-columns: 150px minmax(0, 1fr) 100px 120px; grid-template-areas: none; align-items: center; padding-block: 0; }
+    body .echo-tband-log .r > * { padding: 8px; }
+    body .echo-tband-log .r .id, body .echo-tband-log .r .dt, body .echo-tband-log .r > span:nth-child(2), body .echo-tband-log .r .kg { grid-area: auto; }
+    body .echo-tband-log .r .kg { text-align: right; }
+    body .echo-tband-log .r .dt { text-align: right; }
+  }
   /* tracker page numbers: same layout as the Home numbers band (one stat a row, icon left; four across from tablet) */
   body .yt-stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding: var(--space-10) var(--space-4); background: var(--bg-muted); }
   body .yt-stats .yt-vr { display: none; }

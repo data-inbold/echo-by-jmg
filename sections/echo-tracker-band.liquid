@@ -25,6 +25,7 @@
   @media(min-width:900px){.echo-tband .stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .echo-tband .stat{display:flex;flex-direction:column;align-items:center;text-align:center}
   .echo-tband .stat-img{display:block;width:68px;height:68px;object-fit:contain}
+  .echo-tband .stat-t{display:contents}
   .echo-tband .stat .n{font:italic 300 clamp(30px,3vw,40px)/1.2 var(--display);color:var(--wine)}
   .echo-tband .stat p{margin:0;font-size:14px;line-height:1.6;color:#332C2A}
   .echo-tband hr{border:0;border-top:1px solid #ABA499;margin:0;width:100%}
@@ -51,7 +52,7 @@
         <div class="stats">
           {%- for b in stats -%}
             {%- assign n = b.settings.n | replace: tok_kg, kg_out | replace: tok_ed, ed_out | replace: tok_pc, pc_out | replace: tok_op, op_out -%}
-            <div class="stat" {{ b.shopify_attributes }}>{% if b.settings.icon_file != blank %}<img class="stat-img" src="{{ b.settings.icon_file | asset_url }}" alt="" width="68" height="68" loading="lazy">{% endif %}<div class="n">{{ n }}</div><p>{{ b.settings.text }}</p></div>
+            <div class="stat" {{ b.shopify_attributes }}>{% if b.settings.icon_file != blank %}<img class="stat-img" src="{{ b.settings.icon_file | asset_url }}" alt="" width="68" height="68" loading="lazy">{% endif %}<div class="stat-t"><div class="n">{{ n }}</div><p>{{ b.settings.text }}</p></div></div>
           {%- endfor -%}
         </div>
       {%- endif -%}
