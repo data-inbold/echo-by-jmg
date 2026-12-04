@@ -542,6 +542,15 @@
   body .stats-icons .stats-cta { display: block; margin-top: var(--space-10) !important; }
   /* Feature section with two photos (About Us factory): keep them side by side on mobile, equal height */
   body .ft-media { grid-template-columns: repeat(var(--ft-n, 1), minmax(0, 1fr)); gap: var(--space-4); }
+  /* Clips section header (About Us "Stories From Our Factory Floor"): heading, text, then the button below the text on mobile */
+  @media (max-width: 47.9375rem) {
+    body section[id^="clips-"] > .wrap { display: flex; flex-direction: column; }
+    body section[id^="clips-"] > .wrap > * { order: 4; }
+    body section[id^="clips-"] > .wrap > .cl-head:first-child { display: contents; }
+    body section[id^="clips-"] > .wrap > .cl-head:first-child > div { order: 1; }
+    body section[id^="clips-"] > .wrap > .cl-head:nth-child(2) { order: 2; }
+    body section[id^="clips-"] > .wrap > .cl-head:first-child > .btn { order: 3; align-self: flex-start; }
+  }
   /* About Us "In Numbers" band: one stat a row with the icon left, then the batches as two-line rows */
   body .echo-tband.band { background: var(--bg-muted); padding-block: var(--space-10); }
   body .echo-tband .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
