@@ -15,6 +15,7 @@
   .ft-certs{display:flex;gap:clamp(12px,1.6vw,24px);align-items:center;flex-wrap:wrap}
   .ft-certs img{display:block;height:clamp(64px,6vw,89px);width:auto}
   .ft-ico{display:block;width:109px;height:120px}
+  @media(max-width:899px){.ft-ico-nm{display:none}}
   .ft-media{display:grid;gap:24px;grid-template-columns:repeat(var(--ft-n,1),minmax(0,1fr))}
   .ft-media .ph{border:0;min-height:0!important;width:100%}
   .ft-media .ph.clear{background:transparent!important}
@@ -42,7 +43,7 @@
           </div>
         {%- endif -%}
         {%- if section.settings.btn_label != blank -%}<a class="btn ghost arrow" href="{{ section.settings.btn_link }}">{{ section.settings.btn_label }}</a>{%- endif -%}
-        {%- if section.settings.icon_file != blank -%}<img class="ft-ico" src="{{ section.settings.icon_file | asset_url }}" alt="" width="109" height="120" loading="lazy">{%- endif -%}
+        {%- if section.settings.icon_file != blank -%}<img class="ft-ico{% if section.settings.hide_icon_mobile %} ft-ico-nm{% endif %}" src="{{ section.settings.icon_file | asset_url }}" alt="" width="109" height="120" loading="lazy">{%- endif -%}
       </div>
       <div class="ft-media">
         {%- render 'echo-pic', image: section.settings.image, asset: section.settings.photo, alt: section.settings.alt, label: section.settings.heading, ar: section.settings.ar, cls: pic_cls, sizes: '(min-width: 900px) 55vw, 100vw' -%}
@@ -70,6 +71,7 @@
     { "type": "text", "id": "btn_label", "label": "Button text" },
     { "type": "text", "id": "btn_link", "label": "Button link", "info": "Page address or echo:passport, echo:factory" },
     { "type": "text", "id": "icon_file", "label": "Icon file", "info": "File name in assets. Empty = no icon." },
+    { "type": "checkbox", "id": "hide_icon_mobile", "label": "Hide the icon on mobile", "default": false },
     { "type": "header", "content": "Photos" },
     { "type": "text", "id": "ar", "label": "Photo shape (aspect ratio)", "default": "787/443" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
