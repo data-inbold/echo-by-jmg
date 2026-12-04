@@ -359,6 +359,9 @@
               </a>
               <a class="mm-shopall" href="{{ routes.all_products_collection_url }}?sort_by=created-descending">{{ 'echo.common.shop_all' | t }}</a>
             {%- elsif m_kind == 'about' and l.links.size > 0 -%}
+              {%- assign has_story = false -%}{%- assign us_clean = u_story | strip -%}
+              {%- for c in l.links -%}{%- if c.url == us_clean -%}{%- assign has_story = true -%}{%- endif -%}{%- endfor -%}
+              {%- unless has_story -%}<a href="{{ u_story }}">{{ 'echo.header.about_us' | t }}</a>{%- endunless -%}
               {%- for c in l.links -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endfor -%}
             {%- elsif m_kind == 'about' -%}
               <a href="{% render 'echo-url', key: 'story' %}">{{ 'echo.header.about_us' | t }}</a>
