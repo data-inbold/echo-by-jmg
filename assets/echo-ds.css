@@ -709,3 +709,11 @@
 @media (max-width: 79.9375rem) {
   body input[type="email"]:focus::placeholder, body .cb-form input:focus::placeholder { color: transparent; opacity: 0; }
 }
+
+/* About Us hero on phones and small tablets: title and paragraph balanced and left-aligned, the logo on the left too */
+@media (max-width: 56.1875rem) {
+  body .ah-top { text-align: left; }
+  body .ah-h, body .ah-side p { text-wrap: balance; text-align: left; }
+  body .ah-side { align-items: flex-start; }
+  body .ah-logo { margin-inline: 0; align-self: flex-start; }
+}
