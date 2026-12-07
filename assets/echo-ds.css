@@ -696,3 +696,11 @@
 @media (max-width: 54.9375rem) {
   body .split.split--bleed > .ph, body .split.split--bleed > .ethr-host { width: 100% !important; max-width: 100% !important; margin-inline: 0 !important; }
 }
+
+/* Product pages below desktop: the breadcrumb sits above the photo; the copy beside the title is hidden there */
+.pdp-crumb-m { display: none; }
+@media (max-width: 79.9375rem) {
+  body .pdp-crumb-m { display: block; }
+  body .pdp-crumb-m .crumbs { padding-top: 0; }
+  body .pdp-head .crumbs { display: none; }
+}
