@@ -704,3 +704,8 @@
   body .pdp-crumb-m .crumbs { padding-top: 0; }
   body .pdp-head .crumbs { display: none; }
 }
+
+/* Email fields (Cozy Club band, footer, ...): the "Your email" hint clears as soon as the field is active, so the caret sits alone */
+@media (max-width: 79.9375rem) {
+  body input[type="email"]:focus::placeholder, body .cb-form input:focus::placeholder { color: transparent; opacity: 0; }
+}
