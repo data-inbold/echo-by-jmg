@@ -661,3 +661,15 @@
   body .cb-form button::after { position: absolute; left: calc(100% + var(--space-3)); top: 50%; transform: translateY(-50%); font-size: 1.4em; }
   body .cb-ok, body .cb-err { font: 400 var(--fs-base)/1.6 var(--font-sans); }
 }
+
+/* Slider pager under every swipe row (rule 16), below desktop: round arrow, "1/3", round arrow. Old arrows above the rows are hidden. */
+.ds-pager { display: none; }
+@media (max-width: 79.9375rem) {
+  body .ds-pager { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-6); }
+  body .ds-pager[hidden] { display: none; }
+  body .ds-arrow { width: 56px; height: 56px; padding: 0; border: 1px solid var(--bd-brand); border-radius: 50%; background: transparent; color: var(--txt-brand); display: grid; place-items: center; cursor: pointer; }
+  body .ds-arrow:disabled { color: var(--txt-disabled); border-color: var(--bd-strong); cursor: default; }
+  body .ds-count { display: flex; justify-content: center; min-width: 48px; margin: 0; font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
+  body .ds-count .tot { color: var(--txt-disabled); }
+  body .pg-arrows, body section[id^="clips-"] .cl-arrows { display: none; }
+}
