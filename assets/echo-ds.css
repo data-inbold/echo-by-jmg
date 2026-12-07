@@ -717,3 +717,9 @@
   body .ah-side { align-items: flex-start; }
   body .ah-logo { margin-inline: 0; align-self: flex-start; }
 }
+
+/* Letter From Our Founders on phones and small tablets: left-aligned title, no thread lines around the photo */
+@media (max-width: 56.1875rem) {
+  body .lt-title { text-align: left !important; }
+  body .lt-photo .ethr, body .lt-photo .ethr-clip { display: none; }
+}
