@@ -30,7 +30,7 @@
   assign only = section.settings.only
   assign one_all = section.settings.one_per_product
   case collection.handle
-    when 'blankets', 'cushion-covers', 'knitted-bag', 'accessories'
+    when 'blankets', 'cushion-covers', 'knitted-bag', 'accessories', 'pillow-talk', 'happy-habitat', 'xmas-collection', 'thoughtful-gifts'
       assign one_all = true
   endcase
   if collection.handle == 'all' and section.settings.mode == 'all' and section.settings.only == 'all' and section.settings.source == blank
