@@ -21,18 +21,7 @@
   endfor
   assign t_search = 'echo.main_collection.search' | t
   assign occs = section.blocks | where: 'type', 'occasion'
-  assign start = section.settings.start_tab | strip | downcase
   assign start_key = 'all'
-  if start == 'popular-gifts'
-    assign start_key = 'pop'
-  elsif start != blank
-    for b in occs
-      assign bslug = b.settings.title | handleize
-      if bslug == start
-        assign start_key = 'o' | append: forloop.index
-      endif
-    endfor
-  endif
   assign base_url = page.url | default: request.path
 -%}
 <style>
@@ -112,8 +101,8 @@
     </div>
     <nav class="gl-tabs" id="tabs" aria-label="{{ section.settings.heading | escape }}">
       <a href="{{ base_url }}#tabs" data-tab="all"{% if start_key == 'all' %} aria-current="page"{% endif %}>{{ 'echo.common.shop_all' | t }}</a>
-      <a href="{{ base_url }}?view=popular-gifts#tabs" data-tab="pop"{% if start_key == 'pop' %} aria-current="page"{% endif %}>{{ 'echo.gift.popular_gifts' | t }}</a>
-      {%- for b in occs -%}{%- assign bslug = b.settings.title | handleize -%}{%- assign okey = 'o' | append: forloop.index -%}<a href="{{ base_url }}?view={{ bslug }}#tabs" data-tab="o{{ forloop.index }}"{% if start_key == okey %} aria-current="page"{% endif %} {{ b.shopify_attributes }}>{{ b.settings.title }}</a>{%- endfor -%}
+      <a href="{{ base_url }}?tab=popular-gifts#tabs" data-tab="pop" data-slug="popular-gifts"{% if start_key == 'pop' %} aria-current="page"{% endif %}>{{ 'echo.gift.popular_gifts' | t }}</a>
+      {%- for b in occs -%}{%- assign bslug = b.settings.title | handleize -%}{%- assign okey = 'o' | append: forloop.index -%}<a href="{{ base_url }}?tab={{ bslug }}#tabs" data-tab="o{{ forloop.index }}" data-slug="{{ bslug }}"{% if start_key == okey %} aria-current="page"{% endif %} {{ b.shopify_attributes }}>{{ b.settings.title }}</a>{%- endfor -%}
     </nav>
   </div>
 </section>
@@ -190,9 +179,17 @@
     var chips = main.querySelector('[data-chips]');
     var lastBtn = main.querySelector('[data-last]');
     var empty = main.querySelector('[data-empty]');
-    var startTab = {{ start_key | json }};
+    var startTab = 'all';
     var baseUrl = {{ base_url | json }};
     var state = { tab: startTab, last: false, sort: 'featured' };
+    function tabFromUrl() {
+      var q = new URLSearchParams(window.location.search);
+      var want = (q.get('tab') || q.get('view') || '').toLowerCase();
+      var key = 'all';
+      tabs.forEach(function (t) { if (want && t.getAttribute('data-slug') === want) key = t.getAttribute('data-tab'); });
+      return key;
+    }
+    startTab = state.tab = tabFromUrl();
     var labels = {
       last: {{ 'echo.main_collection.final_pieces_only' | t | json }}
     };
@@ -213,6 +210,7 @@
     }
     function apply() {
       var shown = 0;
+      tabs.forEach(function (t) { if (t.getAttribute('data-tab') === state.tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
       cards.forEach(function (c) {
         var ok = (c.getAttribute('data-tabs') || '').indexOf(',' + state.tab + ',') > -1;
         if (ok && state.last && c.getAttribute('data-state') !== 'last') ok = false;
@@ -231,11 +229,21 @@
       empty.hidden = shown > 0;
       grid.hidden = shown === 0;
     }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        state.tab = t.getAttribute('data-tab');
+        if (window.history && history.pushState) history.pushState({ tab: state.tab }, '', t.getAttribute('href'));
+        apply();
+      });
+    });
+    window.addEventListener('popstate', function () { state.tab = tabFromUrl(); apply(); });
     lastBtn.addEventListener('click', function () { state.last = !state.last; apply(); });
     chips.addEventListener('click', function (e) { if (e.target.closest('[data-chip-last]')) { state.last = false; apply(); } });
     main.querySelectorAll('[data-sort]').forEach(function (r) { r.addEventListener('change', function () { state.sort = r.value; sortCards(); }); });
     main.querySelector('[data-clear]').addEventListener('click', function () {
-      state.tab = startTab; state.last = false; state.sort = 'featured';
+      state.last = false; state.sort = 'featured';
       var f = main.querySelector('[data-sort][value="featured"]'); if (f) f.checked = true;
       sortCards(); apply();
     });
@@ -251,7 +259,6 @@
     { "type": "text", "id": "crumb_current", "label": "Breadcrumb: this page", "default": "Gifts" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Choose Your Piece" },
     { "type": "collection", "id": "collection", "label": "Products to choose from", "info": "Empty = all products" },
-    { "type": "text", "id": "start_tab", "label": "Open on this tab", "info": "Empty = Shop all. Use popular-gifts or the tab name in lowercase with dashes (housewarming, hot-gift, christmas, gift-card). Each tab has its own page link (?view=...) with a template that sets this." },
     { "type": "product_list", "id": "popular", "label": "Popular gifts (the Popular Gifts tab)", "limit": 24 },
     { "type": "range", "id": "pad_bottom", "label": "Space below the list", "min": 0, "max": 160, "step": 10, "default": 80, "unit": "px" }
   ],
