@@ -33,7 +33,7 @@
   endcapture
   assign alt = i[8] | append: ', ' | append: i[5]
 -%}
-<a class="card" href="{{ routes.root_url }}products/{{ product.handle }}" data-family="{{ fams }}" data-state="{{ state }}" data-price="{{ product.price }}" data-handle="{{ product.handle }}" data-group="{{ grp }}"{% if state == 'sold' %} style="opacity:.6"{% endif %}>
+<a class="card" href="{{ routes.root_url }}products/{{ product.handle }}" data-family="{{ fams }}" data-cat="{{ i[0] }}" data-state="{{ state }}" data-price="{{ product.price }}" data-handle="{{ product.handle }}" data-group="{{ grp }}"{% if state == 'sold' %} style="opacity:.6"{% endif %}>
   {%- if product.featured_media -%}
     {%- render 'echo-pack-pic', product: product, alt: alt, eager: eager, sizes: '(min-width: 1240px) 300px, (min-width: 720px) 33vw, 50vw' -%}
   {%- elsif state == 'sold' -%}
