@@ -878,6 +878,7 @@
       "date_old_to_new": "Dato, gammel til ny",
       "featured": "Anbefalede",
       "filters_and_sort": "Filtre & sortering",
+      "show_results": "Vis {{ count }} produkter",
       "final_pieces_hint": "Vis designs med færre end 5 stykker tilbage",
       "final_pieces_only": "Kun de sidste stykker",
       "newest_editions": "Nyeste udgaver",

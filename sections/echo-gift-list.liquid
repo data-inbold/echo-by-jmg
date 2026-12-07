@@ -149,6 +149,7 @@
         <div class="fl-body"><button class="fl-chk" type="button" data-last aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>{{ 'echo.main_collection.final_pieces_only' | t }}</b><small>{{ 'echo.main_collection.final_pieces_hint' | t }}</small></span></button></div>
       </details>
       <hr>
+          <div class="fl-foot"><button class="btn" type="button" data-fl-close data-fl-show data-tpl="{{ 'echo.main_collection.show_results' | t: count: '{n}' | escape }}">{{ 'echo.main_collection.show_results' | t: count: 0 }}</button></div>
     </aside>
     <div style="min-width:0">
       <div class="fl-bar"><button class="btn ghost" type="button" data-fl-open aria-haspopup="dialog">{{ 'echo.main_collection.filters_and_sort' | t }}</button></div>

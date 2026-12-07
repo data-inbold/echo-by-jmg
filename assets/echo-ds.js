@@ -31,10 +31,23 @@
   function open() {
     var fl = sheet(); if (!fl) return;
     if (!scrim) { scrim = document.createElement('div'); scrim.className = 'fl-scrim'; document.body.appendChild(scrim); scrim.addEventListener('click', close); }
+    [].forEach.call(fl.querySelectorAll('details'), function (d) { d.open = true; });
+    showCount();
     fl.classList.add('is-open'); scrim.classList.add('is-open');
     document.documentElement.classList.add('fl-lock');
     fl.setAttribute('role', 'dialog'); fl.setAttribute('aria-modal', 'true'); fl.setAttribute('tabindex', '-1'); fl.focus();
   }
+  /* the button's label: Show N products, N = the cards left after the filters */
+  function showCount() {
+    var fl = sheet(); if (!fl) return;
+    var b = fl.querySelector('[data-fl-show]'); if (!b) return;
+    var grid = document.querySelector('[data-shop-grid], [data-grid]');
+    var n = 0;
+    if (grid) [].forEach.call(grid.querySelectorAll('a.card'), function (c) { if (!c.hasAttribute('data-hidden') && !c.hidden && c.offsetParent !== null) n++; });
+    b.textContent = (b.getAttribute('data-tpl') || '{n}').replace('{n}', n);
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.fl')) setTimeout(showCount, 80); });
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.fl')) setTimeout(showCount, 80); });
   function close() {
     var fl = sheet(); if (!fl) return;
     fl.classList.remove('is-open'); if (scrim) scrim.classList.remove('is-open');
