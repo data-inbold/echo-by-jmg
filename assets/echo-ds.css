@@ -723,3 +723,12 @@
   body .lt-title { text-align: left !important; }
   body .lt-photo .ethr, body .lt-photo .ethr-clip { display: none; }
 }
+
+/* Milestones (1946, 1985, 2026) on phones: a vertical line on the left with a dot at every year */
+@media (max-width: 44.9375rem) {
+  body .lt-time { position: relative; padding-left: var(--space-10); padding-block: var(--space-2) 0; gap: var(--space-8); }
+  body .lt-time::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 3px; background: var(--bd-strong); }
+  body .lt-col { position: relative; }
+  body .lt-col::before { content: ""; position: absolute; left: calc(-1 * var(--space-10) + 1px); top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--bd-strong); }
+  body .lt-year { font-style: normal; font-weight: 400; font-size: var(--fs-h3, 1.5rem); }
+}
