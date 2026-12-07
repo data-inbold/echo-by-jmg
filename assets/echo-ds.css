@@ -586,6 +586,10 @@
   body .echo-tband-log .r .dt { grid-area: dt; display: block; text-align: right; font-weight: 400; color: var(--txt-muted); }
   body .echo-tband-log .r > span:nth-child(2) { grid-area: fibre; }
   body .echo-tband-log .r .kg { grid-area: kg; text-align: right; }
+  body .echo-tband-log .fb { display: block; }
+  body .echo-tband-log .fb::after { content: none !important; }
+  body .echo-tband-log .r { border-bottom: 1px solid var(--bd-default); }
+  body .echo-tband-log .r:last-child { border-bottom: 0; }
   @media (min-width: 48rem) {
     body .echo-tband .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     body .echo-tband .stat { flex-direction: column; text-align: center; gap: var(--space-3); }
@@ -594,6 +598,8 @@
     body .echo-tband-log .r > * { padding: 8px; }
     body .echo-tband-log .r .id, body .echo-tband-log .r .dt, body .echo-tband-log .r > span:nth-child(2), body .echo-tband-log .r .kg { grid-area: auto; }
     body .echo-tband-log .r .kg { text-align: right; }
+    body .echo-tband-log .fb { display: inline; }
+    body .echo-tband-log .fb:not(:last-child)::after { content: ", " !important; }
     body .echo-tband-log .r .dt { text-align: right; }
   }
   /* tracker page numbers: same layout as the Home numbers band (one stat a row, icon left; four across from tablet) */
