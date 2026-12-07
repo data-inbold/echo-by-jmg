@@ -673,3 +673,8 @@
   body .ds-count .tot { color: var(--txt-disabled); }
   body .pg-arrows, body section[id^="clips-"] .cl-arrows { display: none; }
 }
+
+/* Text + photo sections (Our Story on Home): the photo stays inside the page margins on phones, no longer edge to edge */
+@media (max-width: 54.9375rem) {
+  body .split.split--bleed > .ph, body .split.split--bleed > .ethr-host { width: 100% !important; max-width: 100% !important; margin-inline: 0 !important; }
+}
