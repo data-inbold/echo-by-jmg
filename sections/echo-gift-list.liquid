@@ -19,8 +19,31 @@
   for p in section.settings.popular
     assign pop = pop | append: p.handle | append: ','
   endfor
+  if section.settings.popular_collection != blank
+    for p in section.settings.popular_collection.products
+      assign pop = pop | append: p.handle | append: ','
+    endfor
+  endif
   assign t_search = 'echo.main_collection.search' | t
   assign occs = section.blocks | where: 'type', 'occasion'
+  assign occ_lists = ''
+  for b in occs
+    assign one = ','
+    for q in b.settings.products
+      assign one = one | append: q.handle | append: ','
+    endfor
+    if b.settings.collection != blank
+      for q in b.settings.collection.products
+        assign one = one | append: q.handle | append: ','
+      endfor
+    endif
+    if forloop.first
+      assign occ_lists = one
+    else
+      assign occ_lists = occ_lists | append: '|' | append: one
+    endif
+  endfor
+  assign occ_arr = occ_lists | split: '|'
   assign start_key = 'all'
   assign base_url = page.url | default: request.path
 -%}
@@ -134,7 +157,8 @@
         {%- assign idx = 0 -%}
         {%- assign nsrc = occs.size | plus: 1 -%}
         {%- capture dups -%}{%- render 'echo-dups', list: list -%}{%- endcapture -%}
-        {%- for p in list limit: 250 -%}
+        {%- paginate collections.all.products by 250 -%}
+        {%- for p in collections.all.products -%}
           {%- assign hk = ',' | append: p.handle | append: ',' -%}
           {%- if seen contains hk or dups contains hk -%}{%- continue -%}{%- endif -%}
           {%- assign group = hk -%}
@@ -150,7 +174,7 @@
           {%- endfor -%}
           {%- for b in occs -%}
             {%- assign oi = forloop.index -%}
-            {%- capture ohs -%},{%- for q in b.settings.products -%}{{ q.handle }},{%- endfor -%}{%- endcapture -%}
+            {%- assign ohs = occ_arr[forloop.index0] -%}
             {%- for ph in group_list -%}
               {%- if ph == blank -%}{%- continue -%}{%- endif -%}
               {%- assign pk = ',' | append: ph | append: ',' -%}
@@ -163,6 +187,7 @@
           {%- capture card -%}{%- render 'echo-card', product: p -%}{%- endcapture -%}
           {{ card | replace_first: '<a class="card"', rep }}
         {%- endfor -%}
+        {%- endpaginate -%}
       </div>
       <div class="gl-empty" data-empty hidden>{{ 'echo.collection.no_match' | t }}</div>
     </div>
@@ -260,12 +285,14 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Choose Your Piece" },
     { "type": "collection", "id": "collection", "label": "Products to choose from", "info": "Empty = all products" },
     { "type": "product_list", "id": "popular", "label": "Popular gifts (the Popular Gifts tab)", "limit": 24 },
+    { "type": "collection", "id": "popular_collection", "label": "Popular gifts: add a whole collection (optional)", "info": "All products in this collection also appear in the Popular Gifts tab, next to the products picked above." },
     { "type": "range", "id": "pad_bottom", "label": "Space below the list", "min": 0, "max": 160, "step": 10, "default": 80, "unit": "px" }
   ],
   "blocks": [
     { "type": "occasion", "name": "Occasion tab", "settings": [
       { "type": "text", "id": "title", "label": "Tab name", "default": "Housewarming" },
-      { "type": "product_list", "id": "products", "label": "Products for this occasion", "limit": 24 }
+      { "type": "product_list", "id": "products", "label": "Products for this occasion", "limit": 24 },
+      { "type": "collection", "id": "collection", "label": "Add a whole collection (optional)", "info": "All products in this collection also appear in this tab, next to the products picked above." }
     ] }
   ],
   "presets": [{ "name": "Gift list" }]
