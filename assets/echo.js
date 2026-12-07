@@ -167,7 +167,9 @@
   var shop = { fam: '', last: false, cat: '' };
   var CAT_SLUGS = { blankets: 'blankets', cushions: 'cushions', bags: 'bags', accessories: 'accessories' };
   function catFromUrl() {
-    var q = new URLSearchParams(location.search), v = (q.get('cat') || '').toLowerCase();
+    var q = new URLSearchParams(location.search), v = '';
+    Object.keys(CAT_SLUGS).forEach(function (k) { if (!v && q.has(k)) v = k; });
+    if (!v) v = (q.get('cat') || '').toLowerCase();
     if (!v) { var m = (q.get('view') || '').toLowerCase().match(/-(blankets|cushions|bags|accessories)$/); if (m) v = m[1]; }
     return CAT_SLUGS[v] || '';
   }

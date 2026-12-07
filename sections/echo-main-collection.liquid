@@ -90,10 +90,10 @@
     if section.settings.source == blank
       assign cat_sep = '&'
     endif
-    assign u_tab_blankets = u_tab_all | append: cat_sep | append: 'cat=blankets'
-    assign u_tab_cushions = u_tab_all | append: cat_sep | append: 'cat=cushions'
-    assign u_tab_bags = u_tab_all | append: cat_sep | append: 'cat=bags'
-    assign u_tab_acc = u_tab_all | append: cat_sep | append: 'cat=accessories'
+    assign u_tab_blankets = u_tab_all | append: cat_sep | append: 'blankets'
+    assign u_tab_cushions = u_tab_all | append: cat_sep | append: 'cushions'
+    assign u_tab_bags = u_tab_all | append: cat_sep | append: 'bags'
+    assign u_tab_acc = u_tab_all | append: cat_sep | append: 'accessories'
     assign ct_all = ' data-cat-tab=""'
     assign ct_bl = ' data-cat-tab="blankets"'
     assign ct_cu = ' data-cat-tab="cushions"'
@@ -358,12 +358,15 @@
 </section>
 <script>
   (function () {
+    /* old links: ?view=xmas-blankets and ?cat=blankets become ?blankets */
     var q = new URLSearchParams(location.search), v = (q.get('view') || '').toLowerCase();
     var m = v.match(/^(xmas|pillow-talk-sets|happy-habitat)-(blankets|cushions|bags|accessories)$/);
-    if (!m) return;
-    if (m[1] === 'xmas') q.delete('view'); else q.set('view', m[1]);
-    q.set('cat', m[2]);
-    location.replace(location.pathname + '?' + q.toString());
+    var cat = m ? m[2] : (q.get('cat') || '').toLowerCase();
+    if (!/^(blankets|cushions|bags|accessories)$/.test(cat)) return;
+    if (m) { if (m[1] === 'xmas') q.delete('view'); else q.set('view', m[1]); }
+    q.delete('cat');
+    var rest = q.toString().replace(/=(&|$)/g, '$1');
+    location.replace(location.pathname + '?' + (rest ? rest + '&' : '') + cat);
   })();
   document.addEventListener('change', function (e) {
     var t = e.target;
