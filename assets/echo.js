@@ -197,6 +197,18 @@
     markCatTabs();
   }
 
+  /* hooks for the mobile Filters sheet (assets/echo-ds.js): how many cards a staged choice would show, and applying it */
+  window.echoPreview = function (o) {
+    var grid = $('[data-shop-grid]'); if (!grid) return 0;
+    var n = 0;
+    $$('.card[data-family]', grid).forEach(function (c) {
+      var fams = (c.getAttribute('data-family') || '').split(/\s+/);
+      if ((!shop.fam || fams.indexOf(shop.fam) > -1) && (!o.last || c.getAttribute('data-state') === 'last') && (!shop.cat || c.getAttribute('data-cat') === shop.cat)) n++;
+    });
+    return n;
+  };
+  window.echoApplyFilter = function (o) { shop.last = !!o.last; applyShop(); };
+
   /* ---------- gift finder ---------- */
   var gift = { budget: '', occ: '' };
   function applyGifts() {

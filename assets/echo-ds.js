@@ -32,27 +32,80 @@
     var fl = sheet(); if (!fl) return;
     if (!scrim) { scrim = document.createElement('div'); scrim.className = 'fl-scrim'; document.body.appendChild(scrim); scrim.addEventListener('click', close); }
     [].forEach.call(fl.querySelectorAll('details'), function (d) { d.open = true; });
+    snap = staged(); committed = false;
     showCount();
     fl.classList.add('is-open'); scrim.classList.add('is-open');
     document.documentElement.classList.add('fl-lock');
     fl.setAttribute('role', 'dialog'); fl.setAttribute('aria-modal', 'true'); fl.setAttribute('tabindex', '-1'); fl.focus();
   }
-  /* the button's label: Show N products, N = the cards left after the filters */
+  /* Staged filters: while the sheet is open, ticking a box or choosing a sort only changes the sheet. The page changes when
+     "Show N products" is tapped; closing any other way puts the sheet back as it was. The pages give two hooks:
+     window.echoPreview({ last }) = how many cards would show, window.echoApplyFilter({ last, sort }) = apply them. */
+  var snap = null, committed = false;
+  function isOpen() { var fl = sheet(); return !!(fl && fl.classList.contains('is-open')); }
+  function lastBtn() { var fl = sheet(); return fl && fl.querySelector('[data-last]'); }
+  function radios() { var fl = sheet(); return fl ? [].slice.call(fl.querySelectorAll('input[type="radio"]')) : []; }
+  function staged() {
+    var b = lastBtn(), r = radios().filter(function (x) { return x.checked; })[0];
+    return { last: !!b && b.getAttribute('aria-pressed') === 'true', sort: r ? r.value : '' };
+  }
+  function setStaged(o) {
+    var b = lastBtn(); if (b) b.setAttribute('aria-pressed', o.last ? 'true' : 'false');
+    radios().forEach(function (x) { x.checked = (x.value === o.sort); });
+    showCount();
+  }
+  /* the button's label: Show N products, N = the cards the staged filters would leave */
   function showCount() {
     var fl = sheet(); if (!fl) return;
     var b = fl.querySelector('[data-fl-show]'); if (!b) return;
-    var grid = document.querySelector('[data-shop-grid], [data-grid]');
     var n = 0;
-    if (grid) [].forEach.call(grid.querySelectorAll('a.card'), function (c) { if (!c.hasAttribute('data-hidden') && !c.hidden && c.offsetParent !== null) n++; });
-    b.textContent = (b.getAttribute('data-tpl') || '__N__').replace('__N__', n);
+    if (typeof window.echoPreview === 'function') n = window.echoPreview({ last: staged().last });
+    else {
+      var grid = document.querySelector('[data-shop-grid], [data-grid]');
+      if (grid) [].forEach.call(grid.querySelectorAll('a.card'), function (c) { if (!c.hasAttribute('data-hidden') && !c.hidden && c.offsetParent !== null) n++; });
+    }
+    b.textContent = (b.getAttribute('data-tpl') || '__N__').split('__N__').join(String(n));
   }
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.fl')) setTimeout(showCount, 80); });
-  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.fl')) setTimeout(showCount, 80); });
   function close() {
     var fl = sheet(); if (!fl) return;
+    if (!committed && snap && fl.classList.contains('is-open')) setStaged(snap);
+    committed = false;
     fl.classList.remove('is-open'); if (scrim) scrim.classList.remove('is-open');
     document.documentElement.classList.remove('fl-lock');
   }
+  /* in the sheet (capture phase, before the pages' own handlers): stage instead of applying */
+  window.addEventListener('click', function (e) {
+    if (!isOpen() || !e.target.closest) return;
+    var fl = sheet();
+    var apply = e.target.closest('[data-fl-show]');
+    if (apply) {
+      var st = staged(), sortChanged = snap && st.sort !== snap.sort;
+      committed = true;
+      var r = radios().filter(function (x) { return x.checked; })[0];
+      if (sortChanged && r && r.hasAttribute('data-sort-radio')) {
+        if (typeof window.echoApplyFilter === 'function') window.echoApplyFilter({ last: st.last });
+        var u = new URL(location.href); u.searchParams.set('sort_by', r.value); location.href = u.toString();
+        return;
+      }
+      if (typeof window.echoApplyFilter === 'function') window.echoApplyFilter({ last: st.last, sort: st.sort });
+      return;
+    }
+    if (!fl.contains(e.target)) return;
+    var chip = e.target.closest('[data-chip-last]');
+    var clear = e.target.closest('.fl-clear, [data-clear]');
+    var chk = e.target.closest('[data-last], .fl-tag');
+    if (chip || clear || chk) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var cur = staged(), first = radios()[0];
+      if (chip) setStaged({ last: false, sort: cur.sort });
+      else if (clear) setStaged({ last: false, sort: first ? first.value : cur.sort });
+      else setStaged({ last: !cur.last, sort: cur.sort });
+    }
+  }, true);
+  window.addEventListener('change', function (e) {
+    if (!isOpen() || !e.target.closest || !e.target.closest('.fl')) return;
+    if (e.target.matches && e.target.matches('input[type="radio"]')) { e.stopImmediatePropagation(); showCount(); }
+  }, true);
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-fl-open],[data-fl-close]');
     if (!t) return;

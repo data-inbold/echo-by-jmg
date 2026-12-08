@@ -252,6 +252,18 @@
       var f = main.querySelector('[data-sort][value="featured"]'); if (f) f.checked = true;
       sortCards(); apply();
     });
+    window.echoPreview = function (o) {
+      var n = 0;
+      cards.forEach(function (c) {
+        if ((c.getAttribute('data-tabs') || '').indexOf(',' + state.tab + ',') > -1 && (!o.last || c.getAttribute('data-state') === 'last')) n++;
+      });
+      return n;
+    };
+    window.echoApplyFilter = function (o) {
+      state.last = !!o.last;
+      if (o.sort) { state.sort = o.sort; sortCards(); }
+      apply();
+    };
     apply();
   })();
 </script>
