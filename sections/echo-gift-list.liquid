@@ -10,11 +10,6 @@
   assign t_home = 'echo.common.home' | t
   assign crumb_list = t_home | append: '::' | append: u_home | append: '||' | append: section.settings.crumb_current
   assign col = section.settings.collection
-  if col != blank
-    assign list = col.products
-  else
-    assign list = collections.all.products
-  endif
   assign t_search = 'echo.main_collection.search' | t
   assign occs = section.blocks | where: 'type', 'occasion'
   assign occ_lists = ''
@@ -147,15 +142,14 @@
         {%- assign seen = ',' -%}
         {%- assign idx = 0 -%}
         {%- assign nsrc = occs.size | plus: 1 -%}
-        {%- capture dups -%}{%- render 'echo-dups', list: list -%}{%- endcapture -%}
-        {%- paginate collections.all.products by 250 -%}
-        {%- for p in collections.all.products -%}
+        {%- assign src_col = collections.all -%}
+        {%- if col != blank -%}{%- assign src_col = col -%}{%- endif -%}
+        {%- paginate src_col.products by 250 -%}
+        {%- for p in src_col.products -%}
           {%- assign hk = ',' | append: p.handle | append: ',' -%}
-          {%- if seen contains hk or dups contains hk -%}{%- continue -%}{%- endif -%}
-          {%- assign group = hk -%}
-          {%- for s in p.metafields.custom.linked_products.value -%}{%- assign group = group | append: s.handle | append: ',' -%}{%- assign seen = seen | append: s.handle | append: ',' -%}{%- endfor -%}
+          {%- if seen contains hk -%}{%- continue -%}{%- endif -%}
           {%- assign seen = seen | append: p.handle | append: ',' -%}
-          {%- assign group_list = group | split: ',' -%}
+          {%- assign group_list = p.handle | split: ',' -%}
           {%- assign tabs = ',all,' -%}
           {%- if p.gift_card? -%}{%- assign tabs = ',' -%}{%- endif -%}
           {%- for b in occs -%}
