@@ -26,6 +26,14 @@
     "list": {
       "type": "echo-gift-list",
       "blocks": {
+        "occasion_KpdT7h": {
+          "type": "occasion",
+          "settings": {
+            "title": "Little Joys",
+            "products": [],
+            "collection": "little-joys"
+          }
+        },
         "occasion_1": {
           "type": "occasion",
           "settings": {
@@ -62,6 +70,7 @@
         }
       },
       "block_order": [
+        "occasion_KpdT7h",
         "occasion_1",
         "occasion_3",
         "occasion_4",
