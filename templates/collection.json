@@ -15,7 +15,7 @@
       "settings": {
         "mode": "all",
         "source": "",
-        "one_per_product": false,
+        "one_per_product": true,
         "only": "all",
         "picks": [],
         "crumb": "",
