@@ -738,3 +738,10 @@
   body .lt-col::before { content: ""; position: absolute; left: calc(-1 * var(--space-10) + 1px); top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--bd-strong); }
   body .lt-year { font-style: normal; font-weight: 400; font-size: var(--fs-h3, 1.5rem); }
 }
+
+/* Product rows (Latest designs ...) below desktop: the heading on the left, the SEE ALL link pinned to the right on the same line */
+@media (max-width: 79.9375rem) {
+  body .pg-head { flex-wrap: nowrap; }
+  body .pg-head .pg-left { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: space-between; align-items: center; }
+  body .pg-head .pg-left .link { flex: none; margin-left: auto; white-space: nowrap; }
+}
