@@ -745,3 +745,9 @@
   body .pg-head .pg-left { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: space-between; align-items: center; }
   body .pg-head .pg-left .link { flex: none; margin-left: auto; white-space: nowrap; }
 }
+
+/* Product cards below desktop: a square photo (lifestyle or packshot) fills the whole card, nothing cropped, no padding or margin */
+@media (max-width: 79.9375rem) {
+  body .card .ph.pack, body .gl-grid .card .ph.pack, body .gf-grid .card .ph.pack { aspect-ratio: 1 / 1 !important; padding: 0 !important; background: var(--bg-media); }
+  body .card .ph.pack img, body .gl-grid .card .ph.pack img, body .gf-grid .card .ph.pack img { width: 100%; height: 100%; padding: 0 !important; object-fit: cover; mix-blend-mode: normal; }
+}
