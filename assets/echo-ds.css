@@ -751,3 +751,8 @@
   body .card .ph.pack, body .gl-grid .card .ph.pack, body .gf-grid .card .ph.pack { aspect-ratio: 1 / 1 !important; padding: 0 !important; background: var(--bg-media); }
   body .card .ph.pack img, body .gl-grid .card .ph.pack img, body .gf-grid .card .ph.pack img { width: 100%; height: 100%; padding: 0 !important; object-fit: cover; mix-blend-mode: normal; }
 }
+
+/* Delivery & Return accordion on product pages below desktop: "More about delivery" on its own line under the text */
+@media (max-width: 79.9375rem) {
+  body .pdp-fg details.acc .body > a.link { display: block; width: fit-content; margin-top: var(--space-4); }
+}
