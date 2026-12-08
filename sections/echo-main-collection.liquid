@@ -241,7 +241,7 @@
         </div>
       </details>
       <hr>
-          <div class="fl-foot"><button class="btn" type="button" data-fl-close data-fl-show data-tpl="{{ 'echo.main_collection.show_results' | t: count: '{n}' | escape }}">{{ 'echo.main_collection.show_results' | t: count: 0 }}</button></div>
+          <div class="fl-foot"><button class="btn" type="button" data-fl-close data-fl-show data-tpl="{{ 'echo.main_collection.show_results' | t: count: '__N__' | escape }}">{{ 'echo.main_collection.show_results' | t: count: 0 }}</button></div>
     </aside>
     <div class="stack" style="gap:20px;min-width:0">
     {%- assign src_col = section.settings.source | default: collection -%}

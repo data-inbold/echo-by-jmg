@@ -44,7 +44,7 @@
     var grid = document.querySelector('[data-shop-grid], [data-grid]');
     var n = 0;
     if (grid) [].forEach.call(grid.querySelectorAll('a.card'), function (c) { if (!c.hasAttribute('data-hidden') && !c.hidden && c.offsetParent !== null) n++; });
-    b.textContent = (b.getAttribute('data-tpl') || '{n}').replace('{n}', n);
+    b.textContent = (b.getAttribute('data-tpl') || '__N__').replace('__N__', n);
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.fl')) setTimeout(showCount, 80); });
   document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.fl')) setTimeout(showCount, 80); });
