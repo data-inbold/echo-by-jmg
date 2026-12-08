@@ -756,3 +756,9 @@
 @media (max-width: 79.9375rem) {
   body .pdp-fg details.acc .body > a.link { display: block; width: fit-content; margin-top: var(--space-4); }
 }
+
+/* Text + photo sections (About Us: Yarn Passport, Factory) on phones: the same 40px between the heading, the text, the logos and the button */
+@media (max-width: 79.9375rem) {
+  body .ft-text { gap: var(--space-10) !important; }
+  body .ft-text > * { margin-block: 0 !important; }
+}
