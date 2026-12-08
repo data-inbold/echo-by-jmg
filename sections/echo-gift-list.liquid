@@ -15,16 +15,6 @@
   else
     assign list = collections.all.products
   endif
-  assign t_popular = 'echo.gift.popular_gifts' | t
-  assign pop = ','
-  for p in section.settings.popular
-    assign pop = pop | append: p.handle | append: ','
-  endfor
-  if section.settings.popular_collection != blank
-    for p in section.settings.popular_collection.products
-      assign pop = pop | append: p.handle | append: ','
-    endfor
-  endif
   assign t_search = 'echo.main_collection.search' | t
   assign occs = section.blocks | where: 'type', 'occasion'
   assign occ_lists = ''
@@ -125,7 +115,6 @@
     </div>
     <nav class="gl-tabs" id="tabs" aria-label="{{ section.settings.heading | escape }}">
       <a href="{{ base_url }}#tabs" data-tab="all"{% if start_key == 'all' %} aria-current="page"{% endif %}>{{ 'echo.common.shop_all' | t }}</a>
-      <a href="{{ base_url }}?tab=popular-gifts#tabs" data-tab="pop" data-slug="popular-gifts"{% if start_key == 'pop' %} aria-current="page"{% endif %}>{{ section.settings.popular_label | default: t_popular }}</a>
       {%- for b in occs -%}{%- assign bslug = b.settings.title | handleize -%}{%- assign okey = 'o' | append: forloop.index -%}<a href="{{ base_url }}?tab={{ bslug }}#tabs" data-tab="o{{ forloop.index }}" data-slug="{{ bslug }}"{% if start_key == okey %} aria-current="page"{% endif %} {{ b.shopify_attributes }}>{{ b.settings.title }}</a>{%- endfor -%}
     </nav>
   </div>
@@ -169,11 +158,6 @@
           {%- assign group_list = group | split: ',' -%}
           {%- assign tabs = ',all,' -%}
           {%- if p.gift_card? -%}{%- assign tabs = ',' -%}{%- endif -%}
-          {%- for ph in group_list -%}
-            {%- if ph == blank -%}{%- continue -%}{%- endif -%}
-            {%- assign pk = ',' | append: ph | append: ',' -%}
-            {%- if pop contains pk -%}{%- assign tabs = tabs | append: 'pop,' -%}{%- break -%}{%- endif -%}
-          {%- endfor -%}
           {%- for b in occs -%}
             {%- assign oi = forloop.index -%}
             {%- assign ohs = occ_arr[forloop.index0] -%}
@@ -286,9 +270,6 @@
     { "type": "text", "id": "crumb_current", "label": "Breadcrumb: this page", "default": "Gifts" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Choose Your Piece" },
     { "type": "collection", "id": "collection", "label": "Products to choose from", "info": "Empty = all products" },
-    { "type": "text", "id": "popular_label", "label": "Popular gifts: tab name", "info": "The name shown on the tab. Empty = \"Popular gifts\". The tab's web address stays the same." },
-    { "type": "product_list", "id": "popular", "label": "Popular gifts (the Popular Gifts tab)", "limit": 24 },
-    { "type": "collection", "id": "popular_collection", "label": "Popular gifts: add a whole collection (optional)", "info": "All products in this collection also appear in the Popular Gifts tab, next to the products picked above." },
     { "type": "range", "id": "pad_bottom", "label": "Space below the list", "min": 0, "max": 160, "step": 10, "default": 80, "unit": "px" }
   ],
   "blocks": [
