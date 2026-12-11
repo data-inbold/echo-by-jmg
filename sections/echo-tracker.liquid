@@ -11,6 +11,7 @@
 {%- liquid
   assign total_pieces = 0
   assign open_count = 0
+  assign design_count = 0
   assign total_kg = 0
   assign batch_count = 0
   assign vals = shop.metaobjects.yarn_batch.values
@@ -98,6 +99,7 @@
     assign ed_label = totp[1]
     assign total_pieces = totp[2] | plus: 0
     assign open_count = totp[3] | plus: 0
+    assign design_count = totp[4] | plus: 0
   else
     assign kg_label = settings.echo_rescued_kg
     assign ed_label = settings.echo_editions
@@ -107,6 +109,9 @@
   endcapture
   capture open_fmt
     render 'echo-num', n: open_count
+  endcapture
+  capture designs_fmt
+    render 'echo-num', n: design_count
   endcapture
 -%}
 {%- liquid
@@ -193,7 +198,7 @@
     <span class="yt-vr" aria-hidden="true"></span>
     <div class="yt-stat">{% if section.settings.icon_3 != blank %}<img src="{{ section.settings.icon_3 | asset_url }}" alt="" width="68" height="68" loading="lazy">{% endif %}<div><div class="n" data-stat="pieces">{{ pieces_fmt | strip }}</div><p>{{ section.settings.label_3 }}</p></div></div>
     <span class="yt-vr" aria-hidden="true"></span>
-    <div class="yt-stat">{% if section.settings.icon_4 != blank %}<img src="{{ section.settings.icon_4 | asset_url }}" alt="" width="68" height="68" loading="lazy">{% endif %}<div><div class="n" data-stat="open">{{ open_fmt | strip }}</div><p>{{ section.settings.label_4 }}</p></div></div>
+    <div class="yt-stat">{% if section.settings.icon_4 != blank %}<img src="{{ section.settings.icon_4 | asset_url }}" alt="" width="68" height="68" loading="lazy">{% endif %}<div><div class="n" data-stat="designs" data-n="{{ design_count }}">{{ designs_fmt | strip }}</div><p>{{ section.settings.label_4 }}</p></div></div>
   </div>
 </div></section>
 <section class="yt-log"><div class="wrap stack" style="gap:24px" id="yarn-tracker" data-src="{{ routes.all_products_collection_url }}?view=yarn-data">
@@ -219,7 +224,7 @@
     { "type": "text", "id": "icon_3", "label": "Icon 3 (assets)", "default": "echo-stat-knit.svg" },
     { "type": "text", "id": "label_3", "label": "Label 3", "default": "Numbered pieces" },
     { "type": "text", "id": "icon_4", "label": "Icon 4 (assets)", "default": "echo-stat-pillows.svg" },
-    { "type": "text", "id": "label_4", "label": "Label 4", "default": "Available designs" },
+    { "type": "text", "id": "label_4", "label": "Label 4", "default": "Available designs", "info": "Number of designs on the shop: colourways linked in Linked products count as one, bundle parts (tag bundle-part) and gift cards are left out." },
     { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "pad_top", "label": "Space above", "min": 0, "max": 160, "step": 10, "default": 80, "unit": "px" },
     { "type": "range", "id": "pad_log", "label": "Space above the table", "min": 0, "max": 160, "step": 10, "default": 60, "unit": "px" },

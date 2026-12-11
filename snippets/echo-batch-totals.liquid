@@ -1,5 +1,5 @@
 {%- comment -%}
-  Outputs "KG|BATCHES|PIECES|OPEN" (kg rounded to a whole number and formatted, the others plain whole numbers).
+  Outputs "KG|BATCHES|PIECES|OPEN|DESIGNS" (kg rounded to a whole number and formatted, the others plain whole numbers).
   Source of truth: the Yarn Passport fields on the products shown on the Online Store (custom.yp_batch_id, yp_kg,
   yp_pieces or edition_size), grouped by batch ID. A batch is open when one of its products can still be bought.
   The "Yarn batch" list (Content > Metaobjects) only adds entries ticked Closed whose batch ID no product carries:
@@ -13,10 +13,26 @@
   assign bt_n = 0
   assign bt_pcs = 0
   assign bt_open = 0
+  assign bt_designs = 0
+  assign bt_dseen = ','
 -%}
 {%- paginate collections.all.products by 250 -%}
   {%- for p in collections.all.products -%}
     {%- liquid
+      comment
+        Designs: every product shown on the shop except gift cards and bundle parts (tag bundle-part); colourways
+        linked through custom.linked_products count as one design (same rule as the menu and category tiles).
+      endcomment
+      unless p.gift_card? or p.tags contains 'bundle-part'
+        assign hk = ',' | append: p.handle | append: ','
+        unless bt_dseen contains hk
+          assign bt_designs = bt_designs | plus: 1
+          for sib in p.metafields.custom.linked_products.value
+            assign bt_dseen = bt_dseen | append: sib.handle | append: ','
+          endfor
+          assign bt_dseen = bt_dseen | append: p.handle | append: ','
+        endunless
+      endunless
       assign b = p.metafields.custom.yp_batch_id.value | default: p.metafields.custom.batch_id.value | default: '' | strip
       if b == blank
         continue
@@ -64,5 +80,5 @@
   capture kg_fmt
     render 'echo-num', n: bt_kg
   endcapture
-  echo kg_fmt | strip | append: ' kg|' | append: bt_n | append: '|' | append: bt_pcs | append: '|' | append: bt_open
+  echo kg_fmt | strip | append: ' kg|' | append: bt_n | append: '|' | append: bt_pcs | append: '|' | append: bt_open | append: '|' | append: bt_designs
 -%}
