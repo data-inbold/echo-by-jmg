@@ -1,6 +1,6 @@
 {%- capture echo_out -%}
 {%- comment -%}
-  Gifts as a product list: breadcrumbs, heading with search, tabs (Shop all, Popular gifts, one per occasion, Gift card),
+  Gifts as a product list: breadcrumbs, heading with search, tabs (Shop all, one per occasion, Gift card),
   a filter and sort panel and a three-column grid. The tabs, the "Final pieces only" filter and the sort all work in the browser.
 {%- endcomment -%}
 {%- liquid
@@ -10,17 +10,28 @@
   assign t_home = 'echo.common.home' | t
   assign crumb_list = t_home | append: '::' | append: u_home | append: '||' | append: section.settings.crumb_current
   assign col = section.settings.collection
-  if col != blank
-    assign list = col.products
-  else
-    assign list = collections.all.products
-  endif
-  assign pop = ','
-  for p in section.settings.popular
-    assign pop = pop | append: p.handle | append: ','
-  endfor
   assign t_search = 'echo.main_collection.search' | t
   assign occs = section.blocks | where: 'type', 'occasion'
+  assign occ_lists = ''
+  for b in occs
+    assign one = ','
+    for q in b.settings.products
+      assign one = one | append: q.handle | append: ','
+    endfor
+    if b.settings.collection != blank
+      for q in b.settings.collection.products
+        assign one = one | append: q.handle | append: ','
+      endfor
+    endif
+    if forloop.first
+      assign occ_lists = one
+    else
+      assign occ_lists = occ_lists | append: '|' | append: one
+    endif
+  endfor
+  assign occ_arr = occ_lists | split: '|'
+  assign start_key = 'all'
+  assign base_url = page.url | default: request.path
 -%}
 <style>
   .gl-hero{padding:80px 16px 0}
@@ -41,7 +52,8 @@
   .gl-tabs>*{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:4px 24px;font:300 clamp(18px,1.7vw,24px)/normal var(--display);color:#918C8A;text-decoration:none;white-space:nowrap;background:none;border:0;cursor:pointer;min-height:0}
   @media(min-width:900px){.gl-tabs>*{padding-inline:40px}}
   .gl-tabs>*:hover{color:var(--wine)}
-  .gl-tabs>[aria-pressed="true"]{font-weight:400;color:var(--wine)}
+  .gl-tabs>[aria-pressed="true"],.gl-tabs>[aria-current="page"]{font-weight:400;color:var(--wine)}
+  .gl-tabs{scroll-margin-top:96px}
   .gl-main{padding:40px 16px {{ section.settings.pad_bottom }}px}
   .gl-hero .wrap,.gl-main .wrap{padding-inline:0;max-width:none}
   @media(min-width:720px){.gl-hero,.gl-main{padding-inline:max(80px,calc((100vw - var(--wrap)) / 2 + 80px))}}
@@ -96,10 +108,9 @@
         <input id="gl-q-{{ section.id }}" type="search" name="q" placeholder="{{ 'echo.main_collection.search_placeholder' | t | escape }}" autocomplete="off">
       </form>
     </div>
-    <nav class="gl-tabs" aria-label="{{ section.settings.heading | escape }}">
-      <button type="button" data-tab="all" aria-pressed="true">{{ 'echo.common.shop_all' | t }}</button>
-      <button type="button" data-tab="pop" aria-pressed="false">{{ 'echo.gift.popular_gifts' | t }}</button>
-      {%- for b in occs -%}<button type="button" data-tab="o{{ forloop.index }}" aria-pressed="false" {{ b.shopify_attributes }}>{{ b.settings.title }}</button>{%- endfor -%}
+    <nav class="gl-tabs" id="tabs" aria-label="{{ section.settings.heading | escape }}">
+      <a href="{{ base_url }}#tabs" data-tab="all"{% if start_key == 'all' %} aria-current="page"{% endif %}>{{ 'echo.common.shop_all' | t }}</a>
+      {%- for b in occs -%}{%- assign bslug = b.settings.title | handleize -%}{%- assign okey = 'o' | append: forloop.index -%}<a href="{{ base_url }}?tab={{ bslug }}#tabs" data-tab="o{{ forloop.index }}" data-slug="{{ bslug }}"{% if start_key == okey %} aria-current="page"{% endif %} {{ b.shopify_attributes }}>{{ b.settings.title }}</a>{%- endfor -%}
     </nav>
   </div>
 </section>
@@ -123,6 +134,7 @@
         <div class="fl-body"><button class="fl-chk" type="button" data-last aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>{{ 'echo.main_collection.final_pieces_only' | t }}</b><small>{{ 'echo.main_collection.final_pieces_hint' | t }}</small></span></button></div>
       </details>
       <hr>
+          <div class="fl-foot"><button class="btn" type="button" data-fl-close data-fl-show data-tpl="{{ 'echo.main_collection.show_results' | t: count: '__N__' | escape }}">{{ 'echo.main_collection.show_results' | t: count: 0 }}</button></div>
     </aside>
     <div style="min-width:0">
       <div class="fl-bar"><button class="btn ghost" type="button" data-fl-open aria-haspopup="dialog">{{ 'echo.main_collection.filters_and_sort' | t }}</button></div>
@@ -130,24 +142,19 @@
         {%- assign seen = ',' -%}
         {%- assign idx = 0 -%}
         {%- assign nsrc = occs.size | plus: 1 -%}
-        {%- capture dups -%}{%- render 'echo-dups', list: list -%}{%- endcapture -%}
-        {%- for p in list limit: 250 -%}
+        {%- assign src_col = collections.all -%}
+        {%- if col != blank -%}{%- assign src_col = col -%}{%- endif -%}
+        {%- paginate src_col.products by 250 -%}
+        {%- for p in src_col.products -%}
           {%- assign hk = ',' | append: p.handle | append: ',' -%}
-          {%- if seen contains hk or dups contains hk -%}{%- continue -%}{%- endif -%}
-          {%- assign group = hk -%}
-          {%- for s in p.metafields.custom.linked_products.value -%}{%- assign group = group | append: s.handle | append: ',' -%}{%- assign seen = seen | append: s.handle | append: ',' -%}{%- endfor -%}
+          {%- if seen contains hk -%}{%- continue -%}{%- endif -%}
           {%- assign seen = seen | append: p.handle | append: ',' -%}
-          {%- assign group_list = group | split: ',' -%}
+          {%- assign group_list = p.handle | split: ',' -%}
           {%- assign tabs = ',all,' -%}
           {%- if p.gift_card? -%}{%- assign tabs = ',' -%}{%- endif -%}
-          {%- for ph in group_list -%}
-            {%- if ph == blank -%}{%- continue -%}{%- endif -%}
-            {%- assign pk = ',' | append: ph | append: ',' -%}
-            {%- if pop contains pk -%}{%- assign tabs = tabs | append: 'pop,' -%}{%- break -%}{%- endif -%}
-          {%- endfor -%}
           {%- for b in occs -%}
             {%- assign oi = forloop.index -%}
-            {%- capture ohs -%},{%- for q in b.settings.products -%}{{ q.handle }},{%- endfor -%}{%- endcapture -%}
+            {%- assign ohs = occ_arr[forloop.index0] -%}
             {%- for ph in group_list -%}
               {%- if ph == blank -%}{%- continue -%}{%- endif -%}
               {%- assign pk = ',' | append: ph | append: ',' -%}
@@ -160,6 +167,7 @@
           {%- capture card -%}{%- render 'echo-card', product: p -%}{%- endcapture -%}
           {{ card | replace_first: '<a class="card"', rep }}
         {%- endfor -%}
+        {%- endpaginate -%}
       </div>
       <div class="gl-empty" data-empty hidden>{{ 'echo.collection.no_match' | t }}</div>
     </div>
@@ -176,7 +184,17 @@
     var chips = main.querySelector('[data-chips]');
     var lastBtn = main.querySelector('[data-last]');
     var empty = main.querySelector('[data-empty]');
-    var state = { tab: 'all', last: false, sort: 'featured' };
+    var startTab = 'all';
+    var baseUrl = {{ base_url | json }};
+    var state = { tab: startTab, last: false, sort: 'featured' };
+    function tabFromUrl() {
+      var q = new URLSearchParams(window.location.search);
+      var want = (q.get('tab') || q.get('view') || '').toLowerCase();
+      var key = 'all';
+      tabs.forEach(function (t) { if (want && t.getAttribute('data-slug') === want) key = t.getAttribute('data-tab'); });
+      return key;
+    }
+    startTab = state.tab = tabFromUrl();
     var labels = {
       last: {{ 'echo.main_collection.final_pieces_only' | t | json }}
     };
@@ -197,13 +215,14 @@
     }
     function apply() {
       var shown = 0;
+      tabs.forEach(function (t) { if (t.getAttribute('data-tab') === state.tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
       cards.forEach(function (c) {
         var ok = (c.getAttribute('data-tabs') || '').indexOf(',' + state.tab + ',') > -1;
         if (ok && state.last && c.getAttribute('data-state') !== 'last') ok = false;
         c.hidden = !ok;
         if (ok) shown++;
       });
-      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-tab') === state.tab ? 'true' : 'false'); });
+      
       lastBtn.setAttribute('aria-pressed', state.last ? 'true' : 'false');
       chips.innerHTML = '';
       if (state.last) {
@@ -215,15 +234,36 @@
       empty.hidden = shown > 0;
       grid.hidden = shown === 0;
     }
-    tabs.forEach(function (t) { t.addEventListener('click', function () { state.tab = t.getAttribute('data-tab'); apply(); }); });
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        state.tab = t.getAttribute('data-tab');
+        if (window.history && history.pushState) history.pushState({ tab: state.tab }, '', t.getAttribute('href'));
+        apply();
+      });
+    });
+    window.addEventListener('popstate', function () { state.tab = tabFromUrl(); apply(); });
     lastBtn.addEventListener('click', function () { state.last = !state.last; apply(); });
     chips.addEventListener('click', function (e) { if (e.target.closest('[data-chip-last]')) { state.last = false; apply(); } });
     main.querySelectorAll('[data-sort]').forEach(function (r) { r.addEventListener('change', function () { state.sort = r.value; sortCards(); }); });
     main.querySelector('[data-clear]').addEventListener('click', function () {
-      state.tab = 'all'; state.last = false; state.sort = 'featured';
+      state.last = false; state.sort = 'featured';
       var f = main.querySelector('[data-sort][value="featured"]'); if (f) f.checked = true;
       sortCards(); apply();
     });
+    window.echoPreview = function (o) {
+      var n = 0;
+      cards.forEach(function (c) {
+        if ((c.getAttribute('data-tabs') || '').indexOf(',' + state.tab + ',') > -1 && (!o.last || c.getAttribute('data-state') === 'last')) n++;
+      });
+      return n;
+    };
+    window.echoApplyFilter = function (o) {
+      state.last = !!o.last;
+      if (o.sort) { state.sort = o.sort; sortCards(); }
+      apply();
+    };
     apply();
   })();
 </script>
@@ -236,13 +276,13 @@
     { "type": "text", "id": "crumb_current", "label": "Breadcrumb: this page", "default": "Gifts" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Choose Your Piece" },
     { "type": "collection", "id": "collection", "label": "Products to choose from", "info": "Empty = all products" },
-    { "type": "product_list", "id": "popular", "label": "Popular gifts (the Popular Gifts tab)", "limit": 24 },
     { "type": "range", "id": "pad_bottom", "label": "Space below the list", "min": 0, "max": 160, "step": 10, "default": 80, "unit": "px" }
   ],
   "blocks": [
     { "type": "occasion", "name": "Occasion tab", "settings": [
       { "type": "text", "id": "title", "label": "Tab name", "default": "Housewarming" },
-      { "type": "product_list", "id": "products", "label": "Products for this occasion", "limit": 24 }
+      { "type": "product_list", "id": "products", "label": "Products for this occasion", "limit": 24 },
+      { "type": "collection", "id": "collection", "label": "Add a whole collection (optional)", "info": "All products in this collection also appear in this tab, next to the products picked above." }
     ] }
   ],
   "presets": [{ "name": "Gift list" }]

@@ -878,6 +878,7 @@
       "date_old_to_new": "Date, old to new",
       "featured": "Featured",
       "filters_and_sort": "Filters & sort",
+      "show_results": "Show {{ count }} products",
       "final_pieces_hint": "Show designs with fewer than 5 pieces left",
       "final_pieces_only": "Final pieces only",
       "newest_editions": "Newest editions",

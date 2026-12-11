@@ -434,7 +434,25 @@
   body .fl-x { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; padding: 0; border: 0; background: none; color: var(--txt-default); cursor: pointer; }
   body .fl-scrim.is-open { display: block; position: fixed; inset: 0; z-index: 65; background: rgb(0 0 0 / .3); }
   html.fl-lock { overflow: hidden; }
+  /* sheet content (Figma): title and ×, both sections open with a serif heading, 32px checkboxes and radios, a full-width Show button */
+  body .pl-main > .fl, body .gl-grid-wrap > .fl { max-height: 90dvh; padding: var(--space-6) var(--grid-margin) 0; gap: var(--space-5); background: var(--bg-raised); }
+  body .fl .fl-head b { font: 500 var(--fs-h4)/1.3 var(--font-sans); letter-spacing: 0; color: var(--txt-strong); }
+  body .fl hr { border-top: 1px solid var(--bd-default); }
+  body .fl details > summary { min-height: 44px; font: 400 var(--fs-h4)/1.3 var(--font-heading); color: var(--txt-default); }
+  body .fl details > summary svg { width: 20px; height: 20px; color: var(--txt-muted); }
+  body .fl .fl-body { gap: var(--space-4); padding-top: var(--space-4); padding-bottom: var(--space-2); }
+  body .fl .fl-chk, body .fl .fl-radio { min-height: 48px; gap: var(--space-4); align-items: center; font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-default); }
+  body .fl .fl-chk b, body .fl .fl-chk small { font: 400 var(--fs-lg)/1.6 var(--font-sans); }
+  body .fl .fl-chk .box { width: 32px; height: 32px; border: 2px solid var(--bd-brand); border-radius: 0; }
+  body .fl .fl-chk .box svg { width: 20px; height: 20px; }
+  body .fl .fl-chk[aria-pressed="true"] .box { background: var(--bg-brand); color: var(--txt-on-brand); }
+  body .fl .fl-radio input { width: 32px; height: 32px; border: 1px solid var(--bd-strong); }
+  body .fl .fl-radio input::after { width: 16px; height: 16px; background: var(--bg-brand); }
+  body .fl .fl-radio input:checked { border: 2px solid var(--bd-brand); }
+  body .fl .fl-foot { display: block; position: sticky; bottom: 0; margin-top: auto; padding: var(--space-4) 0 var(--space-5); background: var(--bg-raised); }
+  body .fl .fl-foot .btn { width: 100%; min-height: 56px; background: var(--bg-brand); color: var(--txt-on-brand); border-color: var(--bd-brand); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; font-size: var(--fs-label); }
 }
+.fl-foot { display: none; }
 
 /* =====================================================================
    Product page below desktop (under 1280px): one column, thumbnails row, type roles, accordions
@@ -535,8 +553,8 @@
   /* numbers band: one stat a row with the icon on the left; four in a row from tablet */
   body .stats-icons.section { background: var(--bg-muted); padding-block: var(--space-10); margin-block: var(--space-10); }
   body .stats-icons .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-  body .stats-icons .stat { flex-direction: row; align-items: center; gap: var(--space-8); }
-  body .stats-icons .stat-ic, body .stats-icons .stat-img { width: 80px; height: 80px; flex: none; color: var(--txt-muted); }
+  body .stats-icons .stat { flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 0; }
+  body .stats-icons .stat-ic, body .stats-icons .stat-img { width: 80px; height: 80px; flex: none; margin-right: calc(40% - 80px); color: var(--txt-muted); }
   body .stats-icons .stat .n { font: italic 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
   body .stats-icons .stat p { margin: 0; font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
   body .stats-icons .stats-cta { display: block; margin-top: var(--space-10) !important; }
@@ -555,9 +573,9 @@
   body .echo-tband.band { background: var(--bg-muted); padding-block: var(--space-10); }
   body .echo-tband .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   body .echo-tband .stack { gap: var(--space-8) !important; }
-  body .echo-tband .stat { flex-direction: row; align-items: center; text-align: left; gap: var(--space-8); }
+  body .echo-tband .stat { flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 0; }
   body .echo-tband .stat-t { display: block; }
-  body .echo-tband .stat-img { width: 80px; height: 80px; flex: none; }
+  body .echo-tband .stat-img { width: 80px; height: 80px; flex: none; margin-right: calc(40% - 80px); }
   body .echo-tband .stat .n { font: italic 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
   body .echo-tband .stat p { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
   body .echo-tband hr, body .echo-tband-log .r { border-color: var(--bd-strong); }
@@ -568,21 +586,27 @@
   body .echo-tband-log .r .dt { grid-area: dt; display: block; text-align: right; font-weight: 400; color: var(--txt-muted); }
   body .echo-tband-log .r > span:nth-child(2) { grid-area: fibre; }
   body .echo-tband-log .r .kg { grid-area: kg; text-align: right; }
+  body .echo-tband-log .fb { display: block; }
+  body .echo-tband-log .fb::after { content: none !important; }
+  body .echo-tband-log .r { border-bottom: 1px solid var(--bd-default); }
+  body .echo-tband-log .r:last-child { border-bottom: 0; }
   @media (min-width: 48rem) {
     body .echo-tband .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     body .echo-tband .stat { flex-direction: column; text-align: center; gap: var(--space-3); }
-    body .echo-tband .stat-img { width: 68px; height: 68px; }
+    body .echo-tband .stat-img { width: 68px; height: 68px; margin-right: 0; }
     body .echo-tband-log .r { grid-template-columns: 150px minmax(0, 1fr) 100px 120px; grid-template-areas: none; align-items: center; padding-block: 0; }
     body .echo-tband-log .r > * { padding: 8px; }
     body .echo-tband-log .r .id, body .echo-tband-log .r .dt, body .echo-tband-log .r > span:nth-child(2), body .echo-tband-log .r .kg { grid-area: auto; }
     body .echo-tband-log .r .kg { text-align: right; }
+    body .echo-tband-log .fb { display: inline; }
+    body .echo-tband-log .fb:not(:last-child)::after { content: ", " !important; }
     body .echo-tband-log .r .dt { text-align: right; }
   }
   /* tracker page numbers: same layout as the Home numbers band (one stat a row, icon left; four across from tablet) */
   body .yt-stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding: var(--space-10) var(--space-4); background: var(--bg-muted); }
   body .yt-stats .yt-vr { display: none; }
-  body .yt-stat { flex-direction: row; align-items: center; gap: var(--space-8); }
-  body .yt-stat img { width: 80px; height: 80px; flex: none; }
+  body .yt-stat { flex-direction: row; align-items: center; justify-content: flex-start; gap: 0; }
+  body .yt-stat img { width: 80px; height: 80px; flex: none; margin-right: calc(40% - 80px); }
   body .yt-stat div { text-align: left; }
   body .yt-stat .n { font: italic 300 var(--fs-h2)/1.2 var(--font-heading); color: var(--txt-strong); font-variant-numeric: tabular-nums; white-space: normal; }
   body .yt-stat p { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-default); }
@@ -592,9 +616,9 @@
     body .yt-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     body .yt-stat { flex-direction: column; text-align: center; gap: var(--space-3); }
     body .yt-stat div { text-align: center; }
-    body .yt-stat img { width: 68px; height: 68px; }
+    body .yt-stat img { width: 68px; height: 68px; margin-right: 0; }
     body .stats-icons .stat { flex-direction: column; text-align: center; gap: var(--space-3); }
-    body .stats-icons .stat-ic, body .stats-icons .stat-img { width: 68px; height: 68px; }
+    body .stats-icons .stat-ic, body .stats-icons .stat-img { width: 68px; height: 68px; margin-right: 0; }
     body .stats-icons .stats-cta .btn { width: auto; }
     body .stats-icons .stats-cta { display: flex; justify-content: center; }
   }
@@ -660,4 +684,81 @@
   body .cb-form button::before { content: ""; position: absolute; left: 0; right: 0; bottom: var(--space-2); border-bottom: 1px solid var(--bd-white); }
   body .cb-form button::after { position: absolute; left: calc(100% + var(--space-3)); top: 50%; transform: translateY(-50%); font-size: 1.4em; }
   body .cb-ok, body .cb-err { font: 400 var(--fs-base)/1.6 var(--font-sans); }
+}
+
+/* Slider pager under every swipe row (rule 16), below desktop: round arrow, "1/3", round arrow. Old arrows above the rows are hidden. */
+.ds-pager { display: none; }
+@media (max-width: 79.9375rem) {
+  body .ds-pager { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-6); }
+  body .ds-pager[hidden] { display: none; }
+  body .ds-arrow { width: 56px; height: 56px; padding: 0; border: 1px solid var(--bd-brand); border-radius: 50%; background: transparent; color: var(--txt-brand); display: grid; place-items: center; cursor: pointer; }
+  body .ds-arrow:disabled { color: var(--txt-disabled); border-color: var(--bd-strong); cursor: default; }
+  body .ds-count { display: flex; justify-content: center; min-width: 48px; margin: 0; font: 400 var(--fs-lg)/1.6 var(--font-sans); color: var(--txt-strong); font-variant-numeric: tabular-nums; }
+  body .ds-count .tot { color: var(--txt-disabled); }
+  body .pg-arrows, body section[id^="clips-"] .cl-arrows { display: none; }
+}
+
+/* Text + photo sections (Our Story on Home): the photo stays inside the page margins on phones, no longer edge to edge */
+@media (max-width: 54.9375rem) {
+  body .split.split--bleed > .ph, body .split.split--bleed > .ethr-host { width: 100% !important; max-width: 100% !important; margin-inline: 0 !important; }
+}
+
+/* Product pages below desktop: the breadcrumb sits above the photo; the copy beside the title is hidden there */
+.pdp-crumb-m { display: none; }
+@media (max-width: 79.9375rem) {
+  body .pdp-crumb-m { display: block; }
+  body .pdp-crumb-m .crumbs { padding-top: 0; }
+  body .pdp-head .crumbs { display: none; }
+}
+
+/* Email fields (Cozy Club band, footer, ...): the "Your email" hint clears as soon as the field is active, so the caret sits alone */
+@media (max-width: 79.9375rem) {
+  body input[type="email"]:focus::placeholder, body .cb-form input:focus::placeholder { color: transparent; opacity: 0; }
+}
+
+/* About Us hero on phones and small tablets: title and paragraph balanced and left-aligned, the logo on the left too */
+@media (max-width: 56.1875rem) {
+  body .ah-top { text-align: left; }
+  body .ah-h, body .ah-side p { text-wrap: balance; text-align: left; }
+  body .ah-side { align-items: flex-start; }
+  body .ah-logo { margin-inline: 0; align-self: flex-start; }
+}
+
+/* Letter From Our Founders on phones and small tablets: left-aligned title, no thread lines around the photo */
+@media (max-width: 56.1875rem) {
+  body .lt-title { text-align: left !important; }
+  body .lt-photo .ethr, body .lt-photo .ethr-clip { display: none; }
+}
+
+/* Milestones (1946, 1985, 2026) on phones: a vertical line on the left with a dot at every year */
+@media (max-width: 44.9375rem) {
+  body .lt-time { position: relative; padding-left: var(--space-10); padding-block: var(--space-2) 0; gap: var(--space-8); }
+  body .lt-time::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 3px; background: var(--bd-strong); }
+  body .lt-col { position: relative; }
+  body .lt-col::before { content: ""; position: absolute; left: calc(-1 * var(--space-10) + 1px); top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--bd-strong); }
+  body .lt-year { font-style: normal; font-weight: 400; font-size: var(--fs-h3, 1.5rem); }
+}
+
+/* Product rows (Latest designs ...) below desktop: the heading on the left, the SEE ALL link pinned to the right on the same line */
+@media (max-width: 79.9375rem) {
+  body .pg-head { flex-wrap: nowrap; }
+  body .pg-head .pg-left { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: space-between; align-items: center; }
+  body .pg-head .pg-left .link { flex: none; margin-left: auto; white-space: nowrap; }
+}
+
+/* Product cards below desktop: a square photo (lifestyle or packshot) fills the whole card, nothing cropped, no padding or margin */
+@media (max-width: 79.9375rem) {
+  body .card .ph.pack, body .gl-grid .card .ph.pack, body .gf-grid .card .ph.pack { aspect-ratio: 1 / 1 !important; padding: 0 !important; background: var(--bg-media); }
+  body .card .ph.pack img, body .gl-grid .card .ph.pack img, body .gf-grid .card .ph.pack img { width: 100%; height: 100%; padding: 0 !important; object-fit: cover; mix-blend-mode: normal; }
+}
+
+/* Delivery & Return accordion on product pages below desktop: "More about delivery" on its own line under the text */
+@media (max-width: 79.9375rem) {
+  body .pdp-fg details.acc .body > a.link { display: block; width: fit-content; margin-top: var(--space-4); }
+}
+
+/* Text + photo sections (About Us: Yarn Passport, Factory) on phones: the same 40px between the heading, the text, the logos and the button */
+@media (max-width: 79.9375rem) {
+  body .ft-text { gap: var(--space-10) !important; }
+  body .ft-text > * { margin-block: 0 !important; }
 }

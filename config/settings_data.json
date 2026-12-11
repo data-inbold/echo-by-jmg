@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "echo_preview": true,
     "echo_col_cushions": "cushion-covers",
     "echo_col_bags": "knitted-bag",
     "echo_col_accessories": "accessories",

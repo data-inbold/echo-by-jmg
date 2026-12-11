@@ -30,7 +30,7 @@
   assign only = section.settings.only
   assign one_all = section.settings.one_per_product
   case collection.handle
-    when 'blankets', 'cushion-covers', 'knitted-bag', 'accessories'
+    when 'blankets', 'cushion-covers', 'knitted-bag', 'accessories', 'pillow-talk', 'happy-habitat', 'xmas-collection', 'thoughtful-gifts'
       assign one_all = true
   endcase
   if collection.handle == 'all' and section.settings.mode == 'all' and section.settings.only == 'all' and section.settings.source == blank
@@ -75,16 +75,30 @@
   endcapture
   assign cur_tab = only
   assign u_tab_all = routes.all_products_collection_url
+  assign ct_all = ''
+  assign ct_bl = ''
+  assign ct_cu = ''
+  assign ct_bg = ''
+  assign ct_ac = ''
   if section.settings.tabs_view != blank
     assign tv_col = section.settings.source | default: collection
     assign u_tab_all = tv_col.url
     if section.settings.source == blank
       assign u_tab_all = tv_col.url | append: '?view=' | append: section.settings.tabs_view
     endif
-    assign u_tab_blankets = tv_col.url | append: '?view=' | append: section.settings.tabs_view | append: '-blankets'
-    assign u_tab_cushions = tv_col.url | append: '?view=' | append: section.settings.tabs_view | append: '-cushions'
-    assign u_tab_bags = tv_col.url | append: '?view=' | append: section.settings.tabs_view | append: '-bags'
-    assign u_tab_acc = tv_col.url | append: '?view=' | append: section.settings.tabs_view | append: '-accessories'
+    assign cat_sep = '?'
+    if section.settings.source == blank
+      assign cat_sep = '&'
+    endif
+    assign u_tab_blankets = u_tab_all | append: cat_sep | append: 'blankets'
+    assign u_tab_cushions = u_tab_all | append: cat_sep | append: 'cushions'
+    assign u_tab_bags = u_tab_all | append: cat_sep | append: 'bags'
+    assign u_tab_acc = u_tab_all | append: cat_sep | append: 'accessories'
+    assign ct_all = ' data-cat-tab=""'
+    assign ct_bl = ' data-cat-tab="blankets"'
+    assign ct_cu = ' data-cat-tab="cushions"'
+    assign ct_bg = ' data-cat-tab="bags"'
+    assign ct_ac = ' data-cat-tab="accessories"'
     assign cur_tab = section.settings.cat
   elsif only == 'all'
     case collection.handle
@@ -186,18 +200,18 @@
     </div>
     {%- if intro != blank and collection.handle != 'all' and section.settings.hide_heading != true -%}<p class="pl-intro">{{ intro }}</p>{%- endif -%}
     <nav class="pl-tabs" aria-label="{{ 'echo.common.shop' | t | escape }}">
-      <a href="{{ u_tab_all }}"{% if cur_tab == 'all' %} aria-current="page"{% endif %}>{{ 'echo.common.shop_all' | t }}</a>
+      <a href="{{ u_tab_all }}"{{ ct_all }}{% if cur_tab == 'all' %} aria-current="page"{% endif %}>{{ 'echo.common.shop_all' | t }}</a>
       {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'blankets' -%}
-      <a href="{{ u_tab_blankets }}"{% if cur_tab == 'blankets' %} aria-current="page"{% endif %}>{{ 'echo.common.blankets' | t }}</a>
+      <a href="{{ u_tab_blankets }}"{{ ct_bl }}{% if cur_tab == 'blankets' %} aria-current="page"{% endif %}>{{ 'echo.common.blankets' | t }}</a>
       {%- endif -%}
       {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'cushions' -%}
-      <a href="{{ u_tab_cushions }}"{% if cur_tab == 'cushions' %} aria-current="page"{% endif %}>{{ 'echo.common.cushion_covers' | t }}</a>
+      <a href="{{ u_tab_cushions }}"{{ ct_cu }}{% if cur_tab == 'cushions' %} aria-current="page"{% endif %}>{{ 'echo.common.cushion_covers' | t }}</a>
       {%- endif -%}
       {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'bags' -%}
-      <a href="{{ u_tab_bags }}"{% if cur_tab == 'bags' %} aria-current="page"{% endif %}>{{ 'echo.common.bags' | t }}</a>
+      <a href="{{ u_tab_bags }}"{{ ct_bg }}{% if cur_tab == 'bags' %} aria-current="page"{% endif %}>{{ 'echo.common.bags' | t }}</a>
       {%- endif -%}
       {%- if section.settings.tabs_only == blank or section.settings.tabs_only contains 'accessories' -%}
-      <a href="{{ u_tab_acc }}"{% if cur_tab == 'accessories' %} aria-current="page"{% endif %}>{{ 'echo.common.accessories' | t }}</a>
+      <a href="{{ u_tab_acc }}"{{ ct_ac }}{% if cur_tab == 'accessories' %} aria-current="page"{% endif %}>{{ 'echo.common.accessories' | t }}</a>
       {%- endif -%}
     </nav>
   </div>
@@ -227,6 +241,7 @@
         </div>
       </details>
       <hr>
+          <div class="fl-foot"><button class="btn" type="button" data-fl-close data-fl-show data-tpl="{{ 'echo.main_collection.show_results' | t: count: '__N__' | escape }}">{{ 'echo.main_collection.show_results' | t: count: 0 }}</button></div>
     </aside>
     <div class="stack" style="gap:20px;min-width:0">
     {%- assign src_col = section.settings.source | default: collection -%}
@@ -343,6 +358,17 @@
   </div>
 </section>
 <script>
+  (function () {
+    /* old links: ?view=xmas-blankets and ?cat=blankets become ?blankets */
+    var q = new URLSearchParams(location.search), v = (q.get('view') || '').toLowerCase();
+    var m = v.match(/^(xmas|pillow-talk-sets|happy-habitat)-(blankets|cushions|bags|accessories)$/);
+    var cat = m ? m[2] : (q.get('cat') || '').toLowerCase();
+    if (!/^(blankets|cushions|bags|accessories)$/.test(cat)) return;
+    if (m) { if (m[1] === 'xmas') q.delete('view'); else q.set('view', m[1]); }
+    q.delete('cat');
+    var rest = q.toString().replace(/=(&|$)/g, '$1');
+    location.replace(location.pathname + '?' + (rest ? rest + '&' : '') + cat);
+  })();
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (t && t.hasAttribute && t.hasAttribute('data-sort-radio')) { var u = new URL(location.href); u.searchParams.set('sort_by', t.value); location.href = u.toString(); }

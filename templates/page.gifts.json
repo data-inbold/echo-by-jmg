@@ -13,7 +13,7 @@
     "hero": {
       "type": "echo-gift-hero",
       "settings": {
-        "photo": "shopify://shop_images/gifts-banner.png",
+        "photo": "shopify://shop_images/Cosy_Christmas_Gift_Tabletop_Scene.png",
         "photo_file": "echo-v2-gift.jpg",
         "alt": "A wrapped EchoByJMG gift with a handwritten card",
         "focus": "50% 50%",
@@ -26,53 +26,36 @@
     "list": {
       "type": "echo-gift-list",
       "blocks": {
+        "occasion_KpdT7h": {
+          "type": "occasion",
+          "settings": {
+            "title": "Little Joys",
+            "products": [],
+            "collection": "little-joys"
+          }
+        },
         "occasion_1": {
           "type": "occasion",
           "settings": {
             "title": "Housewarming",
-            "products": [
-              "hills-valleys-throw",
-              "twister-rope-blanket-doe",
-              "rollercoaster-tracks-blanket-linen",
-              "willow-lace-knitted-throw-linen",
-              "verdant-plume-knitted-throw-mortar",
-              "hills-valleys-cushion-cover",
-              "retro-bloom-knitted-cushion-cover",
-              "rollercoaster-tracks-knitted-cushion-cover",
-              "geoplay-crochet-coaster-set",
-              "zigzag-crochet-coaster-set"
-            ]
+            "products": [],
+            "collection": "housewarming"
           }
         },
         "occasion_3": {
           "type": "occasion",
           "settings": {
-            "title": "Hot Gift",
-            "products": [
-              "joyful-pompom-beanie-candy-pink",
-              "rainbow-crossing-knitted-scarf",
-              "star-pop-knitted-bag-dk-royal",
-              "denim-diamond-knitted-tote-1",
-              "booth-ticket-knitted-pcase-red-1",
-              "fun-stripes-knitted-pcase-seaweed",
-              "popcorn-dumpling-knitted-bag-pumpkin",
-              "happy-stripe-knitted-lunch-bag-tomato",
-              "cable-rope-knitted-tote-1"
-            ]
+            "title": "Playful Hearts",
+            "products": [],
+            "collection": "playful-hearts"
           }
         },
         "occasion_4": {
           "type": "occasion",
           "settings": {
-            "title": "Christmas",
-            "products": [
-              "starlight-ornament-knitted-throw",
-              "winter-nest-knitted-blanket-carrot",
-              "festive-baubles-knitted-cushion-cover-ginger",
-              "nordic-forest-knitted-cushion-cover",
-              "festive-pompom-knitted-beanie-oat",
-              "willow-lace-knitted-throw-dark-cherry"
-            ]
+            "title": "Happy Baby",
+            "products": [],
+            "collection": "happy-baby"
           }
         },
         "occasion_LCEjpN": {
@@ -81,30 +64,22 @@
             "title": "Gift Card",
             "products": [
               "egift-card"
-            ]
+            ],
+            "collection": ""
           }
         }
       },
       "block_order": [
+        "occasion_KpdT7h",
         "occasion_1",
         "occasion_3",
         "occasion_4",
         "occasion_LCEjpN"
       ],
       "settings": {
-        "crumb_current": "Gifts",
+        "crumb_current": "Thoughtful Gifts",
         "heading": "Choose Your Piece",
         "collection": "",
-        "popular": [
-          "hills-valleys-throw",
-          "twister-rope-blanket-doe",
-          "hills-valleys-cushion-cover",
-          "cable-rope-knitted-tote-1",
-          "carousel-stripes-knitted-throw-violet-blue",
-          "puff-friends-cushion-cover",
-          "joyful-pompom-beanie-candy-pink",
-          "happy-sunshine-throw-cloud-smoky-mauve"
-        ],
         "pad_bottom": 80
       }
     },

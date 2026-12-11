@@ -324,7 +324,7 @@
         var real = res.rows.filter(function (r) { return r.src !== 'block'; }).slice(0, n);
         if (!real.length) return;
         log.innerHTML = real.map(function (r) {
-          return '<div class="r"><span class="id">' + esc(r.bid) + '</span><span>' + esc(r.fibre || '') + '</span><span class="kg">' +
+          return '<div class="r"><span class="id">' + esc(r.bid) + '</span><span>' + String(r.fibre || '').split(',').map(function (f) { return '<span class="fb">' + esc(f.trim()) + '</span>'; }).join('') + '</span><span class="kg">' +
             fmtKg(r.kg) + '</span><span class="dt">' + (esc(showDate(r.logged)) || '') + '</span></div>';
         }).join('');
       });

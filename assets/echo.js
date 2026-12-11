@@ -164,13 +164,26 @@
   }
 
   /* ---------- collection filters (colour family, last pieces) ---------- */
-  var shop = { fam: '', last: false };
+  var shop = { fam: '', last: false, cat: '' };
+  var CAT_SLUGS = { blankets: 'blankets', cushions: 'cushions', bags: 'bags', accessories: 'accessories' };
+  function catFromUrl() {
+    var q = new URLSearchParams(location.search), v = '';
+    Object.keys(CAT_SLUGS).forEach(function (k) { if (!v && q.has(k)) v = k; });
+    if (!v) v = (q.get('cat') || '').toLowerCase();
+    if (!v) { var m = (q.get('view') || '').toLowerCase().match(/-(blankets|cushions|bags|accessories)$/); if (m) v = m[1]; }
+    return CAT_SLUGS[v] || '';
+  }
+  function markCatTabs() {
+    $$('[data-cat-tab]').forEach(function (a) {
+      if ((a.getAttribute('data-cat-tab') || '') === shop.cat) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
   function applyShop() {
     var grid = $('[data-shop-grid]'); if (!grid) return;
     var cards = $$('.card[data-family]', grid), n = 0, tile = $('.edit-tile', grid);
     cards.forEach(function (c) {
       var fams = (c.getAttribute('data-family') || '').split(/\s+/);
-      var ok = (!shop.fam || fams.indexOf(shop.fam) > -1) && (!shop.last || c.getAttribute('data-state') === 'last');
+      var ok = (!shop.fam || fams.indexOf(shop.fam) > -1) && (!shop.last || c.getAttribute('data-state') === 'last') && (!shop.cat || c.getAttribute('data-cat') === shop.cat);
       if (ok) { c.removeAttribute('data-hidden'); n++; } else c.setAttribute('data-hidden', '');
     });
     if (tile) {
@@ -181,7 +194,20 @@
     var empty = $('[data-shop-empty]'); if (empty) { empty.hidden = n > 0; grid.hidden = n === 0; }
     $$('[data-fam]').forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-fam') === shop.fam) ? 'true' : 'false'); });
     $$('[data-last]').forEach(function (b) { b.setAttribute('aria-pressed', shop.last ? 'true' : 'false'); });
+    markCatTabs();
   }
+
+  /* hooks for the mobile Filters sheet (assets/echo-ds.js): how many cards a staged choice would show, and applying it */
+  window.echoPreview = function (o) {
+    var grid = $('[data-shop-grid]'); if (!grid) return 0;
+    var n = 0;
+    $$('.card[data-family]', grid).forEach(function (c) {
+      var fams = (c.getAttribute('data-family') || '').split(/\s+/);
+      if ((!shop.fam || fams.indexOf(shop.fam) > -1) && (!o.last || c.getAttribute('data-state') === 'last') && (!shop.cat || c.getAttribute('data-cat') === shop.cat)) n++;
+    });
+    return n;
+  };
+  window.echoApplyFilter = function (o) { shop.last = !!o.last; applyShop(); };
 
   /* ---------- gift finder ---------- */
   var gift = { budget: '', occ: '' };
@@ -358,7 +384,21 @@
 
   function init() {
     initHero();
-    if ($('[data-shop-grid]')) applyShop();
+    if ($('[data-shop-grid]')) {
+      if ($('[data-cat-tab]')) {
+        shop.cat = catFromUrl();
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('[data-cat-tab]');
+          if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+          e.preventDefault();
+          shop.cat = a.getAttribute('data-cat-tab') || '';
+          try { history.pushState({ cat: shop.cat }, '', a.getAttribute('href')); } catch (err) { location.href = a.getAttribute('href'); return; }
+          applyShop();
+        });
+        window.addEventListener('popstate', function () { shop.cat = catFromUrl(); applyShop(); });
+      }
+      applyShop();
+    }
     if ($('[data-gift-grid]')) applyGifts();
     if ($('#faq-results')) {
       var m = location.hash.match(/^#topic-(.+)$/);
