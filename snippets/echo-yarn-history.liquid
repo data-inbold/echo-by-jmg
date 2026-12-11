@@ -1,7 +1,7 @@
 {%- comment -%}
-  Hands the "Yarn batch" list (batch id and kg only) to assets/echo-tracker.js, together with the address of the light
-  product feed. The script uses it to keep the totals right: a list entry whose batch ID also has products is
-  replaced by the products' numbers, the others stay as they are. Render it once in any section that shows
+  Hands the closed entries of the "Yarn batch" list (batch id and kg only) to assets/echo-tracker.js, together with
+  the address of the light product feed. Only entries ticked Closed count (batches sold out and taken off the shop);
+  a closed entry whose batch ID still has products is replaced by the products' numbers. Render it once in any section that shows
   data-yarn-total numbers. Safe to render more than once on a page (the script reads the first one).
 {%- endcomment -%}
 {%- liquid
@@ -10,6 +10,9 @@
   echo '">['
   assign yh_first = true
   for yb in shop.metaobjects.yarn_batch.values
+    unless yb.closed.value == true
+      continue
+    endunless
     unless yh_first
       echo ','
     endunless

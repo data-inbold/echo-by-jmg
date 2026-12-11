@@ -1,21 +1,68 @@
-{%- comment -%} Outputs "KG|COUNT" (kg rounded to a whole number) from the Yarn batch list, or the Theme settings fallbacks when the list is empty.
-  This is the first paint only: assets/echo-tracker.js then recalculates the numbers from the Yarn Passport fields on the
-  products (feed templates/collection.yarn-totals.liquid), with the list entries that have no products still counted.
-  See snippets/echo-yarn-history.liquid. {%- endcomment -%}
+{%- comment -%}
+  Outputs "KG|BATCHES|PIECES|OPEN" (kg rounded to a whole number and formatted, the others plain whole numbers).
+  Source of truth: the Yarn Passport fields on the products shown on the Online Store (custom.yp_batch_id, yp_kg,
+  yp_pieces or edition_size), grouped by batch ID. A batch is open when one of its products can still be bought.
+  The "Yarn batch" list (Content > Metaobjects) only adds entries ticked Closed whose batch ID no product carries:
+  batches that are sold out and taken off the shop. Every other list entry is ignored.
+  assets/echo-tracker.js recalculates the same numbers in the browser (same rules).
+{%- endcomment -%}
 {%- liquid
-  assign vals = shop.metaobjects.yarn_batch.values
-  if vals.size > 0
-    assign t = 0
-    for yb in vals
-      assign kgv = yb.kg.value | default: 0
-      assign t = t | plus: kgv
-    endfor
-    assign t = t | round
-    capture kg_fmt
-      render 'echo-num', n: t
-    endcapture
-    echo kg_fmt | strip | append: ' kg|' | append: vals.size
-  else
-    echo settings.echo_rescued_kg | append: '|' | append: settings.echo_editions
-  endif
+  assign bt_seen = ','
+  assign bt_open_seen = ','
+  assign bt_kg = 0
+  assign bt_n = 0
+  assign bt_pcs = 0
+  assign bt_open = 0
+-%}
+{%- paginate collections.all.products by 250 -%}
+  {%- for p in collections.all.products -%}
+    {%- liquid
+      assign b = p.metafields.custom.yp_batch_id.value | default: p.metafields.custom.batch_id.value | default: '' | strip
+      if b == blank
+        continue
+      endif
+      assign bk = b | downcase
+      assign key = ',' | append: bk | append: ','
+      assign kgv = p.metafields.custom.yp_kg.value | default: p.metafields.custom.batch_kg.value | default: 0 | plus: 0
+      assign pcv = p.metafields.custom.yp_pieces.value | plus: 0
+      if p.metafields.custom.edition_size.value
+        assign pcv = p.metafields.custom.edition_size.value | plus: 0
+      endif
+      assign bt_kg = bt_kg | plus: kgv
+      assign bt_pcs = bt_pcs | plus: pcv
+      unless bt_seen contains key
+        assign bt_seen = bt_seen | append: bk | append: ','
+        assign bt_n = bt_n | plus: 1
+      endunless
+      if p.available
+        unless bt_open_seen contains key
+          assign bt_open_seen = bt_open_seen | append: bk | append: ','
+          assign bt_open = bt_open | plus: 1
+        endunless
+      endif
+    -%}
+  {%- endfor -%}
+{%- endpaginate -%}
+{%- liquid
+  for yb in shop.metaobjects.yarn_batch.values
+    unless yb.closed.value == true
+      continue
+    endunless
+    assign hb = yb.batch_id.value | default: '' | strip | downcase
+    assign key = ',' | append: hb | append: ','
+    if hb == blank or bt_seen contains key
+      continue
+    endif
+    assign bt_seen = bt_seen | append: hb | append: ','
+    assign bt_n = bt_n | plus: 1
+    assign hkg = yb.kg.value | default: 0
+    assign bt_kg = bt_kg | plus: hkg
+    assign hpc = yb.closed_pieces.value | default: 0
+    assign bt_pcs = bt_pcs | plus: hpc
+  endfor
+  assign bt_kg = bt_kg | round
+  capture kg_fmt
+    render 'echo-num', n: bt_kg
+  endcapture
+  echo kg_fmt | strip | append: ' kg|' | append: bt_n | append: '|' | append: bt_pcs | append: '|' | append: bt_open
 -%}

@@ -1,10 +1,11 @@
 {%- comment -%}
   Rescued yarn tracker (product links in the Became column have no arrows).
-  1. Server side: rows come from the "Yarn batch" list (Content > Metaobjects), newest first. This is the history
-     (closed batches whose products are gone). Until that list has entries, the blocks below are used instead.
+  1. Server side: rows come from the entries of the "Yarn batch" list (Content > Metaobjects) ticked Closed, newest
+     first: batches sold out and taken off the shop. Other entries are ignored. The four numbers come from
+     snippets/echo-batch-totals (products plus closed entries). Until the list has entries, the blocks below are used.
   2. Browser side (assets/echo-tracker.js): the Yarn Passport metafields on the products are read through the
      feed templates/collection.yarn-data.liquid, grouped by batch (kg and pieces added up per product, status from live stock),
-     and shown instead of any list row with the same batch ID. The four numbers at the top are recalculated.
+     and shown as rows (a closed list row with the same batch ID is replaced). The four numbers are recalculated.
   If the script cannot run, the server-rendered rows stay.
 {%- endcomment -%}
 {%- liquid
@@ -21,6 +22,9 @@
     if use_list
       assign keys = ''
       for yb in vals
+        unless yb.closed.value == true
+          continue
+        endunless
         assign dk = yb.logged.value | date: '%Y-%m-%d' | default: '0000-00-00'
         assign keys = keys | append: dk | append: '#' | append: forloop.index0 | append: ','
       endfor
@@ -81,13 +85,19 @@
       endfor
     endif
   endcapture
+  comment
+    The four numbers come from the products (Yarn Passport) plus closed list entries, see snippets/echo-batch-totals.
+    While the list is empty the example blocks and their numbers are used.
+  endcomment
   if use_list
-    assign total_kg = total_kg | round
-    capture kg_fmt
-      render 'echo-num', n: total_kg
+    capture tot
+      render 'echo-batch-totals'
     endcapture
-    assign kg_label = kg_fmt | strip | append: ' kg'
-    assign ed_label = batch_count
+    assign totp = tot | strip | split: '|'
+    assign kg_label = totp[0]
+    assign ed_label = totp[1]
+    assign total_pieces = totp[2] | plus: 0
+    assign open_count = totp[3] | plus: 0
   else
     assign kg_label = settings.echo_rescued_kg
     assign ed_label = settings.echo_editions
@@ -215,7 +225,7 @@
     { "type": "range", "id": "pad_log", "label": "Space above the table", "min": 0, "max": 160, "step": 10, "default": 60, "unit": "px" },
     { "type": "range", "id": "pad_bottom", "label": "Space below the table", "min": 0, "max": 160, "step": 10, "default": 60, "unit": "px" },
     { "type": "text", "id": "note", "label": "Note under table", "default": "[Example figures. The real log is kept by the factory team and updated per batch.]" },
-    { "type": "paragraph", "content": "Batches with products come from the Yarn Passport fields on each product (batch ID, kg, pieces, fibre; optional Logged date), added up per batch and shown live. Older batches whose products are gone are kept in Shopify admin › Content › Metaobjects › Yarn batch. The batch blocks below are only used while that list is empty." }
+    { "type": "paragraph", "content": "Every batch comes from the Yarn Passport fields on the products shown on the Online Store (batch ID, kg, pieces, fibre; optional Logged date), added up per batch. Batches sold out and taken off the shop are kept in Shopify admin › Content › Metaobjects › Yarn batch with Closed ticked; entries not ticked Closed are ignored. The batch blocks below are only used while that list is empty." }
   ],
   "blocks": [
     { "type": "batch", "name": "Batch", "settings": [
