@@ -21,6 +21,9 @@
           assign c_bg = ''
           assign c_ac = ''
           for p in pool limit: 80
+            if p.tags contains 'bundle-part'
+              continue
+            endif
             if p.gift_card? or p.available == false
               continue
             endif

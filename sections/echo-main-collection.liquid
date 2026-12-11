@@ -44,6 +44,9 @@
     assign bl_designs = ','
     assign cu_designs = ','
     for p in collection.products
+      if p.tags contains 'bundle-part'
+        continue
+      endif
       assign dk = p.title | split: ' Knitted' | first | split: ' strikket' | first | split: ' Strikket' | first | handle
       capture pc
         render 'echo-cat', product: p
@@ -258,6 +261,9 @@
             Duplicate products (same name, older copy with fewer images): list only the copy with the most media, so a card opens the product page that has every image.
           endcomment
           for p in src_col.products
+            if p.tags contains 'bundle-part'
+              continue
+            endif
             assign pkey = p.title | handleize | replace: 'smoky', 'smoke'
             for q in src_col.products
               if q.id == p.id
@@ -278,6 +284,9 @@
         endcapture
         capture cards
           for p in src_col.products
+            if p.tags contains 'bundle-part'
+              continue
+            endif
             if p.gift_card?
               continue
             endif

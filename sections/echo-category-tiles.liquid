@@ -25,6 +25,9 @@
             assign plist = collections.all.products
           endif
           for p in plist limit: 250
+            if p.tags contains 'bundle-part'
+              continue
+            endif
             if col == blank
               capture pc
                 render 'echo-cat', product: p

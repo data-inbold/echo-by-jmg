@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  {%- if template.name == 'product' and product.tags contains 'bundle-part' -%}
+    {%- comment -%} Bundle parts (tag bundle-part) are on the Online Store only so the Rescued yarn tracker can count them.
+      They are not sold on their own: keep them out of search engines and send visitors to the search for the product name,
+      where the bundle shows. Not in the theme editor, so the page can still be checked there. {%- endcomment -%}
+    <meta name="robots" content="noindex, nofollow">
+    {%- unless request.design_mode -%}
+      {%- assign bp_q = product.title | url_encode -%}
+      <script>location.replace({{ routes.search_url | append: '?type=product&q=' | append: bp_q | json }});</script>
+    {%- endunless -%}
+  {%- endif -%}
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if settings.favicon != blank -%}
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">

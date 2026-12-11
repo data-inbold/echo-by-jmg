@@ -5,6 +5,9 @@
     assign designs = 0
     assign seen = ','
     for p in collections.all.products limit: 250
+      if p.tags contains 'bundle-part'
+        continue
+      endif
       if p.gift_card?
         continue
       endif

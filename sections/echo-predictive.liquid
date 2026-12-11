@@ -3,7 +3,7 @@
   {%- assign res = predictive_search.resources.products -%}
   <p class="muted">{{ 'echo.common.results_count' | t: count: res.size }}</p>
   <div class="grid g4">
-    {%- for p in res -%}{%- render 'echo-card', product: p -%}{%- endfor -%}
+    {%- for p in res -%}{%- if p.tags contains 'bundle-part' -%}{%- continue -%}{%- endif -%}{%- render 'echo-card', product: p -%}{%- endfor -%}
   </div>
   {%- if res.size > 0 -%}<p style="margin-top:16px"><a class="link" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product">{{ 'echo.predictive.see_all_results' | t }}</a></p>{%- endif -%}
 </div>

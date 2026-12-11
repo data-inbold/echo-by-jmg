@@ -145,6 +145,7 @@
 
   function rowFromBatch(b, logged) {
     var links = b.products.map(function (p) {
+      if (!p.u) return '<span>' + esc(p.n) + '</span>'; // bundle parts: name only, no page to open
       return '<a class="link" href="' + esc(p.u) + '">' + esc(p.n) + '</a>';
     }).join('<br>');
     var html = '<tr data-src="live" data-bid="' + esc(b.id) + '" data-logged="' + esc(logged) + '" data-kg="' + b.kg +

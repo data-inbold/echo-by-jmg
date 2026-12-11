@@ -13,7 +13,7 @@
         <p class="muted">{{ 'echo.common.results_count' | t: count: search.results_count }}</p>
         <div class="grid g4">
           {%- capture dups -%}{%- render 'echo-dups', list: search.results -%}{%- endcapture -%}
-          {%- for r in search.results -%}
+          {%- for r in search.results -%}{%- if r.tags contains 'bundle-part' -%}{%- continue -%}{%- endif -%}
             {%- assign dsk = ',' | append: r.handle | append: ',' -%}
             {%- if r.object_type == 'product' and dups contains dsk -%}{%- continue -%}{%- endif -%}
             {%- if r.object_type == 'product' -%}{%- render 'echo-card', product: r -%}{%- endif -%}

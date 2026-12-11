@@ -38,7 +38,7 @@
     <h2 class="h2">{{ heading }}</h2>
     <div class="grid g4">
       {%- capture dups -%}{%- render 'echo-dups', list: compl -%}{%- endcapture -%}
-      {%- for p in compl -%}
+      {%- for p in compl -%}{%- if p.tags contains 'bundle-part' -%}{%- continue -%}{%- endif -%}
         {%- liquid
           if n >= 4
             break
