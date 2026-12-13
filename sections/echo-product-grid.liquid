@@ -46,6 +46,9 @@
           render 'echo-dups', list: list
         endcapture
         for p in list
+          if p.tags contains 'bundle-part'
+            continue
+          endif
           if n >= section.settings.limit
             break
           endif

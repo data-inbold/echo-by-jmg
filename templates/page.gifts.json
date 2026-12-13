@@ -13,7 +13,7 @@
     "hero": {
       "type": "echo-gift-hero",
       "settings": {
-        "photo": "shopify://shop_images/gifts-banner.png",
+        "photo": "shopify://shop_images/Cosy_Christmas_Gift_Tabletop_Scene.png",
         "photo_file": "echo-v2-gift.jpg",
         "alt": "A wrapped EchoByJMG gift with a handwritten card",
         "focus": "50% 50%",
@@ -77,9 +77,9 @@
         "occasion_LCEjpN"
       ],
       "settings": {
-        "collection": "",
         "crumb_current": "Thoughtful Gifts",
         "heading": "Choose Your Piece",
+        "collection": "",
         "pad_bottom": 80
       }
     },

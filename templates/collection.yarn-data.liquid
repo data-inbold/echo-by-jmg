@@ -3,7 +3,7 @@
   Data feed for the Rescued yarn tracker (assets/echo-tracker.js). Not a visible page.
   Request: /collections/all?view=yarn-data&page=N   (50 products per page, the tracker loads every page)
   Returns JSON with one entry per product that has a Yarn Passport batch (metafield custom.yp_batch_id):
-    h handle, u url, n display name, b batch id, k kg, p pieces made, l pieces left (live stock),
+    h handle, u url (empty for bundle parts, tag bundle-part: they are not sold on their own), n display name, b batch id, k kg, p pieces made, l pieces left (live stock),
     s state (open|last|sold), f fibre, d logged date (optional metafield custom.yp_logged)
   Values come from the echo-pinfo snippet so the tracker, passport cards and this feed always agree.
 {%- endcomment -%}
@@ -27,7 +27,9 @@
   {%- assign f_state = pi[4] | default: '' -%}
   {%- assign f_fibre = pi[13] | default: '' -%}
   {%- assign f_logged = p.metafields.custom.yp_logged.value | default: '' -%}
-  {"h":{{ p.handle | json }},"u":{{ p.url | json }},"n":{{ f_name | json }},"b":{{ f_batch | json }},"k":{{ f_kg | json }},"p":{{ f_pieces | json }},"l":{{ f_left | json }},"s":{{ f_state | json }},"f":{{ f_fibre | json }},"d":{{ f_logged | json }}}
+  {%- assign f_url = p.url -%}
+  {%- if p.tags contains 'bundle-part' -%}{%- assign f_url = '' -%}{%- endif -%}
+  {"h":{{ p.handle | json }},"u":{{ f_url | json }},"n":{{ f_name | json }},"b":{{ f_batch | json }},"k":{{ f_kg | json }},"p":{{ f_pieces | json }},"l":{{ f_left | json }},"s":{{ f_state | json }},"f":{{ f_fibre | json }},"d":{{ f_logged | json }}}
 {%- endfor -%}
 ]}
 {%- endpaginate -%}

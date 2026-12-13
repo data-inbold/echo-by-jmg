@@ -145,7 +145,7 @@
         {%- assign src_col = collections.all -%}
         {%- if col != blank -%}{%- assign src_col = col -%}{%- endif -%}
         {%- paginate src_col.products by 250 -%}
-        {%- for p in src_col.products -%}
+        {%- for p in src_col.products -%}{%- if p.tags contains 'bundle-part' -%}{%- continue -%}{%- endif -%}
           {%- assign hk = ',' | append: p.handle | append: ',' -%}
           {%- if seen contains hk -%}{%- continue -%}{%- endif -%}
           {%- assign seen = seen | append: p.handle | append: ',' -%}

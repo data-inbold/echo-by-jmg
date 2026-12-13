@@ -13,8 +13,8 @@
   assign ed_out = '<span data-yarn-total="batches">' | append: totp[1] | append: '</span>'
   assign tok_pc = '{' | append: 'pieces' | append: '}'
   assign tok_op = '{' | append: 'open' | append: '}'
-  assign pc_out = '<span data-yarn-total="pieces">–</span>'
-  assign op_out = '<span data-yarn-total="open">–</span>'
+  assign pc_out = '<span data-yarn-total="pieces">' | append: totp[2] | append: '</span>'
+  assign op_out = '<span data-yarn-total="open">' | append: totp[3] | append: '</span>'
   assign stats = section.blocks | where: 'type', 'stat'
   assign batches = section.blocks | where: 'type', 'batch'
 -%}

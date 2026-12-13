@@ -145,6 +145,7 @@
 
   function rowFromBatch(b, logged) {
     var links = b.products.map(function (p) {
+      if (!p.u) return '<span>' + esc(p.n) + '</span>'; // bundle parts: name only, no page to open
       return '<a class="link" href="' + esc(p.u) + '">' + esc(p.n) + '</a>';
     }).join('<br>');
     var html = '<tr data-src="live" data-bid="' + esc(b.id) + '" data-logged="' + esc(logged) + '" data-kg="' + b.kg +
@@ -360,6 +361,9 @@
       setStat(page, 'batches', res.stats.batches, fmtNumber);
       setStat(page, 'pieces', res.stats.pieces, fmtNumber);
       setStat(page, 'open', res.stats.open, fmtNumber);
+      // designs: worked out on the server (linked colourways count once), only animated here
+      var dEl = page.querySelector('[data-stat="designs"]');
+      if (dEl) { var dN = parseNum(dEl.getAttribute('data-n')); if (!isNaN(dN)) showNumber(dEl, dN, fmtNumber); }
     }).catch(function () {
       /* keep the server-rendered rows */
     }).then(function () {
