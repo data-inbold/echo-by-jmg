@@ -233,9 +233,9 @@
         "stat_4": {
           "type": "stat",
           "settings": {
+            "icon_file": "echo-stat-pillows.svg",
             "n": "{designs}",
-            "text": "Available designs",
-            "icon_file": "echo-stat-pillows.svg"
+            "text": "Available designs"
           }
         },
         "batch_1": {
