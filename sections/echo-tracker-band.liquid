@@ -15,6 +15,8 @@
   assign tok_op = '{' | append: 'open' | append: '}'
   assign pc_out = '<span data-yarn-total="pieces">' | append: totp[2] | append: '</span>'
   assign op_out = '<span data-yarn-total="open">' | append: totp[3] | append: '</span>'
+  assign tok_ds = '{' | append: 'designs' | append: '}'
+  assign ds_out = '<span data-yarn-total="designs">' | append: totp[4] | append: '</span>'
   assign stats = section.blocks | where: 'type', 'stat'
   assign batches = section.blocks | where: 'type', 'batch'
 -%}
@@ -52,7 +54,7 @@
       {%- if stats.size > 0 -%}
         <div class="stats">
           {%- for b in stats -%}
-            {%- assign n = b.settings.n | replace: tok_kg, kg_out | replace: tok_ed, ed_out | replace: tok_pc, pc_out | replace: tok_op, op_out -%}
+            {%- assign n = b.settings.n | replace: tok_kg, kg_out | replace: tok_ed, ed_out | replace: tok_pc, pc_out | replace: tok_op, op_out | replace: tok_ds, ds_out -%}
             <div class="stat" {{ b.shopify_attributes }}>{% if b.settings.icon_file != blank %}<img class="stat-img" src="{{ b.settings.icon_file | asset_url }}" alt="" width="68" height="68" loading="lazy">{% endif %}<div class="stat-t"><div class="n">{{ n }}</div><p>{{ b.settings.text }}</p></div></div>
           {%- endfor -%}
         </div>
@@ -87,7 +89,7 @@
   ],
   "blocks": [
     { "type": "stat", "name": "Number", "settings": [
-      { "type": "text", "id": "n", "label": "Number", "default": "{kg}", "info": "{kg} = total yarn rescued, {batches} = number of batches, {pieces} = numbered pieces, {open} = available designs, calculated the same way as the tracker page from the Yarn Passport fields on the products plus older batches in the Yarn batch list." },
+      { "type": "text", "id": "n", "label": "Number", "default": "{kg}", "info": "{kg} = total yarn rescued, {batches} = number of batches, {designs} = number of designs on the shop (linked colourways count once), {pieces} = numbered pieces, {open} = available designs, calculated the same way as the tracker page from the Yarn Passport fields on the products plus older batches in the Yarn batch list." },
       { "type": "text", "id": "text", "label": "Text", "default": "yarn rescued" },
       { "type": "text", "id": "icon_file", "label": "Icon file", "info": "File name in assets, for example echo-stat-yarn.svg. Empty = no icon." }
     ] },
