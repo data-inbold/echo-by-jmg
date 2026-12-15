@@ -235,7 +235,7 @@
         "stat_4": {
           "type": "stat",
           "settings": {
-            "n": "{open}",
+            "n": "{designs}",
             "text": "Available designs",
             "icon_file": "echo-stat-pillows.svg"
           }
