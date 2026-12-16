@@ -121,17 +121,17 @@
       <div class="fl-chips" data-chips></div>
       <hr>
       <details open>
+        <summary>{{ 'echo.main_collection.available_stock' | t }}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66 165.66a8 8 0 0 1-11.32 0L128 91.31l-74.34 74.35a8 8 0 0 1-11.32-11.32l80-80a8 8 0 0 1 11.32 0l80 80a8 8 0 0 1 0 11.32Z"/></svg></summary>
+        <div class="fl-body"><button class="fl-chk" type="button" data-last aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>{{ 'echo.main_collection.final_pieces_only' | t }}</b><small>{{ 'echo.main_collection.final_pieces_hint' | t }}</small></span></button></div>
+      </details>
+      <hr>
+      <details open>
         <summary>{{ 'echo.main_collection.sort' | t }}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66 165.66a8 8 0 0 1-11.32 0L128 91.31l-74.34 74.35a8 8 0 0 1-11.32-11.32l80-80a8 8 0 0 1 11.32 0l80 80a8 8 0 0 1 0 11.32Z"/></svg></summary>
         <div class="fl-body" role="radiogroup">
           {%- assign sort_opts = 'featured|price-asc|price-desc|date-asc|date-desc|title-asc|title-desc' | split: '|' -%}
           {%- assign sort_names = 'echo.main_collection.featured|echo.main_collection.price_low_to_high|echo.main_collection.price_high_to_low|echo.main_collection.date_old_to_new|echo.main_collection.date_new_to_old|echo.main_collection.alpha_az|echo.main_collection.alpha_za' | split: '|' -%}
           {%- for o in sort_opts -%}<label class="fl-radio"><input type="radio" name="gl-sort-{{ section.id }}" data-sort value="{{ o }}"{% if forloop.first %} checked{% endif %}>{{ sort_names[forloop.index0] | t }}</label>{%- endfor -%}
         </div>
-      </details>
-      <hr>
-      <details open>
-        <summary>{{ 'echo.main_collection.available_stock' | t }}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66 165.66a8 8 0 0 1-11.32 0L128 91.31l-74.34 74.35a8 8 0 0 1-11.32-11.32l80-80a8 8 0 0 1 11.32 0l80 80a8 8 0 0 1 0 11.32Z"/></svg></summary>
-        <div class="fl-body"><button class="fl-chk" type="button" data-last aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>{{ 'echo.main_collection.final_pieces_only' | t }}</b><small>{{ 'echo.main_collection.final_pieces_hint' | t }}</small></span></button></div>
       </details>
       <hr>
           <div class="fl-foot"><button class="btn" type="button" data-fl-close data-fl-show data-tpl="{{ 'echo.main_collection.show_results' | t: count: '__N__' | escape }}">{{ 'echo.main_collection.show_results' | t: count: 0 }}</button></div>
