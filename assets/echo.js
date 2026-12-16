@@ -53,11 +53,13 @@
     dropKeys().forEach(function (k) {
       var btn = $('[data-act="' + k + '"]', hdr), panel = $('[data-panel="' + k + '"]', hdr);
       if (!btn || !panel) return;
-      btn.addEventListener('mouseenter', function () {
+      /* Shop and About Us are a link plus an arrow (.nav-split): hovering either one opens the dropdown. */
+      var hot = btn.closest('.nav-split') || btn;
+      hot.addEventListener('mouseenter', function () {
         cancel();
         openT = setTimeout(function () { showMenu(k); }, anyOpen() ? 0 : 120);
       });
-      btn.addEventListener('mouseleave', scheduleClose);
+      hot.addEventListener('mouseleave', scheduleClose);
       panel.addEventListener('mouseenter', cancel);
       panel.addEventListener('mouseleave', scheduleClose);
     });
