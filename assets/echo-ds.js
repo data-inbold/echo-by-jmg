@@ -208,3 +208,37 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* The "Filters & sort" bar stays on screen while you scroll (under 1280px).
+   CSS sticky can lose its place inside some phone browsers, so once the bar's own spot
+   scrolls past the header the bar is pinned with position:fixed and a spacer keeps the page from jumping. */
+(function () {
+  var mq = window.matchMedia('(max-width: 79.9375rem)');
+  var root = document.documentElement;
+  function setup(bar) {
+    var sp = document.createElement('div');
+    sp.className = 'fl-bar-sp';
+    sp.hidden = true;
+    bar.parentNode.insertBefore(sp, bar);
+    var pinned = false;
+    function update() {
+      var want = false;
+      if (mq.matches) {
+        var top = root.dataset.nav === 'hidden' ? 0 : 65;
+        var ref = pinned ? sp : bar;
+        want = ref.getBoundingClientRect().top <= top;
+        if (want && bar.getBoundingClientRect().height === 0) want = false;
+      }
+      if (want === pinned) return;
+      pinned = want;
+      if (want) { sp.style.height = bar.offsetHeight + parseFloat(getComputedStyle(bar).marginBottom || 0) + 'px'; sp.hidden = false; }
+      else sp.hidden = true;
+      bar.classList.toggle('is-pinned', want);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+  function init() { [].forEach.call(document.querySelectorAll('.fl-bar'), setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

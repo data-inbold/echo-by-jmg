@@ -426,6 +426,8 @@
   /* the bar that opens the sheet: sticks under the header, and moves to the top while the header is away (rule 25) */
   body .fl-bar { position: sticky; top: 65px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; margin-bottom: var(--space-4); background: var(--bg-default); border-bottom: 1px solid var(--bd-default); transition: top .3s ease; }
   html[data-nav="hidden"] .fl-bar { top: 0; }
+  body .fl-bar.is-pinned { position: fixed; left: 0; right: 0; top: 65px; padding-inline: var(--grid-margin); margin-bottom: 0; }
+  html[data-nav="hidden"] .fl-bar.is-pinned { top: 0; }
   body .fl-bar .btn { min-height: 44px; }
   body .fl-count { font: 400 var(--fs-base)/1.6 var(--font-sans); color: var(--txt-secondary); font-variant-numeric: tabular-nums; }
   /* the filters as a bottom sheet */
