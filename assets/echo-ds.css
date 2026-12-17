@@ -409,10 +409,10 @@
 .fl-bar, .fl-x, .fl-scrim { display: none; }
 @media (max-width: 79.9375rem) {
   /* search field: 58px tall, a bottom line, the line turns 2px on focus (the height stays) */
-  body .pl-search, body .gl-search { height: 58px; box-sizing: border-box; border-bottom: 1px solid var(--txt-default); }
-  body .pl-search:focus-within, body .gl-search:focus-within { border-bottom-width: 2px; }
-  body .pl-search input, body .gl-search input { color: var(--txt-default); }
-  body .pl-search input::placeholder, body .gl-search input::placeholder { color: var(--txt-subtle); }
+  body .pl-search, body .gl-search, body .hp-search { height: 58px; box-sizing: border-box; border-bottom: 1px solid var(--txt-default); }
+  body .pl-search:focus-within, body .gl-search:focus-within, body .hp-search:focus-within { border-bottom-width: 2px; }
+  body .pl-search input, body .gl-search input, body .hp-search input { color: var(--txt-default); }
+  body .pl-search input::placeholder, body .gl-search input::placeholder, body .hp-search input::placeholder { color: var(--txt-subtle); }
   /* tabs: the search field's line sits above, so the tabs keep the line below only (rule 4) */
   body .pl-tabs, body .gl-tabs { border-top: 0; border-bottom: 1px solid var(--bd-strong); padding-block: var(--space-3); margin-top: var(--space-6); overflow-x: auto; scrollbar-width: none; }
   body .pl-tabs a, body .gl-tabs > * { font: 400 var(--fs-h4)/1.3 var(--font-heading); color: var(--txt-subtle); padding: var(--space-1) var(--space-4); min-height: 44px; }
