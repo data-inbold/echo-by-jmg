@@ -227,13 +227,13 @@
       <div class="fl-tags"><button class="fl-tag" type="button" onclick="this.closest('.fl').querySelector('[data-last]').click()">{{ 'echo.main_collection.final_pieces_only' | t }} <span aria-hidden="true">×</span></button></div>
       <hr>
       {%- if mode != 'last' -%}
-      <details>
+      <details open>
         <summary>{{ 'echo.main_collection.available_stock' | t }}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
         <div class="fl-body"><button class="fl-chk" type="button" data-last aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>{{ 'echo.main_collection.final_pieces_only' | t }}</b><small>{{ 'echo.main_collection.final_pieces_hint' | t }}</small></span></button></div>
       </details>
       <hr>
       {%- endif -%}
-      <details>
+      <details open>
         <summary>{{ t_sort_label }}<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg></summary>
         <div class="fl-body" role="radiogroup" aria-label="{{ t_sort_label | escape }}">
           {%- assign sort_opts = 'manual|price-ascending|price-descending|created-ascending|created-descending|title-ascending|title-descending' | split: '|' -%}
