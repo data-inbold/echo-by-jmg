@@ -13,14 +13,15 @@
     "crumbs": {
       "type": "echo-breadcrumbs",
       "settings": {
+        "p1_label": "",
+        "p1_link": "",
+        "p2_label": "",
+        "p2_link": "",
         "current": "Help"
       }
     },
     "main": {
       "type": "echo-help",
-      "settings": {
-        "heading": "Questions & Answers"
-      },
       "blocks": {
         "topic_1": {
           "type": "topic",
@@ -190,7 +191,7 @@
           "type": "q",
           "settings": {
             "q": "What is the latest date I can order to ensure my gifts arrive before Christmas?",
-            "a": "<p>To ensure your pieces arrive in time for the holidays, please place your order by December 19th. During the festive season, carrier volumes are exceptionally high, so we recommend ordering early to avoid any delivery delays.</p>"
+            "a": "<p>To ensure your pieces arrive in time for the holidays, please place your order by 14:00 on December 18th. During the festive season, carrier volumes are exceptionally high, so we recommend ordering early to avoid any delivery delays.</p>"
           }
         }
       },
@@ -220,13 +221,25 @@
         "q_24",
         "q_25",
         "q_26"
-      ]
+      ],
+      "settings": {
+        "heading": "Questions & Answers",
+        "show_alt": false,
+        "contact_text": "Write to hello@echobyjmg.com. We reply within 24 hours on weekdays.",
+        "g1_label": "How to wash a lambswool blanket",
+        "g1_link": "echo:journal/how-to-wash-a-lambswool-blanket",
+        "g2_label": "How to choose a knitted blanket",
+        "g2_link": "echo:journal/how-to-choose-a-knitted-blanket",
+        "g3_label": "The Yarn Passport explained",
+        "g3_link": "echo:passport"
+      }
     },
     "illustration": {
       "type": "echo-illustration",
       "settings": {
         "photo": "echo-sofa-icon.png",
         "alt": "",
+        "bg": "none",
         "width": 126,
         "space_above": 0,
         "space_below": 60
