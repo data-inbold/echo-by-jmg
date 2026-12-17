@@ -138,7 +138,7 @@
           <div class="fl-foot"><button class="btn" type="button" data-fl-close data-fl-show data-tpl="{{ 'echo.main_collection.show_results' | t: count: '__N__' | escape }}">{{ 'echo.main_collection.show_results' | t: count: 0 }}</button></div>
     </aside>
     <div style="min-width:0">
-      <div class="fl-bar"><button class="btn ghost" type="button" data-fl-open aria-haspopup="dialog">{{ 'echo.main_collection.filters_and_sort' | t }}</button></div>
+      <div class="fl-bar"><button class="btn ghost" type="button" data-fl-open aria-haspopup="dialog">{{ 'echo.main_collection.filters_and_sort' | t }}</button><span class="fl-count" aria-live="polite"><span data-gl-count data-one="{{ 'echo.common.results_count' | t: count: 1 | escape }}" data-other="{{ 'echo.common.results_count' | t: count: 2 | escape }}"></span></span></div>
       <div class="gl-grid" data-grid>
         {%- assign seen = ',' -%}
         {%- assign idx = 0 -%}
@@ -232,6 +232,8 @@
         b.innerHTML = labels.last + ' <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>';
         chips.appendChild(b);
       }
+      var rc = main.querySelector('[data-gl-count]');
+      if (rc) { var rt = rc.getAttribute(shown === 1 ? 'data-one' : 'data-other'); rc.textContent = rt ? rt.replace(/\d+/, shown) : shown; }
       empty.hidden = shown > 0;
       grid.hidden = shown === 0;
     }
