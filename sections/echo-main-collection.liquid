@@ -380,8 +380,27 @@
   })();
   document.addEventListener('change', function (e) {
     var t = e.target;
-    if (t && t.hasAttribute && t.hasAttribute('data-sort-radio')) { var u = new URL(location.href); u.searchParams.set('sort_by', t.value); location.href = u.toString(); }
+    if (t && t.hasAttribute && t.hasAttribute('data-sort-radio')) window.echoSortTo(t.value);
   });
+  /* Sorting reloads only the product results, not the whole page: fetch the sorted page, swap the grid, keep the scroll position.
+     If anything goes wrong it falls back to a normal page load. */
+  window.echoSortTo = function (value) {
+    var u = new URL(location.href); u.searchParams.set('sort_by', value);
+    var grid = document.querySelector('[data-shop-grid]');
+    if (!grid || !window.fetch || !window.DOMParser) { location.href = u.toString(); return; }
+    var fail = function () { location.href = u.toString(); };
+    grid.style.transition = 'opacity .2s ease'; grid.style.opacity = '.35'; grid.setAttribute('aria-busy', 'true');
+    fetch(u.toString(), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.text(); }).then(function (html) {
+      var ng = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-shop-grid]');
+      if (!ng) throw new Error('x');
+      grid.innerHTML = ng.innerHTML;
+      try { history.replaceState(history.state, '', u.toString()); } catch (err) {}
+      [].forEach.call(document.querySelectorAll('[data-sort-radio]'), function (x) { x.checked = (x.value === value); });
+      var lastBtn = document.querySelector('[data-last]');
+      if (typeof window.echoApplyFilter === 'function') window.echoApplyFilter({ last: !!lastBtn && lastBtn.getAttribute('aria-pressed') === 'true' });
+      grid.style.opacity = ''; grid.removeAttribute('aria-busy');
+    }).catch(fail);
+  };
 </script>
 
 {% schema %}

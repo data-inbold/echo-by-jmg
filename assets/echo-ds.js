@@ -84,7 +84,8 @@
       var r = radios().filter(function (x) { return x.checked; })[0];
       if (sortChanged && r && r.hasAttribute('data-sort-radio')) {
         if (typeof window.echoApplyFilter === 'function') window.echoApplyFilter({ last: st.last });
-        var u = new URL(location.href); u.searchParams.set('sort_by', r.value); location.href = u.toString();
+        if (typeof window.echoSortTo === 'function') window.echoSortTo(r.value);
+        else { var u = new URL(location.href); u.searchParams.set('sort_by', r.value); location.href = u.toString(); }
         return;
       }
       if (typeof window.echoApplyFilter === 'function') window.echoApplyFilter({ last: st.last, sort: st.sort });
