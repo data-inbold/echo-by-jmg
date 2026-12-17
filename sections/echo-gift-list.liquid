@@ -60,9 +60,10 @@
   .gl-grid-wrap{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
   @media(min-width:80rem){.gl-grid-wrap{grid-template-columns:302px minmax(0,1fr)}}
   .fl{background:#fff;padding:24px;display:flex;flex-direction:column;gap:16px}
-  .fl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+  .fl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;padding-bottom:12px}
   .fl-head b{font:600 16px/1.6 var(--body);letter-spacing:.1em;color:var(--wine)}
-  .fl-clear{border:0;background:transparent;padding:4px 0;border-bottom:1px solid #332C2A;font:600 12px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#332C2A;cursor:pointer;min-height:0}
+  .fl-clear{display:none;border:0;background:transparent;padding:4px 0;border-bottom:1px solid #332C2A;font:600 12px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#332C2A;cursor:pointer;min-height:0}
+  .fl:has([data-last][aria-pressed="true"]) .fl-clear{display:inline-block}
   .fl-chips{display:flex;flex-wrap:wrap;gap:12px}
   .fl-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border:0;border-radius:4px;background:#E9E2DA;font:400 14px/normal var(--body);color:#332C2A;cursor:pointer;min-height:0}
   .fl-chip svg{width:16px;height:16px}
