@@ -382,22 +382,46 @@
     var t = e.target;
     if (t && t.hasAttribute && t.hasAttribute('data-sort-radio')) window.echoSortTo(t.value);
   });
-  /* Sorting reloads only the product results, not the whole page: fetch the sorted page, swap the grid, keep the scroll position.
-     If anything goes wrong it falls back to a normal page load. */
+  /* Sorting happens in the browser, like the Gifts page: the cards already on the page are put in the new order, so it is instant,
+     keeps the scroll position and does not depend on which collection the products were pulled from.
+     "Featured" asks the server for the shop's own order, and only the product results are swapped. */
   window.echoSortTo = function (value) {
     var u = new URL(location.href); u.searchParams.set('sort_by', value);
     var grid = document.querySelector('[data-shop-grid]');
-    if (!grid || !window.fetch || !window.DOMParser) { location.href = u.toString(); return; }
+    var mark = function () { [].forEach.call(document.querySelectorAll('[data-sort-radio]'), function (x) { x.checked = (x.value === value); }); };
+    var done = function () {
+      try { history.replaceState(history.state, '', u.toString()); } catch (err) {}
+      mark();
+      var lastBtn = document.querySelector('[data-last]');
+      if (typeof window.echoApplyFilter === 'function') window.echoApplyFilter({ last: !!lastBtn && lastBtn.getAttribute('aria-pressed') === 'true' });
+    };
+    if (!grid) { location.href = u.toString(); return; }
+    var cards = [].slice.call(grid.querySelectorAll('a.card'));
+    var num = function (c, k) { return parseFloat(c.getAttribute(k)) || 0; };
+    var nm = function (c) { var n = c.querySelector('.name'); return n ? n.textContent.trim() : ''; };
+    var cmp = {
+      'price-ascending': function (a, b) { return num(a, 'data-price') - num(b, 'data-price'); },
+      'price-descending': function (a, b) { return num(b, 'data-price') - num(a, 'data-price'); },
+      'created-ascending': function (a, b) { return num(a, 'data-created') - num(b, 'data-created'); },
+      'created-descending': function (a, b) { return num(b, 'data-created') - num(a, 'data-created'); },
+      'title-ascending': function (a, b) { return nm(a).localeCompare(nm(b), undefined, { sensitivity: 'base' }); },
+      'title-descending': function (a, b) { return nm(b).localeCompare(nm(a), undefined, { sensitivity: 'base' }); }
+    }[value];
+    if (cmp && cards.length && cards[0].hasAttribute('data-created')) {
+      cards.forEach(function (c, i) { if (!c.hasAttribute('data-i')) c.setAttribute('data-i', i); });
+      cards.sort(function (a, b) { return cmp(a, b) || (num(a, 'data-i') - num(b, 'data-i')); });
+      cards.forEach(function (c) { grid.appendChild(c); });
+      done();
+      return;
+    }
+    if (!window.fetch || !window.DOMParser) { location.href = u.toString(); return; }
     var fail = function () { location.href = u.toString(); };
     grid.style.transition = 'opacity .2s ease'; grid.style.opacity = '.35'; grid.setAttribute('aria-busy', 'true');
     fetch(u.toString(), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.text(); }).then(function (html) {
       var ng = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-shop-grid]');
       if (!ng) throw new Error('x');
       grid.innerHTML = ng.innerHTML;
-      try { history.replaceState(history.state, '', u.toString()); } catch (err) {}
-      [].forEach.call(document.querySelectorAll('[data-sort-radio]'), function (x) { x.checked = (x.value === value); });
-      var lastBtn = document.querySelector('[data-last]');
-      if (typeof window.echoApplyFilter === 'function') window.echoApplyFilter({ last: !!lastBtn && lastBtn.getAttribute('aria-pressed') === 'true' });
+      done();
       grid.style.opacity = ''; grid.removeAttribute('aria-busy');
     }).catch(fail);
   };
