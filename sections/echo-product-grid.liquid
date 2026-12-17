@@ -13,7 +13,8 @@
   .pg-track>.card{flex:0 0 calc((100% - 24px)/2);scroll-snap-align:start}
   .pg-track>.card .ph{aspect-ratio:1/1!important}
   .pg-track>.card .ph img{width:100%;height:100%;object-fit:cover}
-  .pg-track>.card .ph.pack img{object-fit:contain}
+  .pg-track>.card .ph.pack{padding:0!important}
+  .pg-track>.card .ph.pack img{object-fit:cover!important;padding:0!important}
   @media(min-width:900px){.pg-track>.card{flex:0 0 calc((100% - 72px)/4)}}
   @media(prefers-reduced-motion:reduce){.pg-track{scroll-behavior:auto}}
   .pg-sec{position:relative}
