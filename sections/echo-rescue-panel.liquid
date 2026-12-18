@@ -22,6 +22,8 @@
   .rp-pt img{width:68px;height:68px;object-fit:contain;display:block}
   .rp-pt b{font:italic 300 clamp(24px,2.2vw,32px)/normal var(--display);color:var(--wine);margin-top:0}
   .rp-pt p{margin:0;font:400 14px/1.6 var(--body);color:#332C2A}
+  /* Titles can wrap to two lines in other languages (e.g. Danish): share the rows so icons, titles and texts stay level across the three points. */
+  @media(min-width:720px){.rp-pts{grid-template-rows:auto auto 1fr;column-gap:24px;row-gap:0}.rp-pt{display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:center;row-gap:0}}
   .rp-hr{height:0;border:0;border-top:1px solid #ABA499;margin:0}
   .rp-stat{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;font:400 16px/1.6 var(--body);color:#332C2A}
   .rp-stat i{font:italic 300 24px/1 var(--display);color:var(--wine)}
