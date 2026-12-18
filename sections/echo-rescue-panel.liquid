@@ -11,8 +11,7 @@
   .rp-box{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
   @media(min-width:960px){.rp-box{grid-template-columns:minmax(0,519px) minmax(0,1fr);align-items:stretch}}
   .rp-photo{position:relative;min-height:340px;background:#d8d0c6}
-  /* Photo is as tall as the text column next to it (the Danish text is longer than the English). */
-  @media(min-width:960px){.rp-photo{min-height:620px}}
+  /* Photo is exactly as tall as the text column next to it, whatever the language. */
   .rp-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ section.settings.focus }}}
   .rp-body{display:flex;flex-direction:column;gap:24px;min-width:0}
   .rp-h{margin:0;font:300 clamp(28px,2.8vw,40px)/normal var(--display);color:var(--wine)}
