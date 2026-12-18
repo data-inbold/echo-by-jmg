@@ -744,7 +744,7 @@
     "date": {
       "day_month_year": "{{ day }}. {{ month }} {{ year }}",
       "month_year": "{{ month }} {{ year }}",
-      "months": "jan,feb,mar,apr,maj,jun,jul,aug,sep,okt,nov,dec"
+      "months": "jan.,feb.,mar.,apr.,maj,jun.,jul.,aug.,sep.,okt.,nov.,dec."
     },
     "discount_box": {
       "applied": "anvendt",
