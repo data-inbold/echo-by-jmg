@@ -891,7 +891,7 @@
     },
     "main_product": {
       "complete_the_set": "Fuldend sættet",
-      "passport_intro": "Dit køb inkluderer et garnpas med oplysningerne nedenfor samt dit stykkes oplagsnummer, som tildeles ved pakning.",
+      "passport_intro": "Dit køb inkluderer et garnpas med oplysningerne nedenfor samt dit produkts limited edition-nummer, som tildeles ved pakning.",
       "discover_more": "Opdag mere",
       "certificates": "Certifikater",
       "our_certificates": "Vores certifikater",
@@ -914,13 +914,13 @@
       "free_delivery": "Gratis levering",
       "edition_of": "Oplag på {{ total }}",
       "only_left_html": "Kun <b>{{ count }}</b> tilbage på lager",
-      "colorway_note": "Denne farvekombination findes kun i denne batch og kan ikke genopfyldes, når den er udsolgt.",
+      "colorway_note": "Denne farvekombination findes kun i dette batch og kommer ikke på lager igen, når den er udsolgt.",
       "edition_sold_out": "Denne udgave er udsolgt",
       "pay_with": "Betal med",
       "add_to_cart": "Læg i kurv",
-      "tick_1": "Bestil inden kl. 14:00 på hverdage for levering på 1 til 2 hverdage",
+      "tick_1": "Bestil inden kl. 14:00 på hverdage for levering inden for 1 til 2 hverdage",
       "tick_2": "Gratis returnering i 14 dage til vores danske adresse",
-      "tick_3": "Ingen pris på følgesedlen, klar til at give",
+      "tick_3": "Ingen pris på følgesedlen, klar til at blive givet som gave",
       "origin_default": "Ubrugt garn reddet fra en modeproduktion på vores fabrik.",
       "bsci_line_html": "Amfori ID 156-020420-000<br>Gælder alle produkter",
       "delivery_text": "Gratis levering i Danmark på 1 til 2 hverdage fra vores danske lager. Gratis returnering inden for 14 dage.",
@@ -967,7 +967,7 @@
       "see_all_results": "Se alle resultater"
     },
     "product": {
-      "edition_left_html": "<b>Oplag på {{ total }} · Kun {{ left }} tilbage på lager</b> Denne farvekombination findes kun i dette parti og kan ikke genopfyldes, når den er udsolgt.",
+      "edition_left_html": "<b>Oplag på {{ total }} · Kun {{ left }} tilbage på lager</b> Denne farvekombination findes kun i dette batch og kommer ikke på lager igen, når den er udsolgt.",
       "faq_title": "Spørgsmål om dette {{ item }}",
       "see_current": "Se aktuelle {{ name }}",
       "sold_out_html": "<b>Oplag på {{ total }} · Denne farvekombination er udsolgt</b>",
@@ -980,7 +980,7 @@
     },
     "product_passport": {
       "about_our_certificates": "Om vores certificeringer",
-      "bsci_compliance": "BSCI-overholdelse",
+      "bsci_compliance": "BSCI-standard",
       "certificates_for_this_product": "Certificeringer for dette produkt",
       "fibre_and_batch": "Garntype & batch",
       "organic_content_standard": "Organic Content Standard",
