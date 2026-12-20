@@ -14,35 +14,35 @@
     "main": {
       "type": "echo-policy-page",
       "settings": {
-        "intro": "Changed your mind? No worries. You have 14 days after receiving your order to request a return. To be eligible for a return, your item must be in its original condition, unworn or unused, with tags attached and in its original packaging. You'll also need your receipt or proof of purchase."
+        "intro": "Changed your mind? No worries. You have 14 days after receiving your order to choose to return an item. To be eligible for a return, the item must be in its original condition, unused, with tags attached, and in its original packaging. You will also need your receipt or proof of purchase."
       },
       "blocks": {
         "q_1": {
           "type": "item",
           "settings": {
             "q": "How to return an item",
-            "a": "<p>Simply email us at <strong>hello@echobyjmg.com</strong> to request a return. If approved, we'll send you a return shipping label and instructions.</p><p>Once you've received the instructions, you can send your return to:<br><strong>Parcel Feeder A/S</strong><br>Midtager 29<br>DK-2605 Brøndby<br>Denmark</p><p>Please note that we cannot accept returns sent without prior approval.</p>"
+            "a": "<p>Simply email us at <strong>hello@echobyjmg.com</strong> about your wish to return an item. We will then send you a return label and instructions.</p><p>Once you have received the instructions, you can send your return to:<br><strong>Parcel Feeder A/S</strong><br>Midtager 29<br>DK-2605 Brøndby<br>Denmark</p><p>Please note that we cannot accept returns that are sent without using the correct return label.</p>"
           }
         },
         "q_2": {
           "type": "item",
           "settings": {
-            "q": "Exceptions and non-returnable items",
-            "a": "<p>We cannot accept returns of perishable goods (such as food, flowers or plants), custom or personalized products, personal care products, hazardous materials, flammable liquids or gases.</p><p>Sale items and gift cards are also non-returnable.</p><p>Not sure if your item is eligible? Feel free to contact us via <strong>hello@echobyjmg.com</strong>.</p>"
+            "q": "Exceptions and items that cannot be returned",
+            "a": "<p>We cannot accept returns of personalized products or gift cards.</p><p>Are you unsure whether your item can be returned? Feel free to contact us at <strong>hello@echobyjmg.com</strong>.</p>"
           }
         },
         "q_3": {
           "type": "item",
           "settings": {
             "q": "Damaged or incorrect items",
-            "a": "<p>Something not quite right with your order? Please check your items when they arrive and contact us immediately if anything is damaged, defective or incorrect. We'll look into it and help make things right.</p>"
+            "a": "<p>Is something wrong with your order? Please check your items as soon as they arrive, and contact us immediately if anything is damaged, defective, or incorrect. We will investigate the matter and help find a solution.</p>"
           }
         },
         "q_4": {
           "type": "item",
           "settings": {
             "q": "Exchanges",
-            "a": "<p>Want something else instead? The quickest way is to return your original item and place a new order once your return is accepted.</p>"
+            "a": "<p>Would you prefer something else instead? The fastest solution is to return the original item and place a new order. Email us to get your return label.</p>"
           }
         },
         "q_5": {
