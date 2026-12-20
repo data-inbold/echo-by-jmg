@@ -330,7 +330,7 @@
             <div class="sub">
             {%- if m_kind == 'shop' -%}
               {%- assign mcard_link = section.settings.mega_card_link -%}{%- if mcard_link == blank -%}{%- capture mcard_link -%}{{ routes.all_products_collection_url }}{%- endcapture -%}{%- endif -%}
-              {%- assign mcl = section.settings.mega_card_label -%}{%- if mcl == blank -%}{%- assign mcl = 'echo.header.latest_design' | t -%}{%- endif -%}
+              {%- assign mcl = section.settings.mega_card_label -%}{%- if mcl == blank -%}{%- assign mcl = 'echo.header.latest_design' | t -%}{%- endif -%}{%- assign mct = section.settings.mega_card_title -%}{%- if mct == blank -%}{%- assign mct = 'echo.header.mega_card_title' | t -%}{%- endif -%}
               {%- if l.links.size > 0 -%}
               {%- for g in l.links limit: 2 -%}
               <div class="mm-grp">
@@ -356,9 +356,9 @@
               </div>
               {%- endif -%}
               <a class="mm-pcard" href="{{ mcard_link }}">
-                {%- if section.settings.mega_card_image != blank -%}{{ section.settings.mega_card_image | image_url: width: 1080 | image_tag: alt: section.settings.mega_card_title, loading: 'lazy', widths: '358, 716, 1080', sizes: '358px' }}{%- else -%}<img src="{{ 'echo-fg-hero-knit.jpg' | asset_url }}" alt="{{ section.settings.mega_card_title | escape }}" width="358" height="179" loading="lazy">{%- endif -%}
+                {%- if section.settings.mega_card_image != blank -%}{{ section.settings.mega_card_image | image_url: width: 1080 | image_tag: alt: mct, loading: 'lazy', widths: '358, 716, 1080', sizes: '358px' }}{%- else -%}<img src="{{ 'echo-fg-hero-knit.jpg' | asset_url }}" alt="{{ mct | escape }}" width="358" height="179" loading="lazy">{%- endif -%}
                 <span class="mm-pcard-label">{{ mcl }}</span>
-                <span class="mm-pcard-foot"><span class="mm-pcard-title">{{ section.settings.mega_card_title }}</span><span class="mm-pcard-go">{{ 'echo.header.view_products' | t }}</span></span>
+                <span class="mm-pcard-foot"><span class="mm-pcard-title">{{ mct }}</span><span class="mm-pcard-go">{{ 'echo.header.view_products' | t }}</span></span>
               </a>
               <a class="mm-shopall" href="{{ routes.all_products_collection_url }}?sort_by=created-descending">{{ 'echo.common.shop_all' | t }}</a>
             {%- elsif m_kind == 'about' and l.links.size > 0 -%}
@@ -436,7 +436,7 @@
     { "type": "text", "id": "about_item", "label": "Menu item with the About dropdown", "info": "The menu item whose title matches this opens the About list (About Us, Yarn Passport, Factory, Tracker, Stories). Empty = none.", "default": "About Us" },
     { "type": "text", "id": "help_item", "label": "Menu item with the Help dropdown", "info": "The menu item whose title matches this opens the Help list (Questions & Answers, Track your order, Returns, and so on). Empty = none.", "default": "Help" },
     { "type": "text", "id": "mega_card_label", "label": "Dropdown card: small label", "info": "Leave empty to use the translated label." },
-    { "type": "text", "id": "mega_card_title", "label": "Dropdown card: product name", "default": "Twisted Rope Knitted Blanket" },
+    { "type": "text", "id": "mega_card_title", "label": "Dropdown card: product name", "info": "Leave empty to use the translated name." },
     { "type": "url", "id": "mega_card_link", "label": "Dropdown card: link", "info": "Empty = all products." },
     { "type": "image_picker", "id": "mega_card_image", "label": "Dropdown card: photo", "info": "About 960 x 464 px (shown at 480 x 232). Empty = a bundled photo." },
     { "type": "text", "id": "util_text", "label": "Top bar text", "info": "Leave empty to use the translated text from the theme language files (English and Danish)." },
