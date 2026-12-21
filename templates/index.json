@@ -410,22 +410,6 @@
         "stat_link": ""
       }
     },
-    "line_section_UjtyLX": {
-      "type": "line-section",
-      "name": "t:blocks.line.name",
-      "settings": {
-        "color_type": "default",
-        "background_color_type": "solid",
-        "background_gradient": "",
-        "background_color": "#FFFFFF",
-        "text_color": "#000000",
-        "layout_margins": "default",
-        "desktop_padding_top": 0,
-        "desktop_padding_bottom": 0,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
-      }
-    },
     "echo_split_cAkYWc": {
       "type": "echo-split",
       "name": "Instafeed header",
@@ -536,7 +520,6 @@
     "story",
     "quotes",
     "gift",
-    "line_section_UjtyLX",
     "echo_split_cAkYWc",
     "179787649622936175",
     "illustration",
