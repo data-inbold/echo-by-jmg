@@ -22,7 +22,7 @@
     "allow_transparent_navigation": true,
     "allow_mobile_transparent_navigation": true,
     "disable_margins": true,
-    "white_space": "spacious",
+    "white_space": "compact",
     "enable_custom_product_grid_gap": true,
     "custom_product_column_gap_desktop": 16,
     "custom_product_row_gap_desktop": 48,

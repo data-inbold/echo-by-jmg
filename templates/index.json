@@ -410,22 +410,83 @@
         "stat_link": ""
       }
     },
+    "rich_text_DkiG4K": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_WCnbgD": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "BE PART OF OUR WORLD",
+            "subheading_size": "body_l_uppercase",
+            "subheading_tag": "p"
+          }
+        },
+        "heading_RA7itj": {
+          "type": "heading",
+          "settings": {
+            "heading": "Everyday with Echo",
+            "heading_size": "default",
+            "heading_tag": "h3",
+            "heading_color": "solid",
+            "heading_gradient": "linear-gradient(90deg, rgba(0, 0, 0, 1) 50%, rgba(101, 101, 101, 1) 100%)"
+          }
+        },
+        "text_rdXnWQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Little moments, thoughtful creations and everyday inspiration. Follow along as our story unfolds.</p>",
+            "dim_text": false,
+            "text_size": "default"
+          }
+        },
+        "button_HeiTY9": {
+          "type": "button",
+          "settings": {
+            "button_label": "Follow us on Instagram",
+            "button_link": "https://www.instagram.com/echobyjmg_official",
+            "target_blank": true,
+            "button_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_WCnbgD",
+        "heading_RA7itj",
+        "text_rdXnWQ",
+        "button_HeiTY9"
+      ],
+      "custom_css": [],
+      "name": "Instafeed Heading",
+      "settings": {
+        "section_width": "wide",
+        "center_text": true,
+        "color_type": "default",
+        "background_color_type": "solid",
+        "background_gradient": "",
+        "background_color": "#FFFFFF",
+        "text_color": "#000000",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
     "179787649622936175": {
       "type": "apps",
       "blocks": {
         "instafeed_app_block_Lj7FmM": {
           "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
           "settings": {
-            "title": "Everyday with Echo",
-            "title_color": "#380F1C",
+            "title": "",
+            "title_color": "#380f1c",
             "title_size_v2": 0,
             "alignment": "center",
             "instafeed_margin_top": 3,
             "instafeed_margin_bottom": 0,
             "instafeed_margin_sides": 0,
-            "show_instagram_link": true,
+            "show_instagram_link": false,
             "link_alignment": "center",
-            "link_color": "#380F1C",
+            "link_color": "#380f1c",
             "background_color": "",
             "feed_id": "",
             "html_area": ""
@@ -435,6 +496,7 @@
       "block_order": [
         "instafeed_app_block_Lj7FmM"
       ],
+      "name": "Instafeed app",
       "settings": {
         "include_margins": true
       }
@@ -473,6 +535,7 @@
     "story",
     "quotes",
     "gift",
+    "rich_text_DkiG4K",
     "179787649622936175",
     "illustration",
     "club"
