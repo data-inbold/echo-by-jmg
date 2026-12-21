@@ -441,7 +441,7 @@
           "type": "heading",
           "settings": {
             "heading": "Everyday with Echo",
-            "heading_size": "default",
+            "heading_size": "heading_m",
             "heading_tag": "h2",
             "heading_color": "solid",
             "heading_gradient": "linear-gradient(90deg, rgba(0, 0, 0, 1) 50%, rgba(101, 101, 101, 1) 100%)"
