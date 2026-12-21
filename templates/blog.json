@@ -117,22 +117,99 @@
         "default_kind": "Guide"
       }
     },
+    "line_section_zGpBFa": {
+      "type": "line-section",
+      "name": "t:blocks.line.name",
+      "settings": {
+        "color_type": "default",
+        "background_color_type": "solid",
+        "background_gradient": "",
+        "background_color": "#FFFFFF",
+        "text_color": "#000000",
+        "layout_margins": "enable",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "rich_text_Wmw34e": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_niLA6q": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "BEYOND OUR CREATIONS",
+            "subheading_size": "label_font_uppercase",
+            "subheading_tag": "p"
+          }
+        },
+        "heading_deRYKr": {
+          "type": "heading",
+          "settings": {
+            "heading": "The World of Echo",
+            "heading_size": "default",
+            "heading_tag": "h3",
+            "heading_color": "solid",
+            "heading_gradient": "linear-gradient(90deg, rgba(0, 0, 0, 1) 50%, rgba(101, 101, 101, 1) 100%)"
+          }
+        },
+        "text_GGVhhQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>From the people behind our creations to the little moments that inspire us, discover the world of Echo as our journey continues.</p>",
+            "dim_text": false,
+            "text_size": "default"
+          }
+        },
+        "button_dwgyeT": {
+          "type": "button",
+          "settings": {
+            "button_label": "Follow Our Journey",
+            "button_link": "https://www.instagram.com/echobyjmg_official",
+            "target_blank": true,
+            "button_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_niLA6q",
+        "heading_deRYKr",
+        "text_GGVhhQ",
+        "button_dwgyeT"
+      ],
+      "custom_css": [],
+      "name": "Instafeed Heading",
+      "settings": {
+        "section_width": "wide",
+        "center_text": true,
+        "color_type": "default",
+        "background_color_type": "solid",
+        "background_gradient": "",
+        "background_color": "#FFFFFF",
+        "text_color": "#000000",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
     "1797876892a977943e": {
       "type": "apps",
       "blocks": {
         "instafeed_app_block_JTFKNr": {
           "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
           "settings": {
-            "title": "The World of Echo",
-            "title_color": "#380F1C",
+            "title": "",
+            "title_color": "#380f1c",
             "title_size_v2": 0,
             "alignment": "center",
             "instafeed_margin_top": 0,
             "instafeed_margin_bottom": 0,
             "instafeed_margin_sides": 0,
-            "show_instagram_link": true,
+            "show_instagram_link": false,
             "link_alignment": "center",
-            "link_color": "#380F1C",
+            "link_color": "#380f1c",
             "background_color": "",
             "feed_id": "",
             "html_area": ""
@@ -142,6 +219,7 @@
       "block_order": [
         "instafeed_app_block_JTFKNr"
       ],
+      "name": "Instafeed Apps",
       "settings": {
         "include_margins": true
       }
@@ -173,6 +251,8 @@
     "main",
     "clips",
     "list",
+    "line_section_zGpBFa",
+    "rich_text_Wmw34e",
     "1797876892a977943e",
     "illustration",
     "club"
