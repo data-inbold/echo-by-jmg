@@ -410,17 +410,6 @@
         "stat_link": ""
       }
     },
-    "illustration": {
-      "type": "echo-illustration",
-      "settings": {
-        "photo": "echo-sofa-icon.png",
-        "alt": "",
-        "bg": "none",
-        "width": 126,
-        "space_above": 20,
-        "space_below": 20
-      }
-    },
     "179787649622936175": {
       "type": "apps",
       "blocks": {
@@ -428,7 +417,7 @@
           "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
           "settings": {
             "title": "Everyday with Echo",
-            "title_color": "",
+            "title_color": "#380F1C",
             "title_size_v2": 0,
             "alignment": "center",
             "instafeed_margin_top": 3,
@@ -436,7 +425,7 @@
             "instafeed_margin_sides": 0,
             "show_instagram_link": true,
             "link_alignment": "center",
-            "link_color": "#000000",
+            "link_color": "#380F1C",
             "background_color": "",
             "feed_id": "",
             "html_area": ""
@@ -448,6 +437,17 @@
       ],
       "settings": {
         "include_margins": true
+      }
+    },
+    "illustration": {
+      "type": "echo-illustration",
+      "settings": {
+        "photo": "echo-sofa-icon.png",
+        "alt": "",
+        "bg": "none",
+        "width": 126,
+        "space_above": 20,
+        "space_below": 0
       }
     },
     "club": {
@@ -473,8 +473,8 @@
     "story",
     "quotes",
     "gift",
-    "illustration",
     "179787649622936175",
+    "illustration",
     "club"
   ]
 }
