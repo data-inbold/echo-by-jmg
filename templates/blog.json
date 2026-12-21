@@ -117,6 +117,35 @@
         "default_kind": "Guide"
       }
     },
+    "1797876892a977943e": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_JTFKNr": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "The World of Echo",
+            "title_color": "#380F1C",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": true,
+            "link_alignment": "center",
+            "link_color": "#380F1C",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_JTFKNr"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "illustration": {
       "type": "echo-illustration",
       "settings": {
@@ -124,8 +153,8 @@
         "alt": "",
         "bg": "none",
         "width": 126,
-        "space_above": 0,
-        "space_below": 60
+        "space_above": 20,
+        "space_below": 0
       }
     },
     "club": {
@@ -144,6 +173,7 @@
     "main",
     "clips",
     "list",
+    "1797876892a977943e",
     "illustration",
     "club"
   ]
