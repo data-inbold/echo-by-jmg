@@ -76,12 +76,13 @@
           "type": "clip",
           "settings": {
             "time": "15:05",
-            "title": "Quality check",
-            "text": "Every blanket is checked on the light table.",
+            "title": "Design In Progress",
+            "text": "How small batches of rescued yarn become the highlight of our products?",
             "duration": "0:26",
-            "by": "QC",
-            "file": "echo-clip-5.mp4",
-            "placeholder": "Phone clip\nQuality check"
+            "by": "Our Design Studio",
+            "video": "shopify://files/videos/Small batch of rescued yarn design.mp4",
+            "file": "",
+            "placeholder": "Phone clip"
           }
         }
       },
