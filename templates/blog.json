@@ -133,65 +133,50 @@
         "mobile_padding_bottom": 0
       }
     },
-    "rich_text_Wmw34e": {
-      "type": "rich-text",
-      "blocks": {
-        "subheading_niLA6q": {
-          "type": "subheading",
-          "settings": {
-            "subheading": "BEYOND OUR CREATIONS",
-            "subheading_size": "label_font_uppercase",
-            "subheading_tag": "p"
-          }
-        },
-        "heading_deRYKr": {
-          "type": "heading",
-          "settings": {
-            "heading": "The World of Echo",
-            "heading_size": "default",
-            "heading_tag": "h2",
-            "heading_color": "solid",
-            "heading_gradient": "linear-gradient(90deg, rgba(0, 0, 0, 1) 50%, rgba(101, 101, 101, 1) 100%)"
-          }
-        },
-        "text_GGVhhQ": {
-          "type": "text",
-          "settings": {
-            "text": "<p>From the people behind our creations to the little moments that inspire us, discover the world of Echo as our journey continues.</p>",
-            "dim_text": false,
-            "text_size": "default"
-          }
-        },
-        "button_dwgyeT": {
-          "type": "button",
-          "settings": {
-            "button_label": "Follow Our Journey",
-            "button_link": "https://www.instagram.com/echobyjmg_official",
-            "target_blank": true,
-            "button_style": "link"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_niLA6q",
-        "heading_deRYKr",
-        "text_GGVhhQ",
-        "button_dwgyeT"
-      ],
-      "custom_css": [],
-      "name": "Instafeed Heading",
+    "echo_split_jeQJ3Q": {
+      "type": "echo-split",
+      "name": "Instafeed header",
       "settings": {
-        "section_width": "wide",
-        "center_text": true,
-        "color_type": "default",
-        "background_color_type": "solid",
-        "background_gradient": "",
-        "background_color": "#FFFFFF",
-        "text_color": "#000000",
-        "desktop_padding_top": 0,
-        "desktop_padding_bottom": 0,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
+        "spacing": "normal",
+        "bg": "paper",
+        "media_first": false,
+        "rev": false,
+        "top": false,
+        "mobile_full": false,
+        "gap": 16,
+        "hide_on_gift": false,
+        "eyebrow": "BEYOND OUR CREATIONS",
+        "heading": "The World of Echo",
+        "heading_tag": false,
+        "heading_size": "h2",
+        "quote": "",
+        "lead": "From the people behind our creations to the little moments that inspire us, discover the world of Echo as our journey continues.",
+        "caption": "",
+        "small": "",
+        "outer_heading": "",
+        "panel": "none",
+        "chips": "",
+        "badges": "",
+        "points_style": "cols3",
+        "rule": true,
+        "btn1_label": "Follow Our Journey",
+        "btn1_link": "https://www.instagram.com/echobyjmg_official",
+        "btn1_ghost": true,
+        "btn2_label": "",
+        "btn2_link": "",
+        "btn2_ghost": true,
+        "image": "shopify://shop_images/JM_Group_Ltd-KnittingFacilities.jpg",
+        "photo": "none",
+        "alt": "",
+        "icon": false,
+        "thread": false,
+        "img_thread": "gift",
+        "focus": "50% 50%",
+        "label": "20 sec loop: Ming and the family on the factory floor, faces visible.",
+        "ar": "4/3",
+        "stat_text": "",
+        "stat_link_label": "",
+        "stat_link": ""
       }
     },
     "1797876892a977943e": {
@@ -252,7 +237,7 @@
     "clips",
     "list",
     "line_section_zGpBFa",
-    "rich_text_Wmw34e",
+    "echo_split_jeQJ3Q",
     "1797876892a977943e",
     "illustration",
     "club"

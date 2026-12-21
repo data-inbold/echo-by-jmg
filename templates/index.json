@@ -426,65 +426,50 @@
         "mobile_padding_bottom": 0
       }
     },
-    "rich_text_DkiG4K": {
-      "type": "rich-text",
-      "blocks": {
-        "subheading_WCnbgD": {
-          "type": "subheading",
-          "settings": {
-            "subheading": "BE PART OF OUR WORLD",
-            "subheading_size": "label_font_uppercase",
-            "subheading_tag": "p"
-          }
-        },
-        "heading_RA7itj": {
-          "type": "heading",
-          "settings": {
-            "heading": "Everyday with Echo",
-            "heading_size": "heading_m",
-            "heading_tag": "h2",
-            "heading_color": "solid",
-            "heading_gradient": "linear-gradient(90deg, rgba(0, 0, 0, 1) 50%, rgba(101, 101, 101, 1) 100%)"
-          }
-        },
-        "text_rdXnWQ": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Little moments, thoughtful creations and everyday inspiration. Follow along as our story unfolds.</p>",
-            "dim_text": false,
-            "text_size": "default"
-          }
-        },
-        "button_HeiTY9": {
-          "type": "button",
-          "settings": {
-            "button_label": "Follow us on Instagram",
-            "button_link": "https://www.instagram.com/echobyjmg_official",
-            "target_blank": true,
-            "button_style": "link"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_WCnbgD",
-        "heading_RA7itj",
-        "text_rdXnWQ",
-        "button_HeiTY9"
-      ],
-      "custom_css": [],
-      "name": "Instafeed Heading",
+    "echo_split_cAkYWc": {
+      "type": "echo-split",
+      "name": "Instafeed header",
       "settings": {
-        "section_width": "wide",
-        "center_text": true,
-        "color_type": "default",
-        "background_color_type": "solid",
-        "background_gradient": "",
-        "background_color": "#FFFFFF",
-        "text_color": "#000000",
-        "desktop_padding_top": 0,
-        "desktop_padding_bottom": 0,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
+        "spacing": "normal",
+        "bg": "paper",
+        "media_first": true,
+        "rev": false,
+        "top": false,
+        "mobile_full": false,
+        "gap": 16,
+        "hide_on_gift": false,
+        "eyebrow": "BE PART OF OUR WORLD",
+        "heading": "Everyday with Echo",
+        "heading_tag": false,
+        "heading_size": "h2",
+        "quote": "",
+        "lead": "Little moments, thoughtful creations and everyday inspiration. Follow along as our story unfolds.",
+        "caption": "",
+        "small": "",
+        "outer_heading": "",
+        "panel": "none",
+        "chips": "",
+        "badges": "",
+        "points_style": "cols3",
+        "rule": true,
+        "btn1_label": "Follow us on instagram",
+        "btn1_link": "https://www.instagram.com/echobyjmg_official",
+        "btn1_ghost": true,
+        "btn2_label": "",
+        "btn2_link": "",
+        "btn2_ghost": true,
+        "image": "shopify://shop_images/TwisterRope-indoor1.webp",
+        "photo": "none",
+        "alt": "",
+        "icon": false,
+        "thread": false,
+        "img_thread": "gift",
+        "focus": "50% 50%",
+        "label": "20 sec loop: Ming and the family on the factory floor, faces visible.",
+        "ar": "4/3",
+        "stat_text": "",
+        "stat_link_label": "",
+        "stat_link": ""
       }
     },
     "179787649622936175": {
@@ -552,7 +537,7 @@
     "quotes",
     "gift",
     "line_section_UjtyLX",
-    "rich_text_DkiG4K",
+    "echo_split_cAkYWc",
     "179787649622936175",
     "illustration",
     "club"
