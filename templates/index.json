@@ -421,6 +421,35 @@
         "space_below": 20
       }
     },
+    "179787649622936175": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_Lj7FmM": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Everyday with Echo",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 3,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": true,
+            "link_alignment": "center",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_Lj7FmM"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "club": {
       "type": "echo-club-band",
       "settings": {
@@ -445,6 +474,7 @@
     "quotes",
     "gift",
     "illustration",
+    "179787649622936175",
     "club"
   ]
 }
