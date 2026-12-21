@@ -417,7 +417,7 @@
           "type": "subheading",
           "settings": {
             "subheading": "BE PART OF OUR WORLD",
-            "subheading_size": "body_l_uppercase",
+            "subheading_size": "label_font_uppercase",
             "subheading_tag": "p"
           }
         },
