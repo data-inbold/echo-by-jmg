@@ -689,7 +689,7 @@
         "other": "{{ count }} produkter"
       },
       "remove": "Fjern",
-      "rescued_yarn_tracker": "Tracker for reddet garn",
+      "rescued_yarn_tracker": "Tracker for overskudsgarn",
       "results_count": {
         "one": "{{ count }} resultat",
         "other": "{{ count }} resultater"
@@ -760,9 +760,9 @@
       "cookie_policy": "Cookiepolitik",
       "gift_card_balance": "Saldo på gavekort",
       "organic_content_standard_read_more": "Organic Content Standard, læs mere",
-      "our_story": "Vores historie",
+      "our_story": "Om os",
       "privacy_policy": "Privatlivspolitik",
-      "questions_and_answers": "Spørgsmål & svar",
+      "questions_and_answers": "Spørgsmål og svar",
       "recycled_claim_standard_read_more": "Recycled Claim Standard, læs mere",
       "size_and_care_guide": "Størrelses- og plejeguide",
       "terms_of_sale": "Salgsbetingelser",
@@ -804,15 +804,15 @@
       "happy_habitat_kids_rooms": "Happy Habitat (børneværelser)",
       "main": "Hovedmenu",
       "menu": "Menu",
-      "our_story": "Vores historie ▾",
-      "pillow_talk_sets": "Pillow Talk Sæt",
+      "our_story": "Om os ▾",
+      "pillow_talk_sets": "Pillow Talk-sæt",
       "shop": "Shop ▾",
       "shop_by_category": "Shop efter kategori",
-      "stories": "Historier",
+      "stories": "Journal",
       "the_family_and_the_factory": "Familien og fabrikken",
       "view_products": "Se produkter",
       "yarn_passport": "Garnpasset",
-      "yarn_tracker": "Tracker for reddet garn",
+      "yarn_tracker": "Tracker for overskudsgarn",
       "util_text": "Gratis levering i Danmark · Gratis returnering i 14 dage til en dansk adresse",
       "mega_card_title": "Twisted Rope strikket tæppe",
       "latest_design": "Nyeste design",
@@ -826,7 +826,7 @@
       "guides": "Guider",
       "no_match_html": "Ingen svar matcher “<span data-faq-q></span>”. <a class=\"link\" href=\"{{ contact_url }}\">Spørg os direkte</a>",
       "search_the_answers": "Søg i svarene",
-      "questions_and_answers": "Spørgsmål & svar"
+      "questions_and_answers": "Spørgsmål og svar"
     },
     "hero": {
       "shown": "Vist: {{ name }}",
