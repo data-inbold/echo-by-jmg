@@ -28,10 +28,10 @@
           "type": "clip",
           "settings": {
             "time": "07:32",
-            "title": "Where It All Happens",
-            "text": "A glimpse into our family-owned factory, where generations of craftsmanship live on.",
+            "title": "Introducing our Factory",
+            "text": "",
             "duration": "0:27",
-            "by": "Our Factory",
+            "by": "",
             "file": "echo-clip-1.mp4",
             "placeholder": "Phone clip\nMorning start-up"
           }
@@ -40,10 +40,10 @@
           "type": "clip",
           "settings": {
             "time": "08:10",
-            "title": "A Second Chance",
-            "text": "Carefully selecting rescued yarns, each waiting to become something beautiful again.",
+            "title": "Sourcing the Surplus",
+            "text": "",
             "duration": "0:22",
-            "by": "Our Yarn Archive",
+            "by": "",
             "file": "echo-clip-2.mp4",
             "placeholder": "Phone clip\nCones off the shelf"
           }
@@ -52,10 +52,10 @@
           "type": "clip",
           "settings": {
             "time": "10:45",
-            "title": "Every Stitch Matters",
-            "text": "Attention to the smallest details brings care and character to every piece we create.",
+            "title": "From Surplus to New Life",
+            "text": "",
             "duration": "0:28",
-            "by": "Our Craftsmanship",
+            "by": "",
             "file": "echo-clip-3.mp4",
             "placeholder": "Phone clip\nLinking by hand"
           }
@@ -64,10 +64,10 @@
           "type": "clip",
           "settings": {
             "time": "13:20",
-            "title": "Little Touches of Joy",
-            "text": "Playful details that bring personality, colour and a little joy to everyday life.",
+            "title": "The Purpose of EchoByJMG",
+            "text": "",
             "duration": "0:28",
-            "by": "Our Design Studio",
+            "by": "",
             "file": "echo-clip-4.mp4",
             "placeholder": "Phone clip\nPompoms"
           }
@@ -77,9 +77,9 @@
           "settings": {
             "time": "15:05",
             "title": "Design In Progress",
-            "text": "How small batches of rescued yarn become the highlight of our products?",
+            "text": "",
             "duration": "0:26",
-            "by": "Our Design Studio",
+            "by": "",
             "video": "shopify://files/videos/Small batch of rescued yarn design.mp4",
             "file": "",
             "placeholder": "Phone clip"
