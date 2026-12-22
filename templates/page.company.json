@@ -18,7 +18,10 @@
     },
     "main": {
       "type": "echo-company",
-      "settings": {},
+      "settings": {
+        "heading": "Company details",
+        "lead": "EchoByJMG is a brand owned and run by JM Group Limited, a family knitwear maker founded in Hong Kong in 1946."
+      },
       "blocks": {
         "fact_1": {
           "type": "fact",
