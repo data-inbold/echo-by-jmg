@@ -1,4 +1,10 @@
-<section class="section tight"><div class="wrap grid g2" style="align-items:start">
+<style>
+  /* Danish only: "Virksomhedsoplysninger" is a long word, so the heading is set smaller and may never run under the facts card */
+  html[lang="da"] .co-sec .grid>*{min-width:0}
+  html[lang="da"] .co-sec .h1{font-size:clamp(24px,3.4vw,48px);overflow-wrap:break-word}
+  @media(max-width:700px){html[lang="da"] .co-sec .h1{font-size:clamp(24px,7.2vw,40px)}}
+</style>
+<section class="section tight co-sec"><div class="wrap grid g2" style="align-items:start">
   <div class="stack" style="gap:14px"><h1 class="h1">{{ section.settings.heading }}</h1><p class="lead" style="margin:0">{{ section.settings.lead }}</p></div>
   <div class="review stack" style="gap:12px;font-size:14px">
     {%- for b in section.blocks -%}<div {{ b.shopify_attributes }}><b>{{ b.settings.label }}</b><br>{{ b.settings.value }}</div>{%- endfor -%}
