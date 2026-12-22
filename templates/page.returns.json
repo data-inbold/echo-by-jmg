@@ -14,6 +14,8 @@
     "main": {
       "type": "echo-policy-page",
       "settings": {
+        "crumb_current": "Returns",
+        "heading": "Return Policy",
         "intro": "Changed your mind? No worries. You have 14 days after receiving your order to choose to return an item. To be eligible for a return, the item must be in its original condition, unused, with tags attached, and in its original packaging. You will also need your receipt or proof of purchase."
       },
       "blocks": {
